@@ -1,104 +1,53 @@
 import { useLocale } from '../utils/LocaleContext';
 import HowItWorks from '../components/HowItWorks/HowItWorks';
 import WhyDary from '../components/WhyDary/WhyDary';
+import CallToAction from '../components/CallToAction/CallToAction';
+import aboutPhoto from '../assets/hero/hero-apartment.jpg';
 import './AboutPage.css';
 
 export default function AboutPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const ar = locale === 'ar';
 
   return (
     <main className="about-page">
-      {/* 1. About Page Hero */}
-      <header className="about-hero">
-        <div className="container">
-          <div className="about-hero-content">
-            <h1 className="about-hero-title">{t.about_hero_title}</h1>
-            <p className="about-hero-subtitle">{t.about_hero_subtitle}</p>
+      {/* 1. Intro: words on one side, a real room on the other */}
+      <header className="about-intro">
+        <div className="container about-intro-grid">
+          <div className="about-intro-copy">
+            <h1 className="about-intro-title">{t.about_hero_title}</h1>
+            <p className="about-intro-lead">{t.about_hero_subtitle}</p>
+            <p className="about-intro-body">
+              {ar
+                ? 'بدأت داري من مشكلة يعرفها كل طالب مغترب: البحث عن سكن في مدينة جديدة، والاعتماد على منشورات متفرقة وسماسرة وصور لا تشبه الواقع. جمعنا السكن الطلابي في مكان واحد، بتفاصيل واضحة عن كل غرفة وسرير، وفريق يتابع الحجز معك.'
+                : 'Dary started from a problem every student who studies away from home knows: hunting for a place in a new city through scattered posts, brokers and photos that don’t match reality. We put student housing in one place, with clear details on every room and bed, and a team that follows your booking through.'}
+            </p>
           </div>
+          <figure className="about-intro-photo">
+            <img src={aboutPhoto} alt={ar ? 'غرفة في سكن طلابي' : 'A room in a student apartment'} />
+          </figure>
         </div>
       </header>
 
-      {/* 2. Mission & Vision Cards */}
-      <section className="about-purpose-section" aria-labelledby="about-purpose-heading">
-        <div className="container">
-          <div className="section-header">
-            <span className="section-tagline">{t.about_purpose_tagline}</span>
-            <h2 id="about-purpose-heading" className="section-title">
-              {t.about_purpose_title}
-            </h2>
+      {/* 2. Mission & vision: two short statements */}
+      <section className="about-purpose" aria-label={ar ? 'رسالتنا ورؤيتنا' : 'Mission and vision'}>
+        <div className="container about-purpose-grid">
+          <div className="about-purpose-item">
+            <span className="about-purpose-label">{t.about_mission_label}</span>
+            <h2 className="about-purpose-title">{t.about_mission_title}</h2>
+            <p className="about-purpose-desc">{t.about_mission_desc}</p>
           </div>
-
-          <div className="about-purpose-grid">
-            {/* Card 1: Our Mission (Navy Card) */}
-            <article className="purpose-card purpose-card--navy">
-              <div className="purpose-card-header">
-                <div className="purpose-icon-wrap purpose-icon-wrap--navy">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                  </svg>
-                </div>
-                <span className="purpose-badge purpose-badge--navy">
-                  {t.about_mission_label}
-                </span>
-              </div>
-              <h3 className="purpose-card-title purpose-card-title--navy">
-                {t.about_mission_title}
-              </h3>
-              <p className="purpose-card-desc purpose-card-desc--navy">
-                {t.about_mission_desc}
-              </p>
-            </article>
-
-            {/* Card 2: Our Vision (White Card with Navy Accents) */}
-            <article className="purpose-card purpose-card--white">
-              <div className="purpose-card-header">
-                <div className="purpose-icon-wrap purpose-icon-wrap--white">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </div>
-                <span className="purpose-badge purpose-badge--white">
-                  {t.about_vision_label}
-                </span>
-              </div>
-              <h3 className="purpose-card-title purpose-card-title--white">
-                {t.about_vision_title}
-              </h3>
-              <p className="purpose-card-desc purpose-card-desc--white">
-                {t.about_vision_desc}
-              </p>
-            </article>
+          <div className="about-purpose-item">
+            <span className="about-purpose-label">{t.about_vision_label}</span>
+            <h2 className="about-purpose-title">{t.about_vision_title}</h2>
+            <p className="about-purpose-desc">{t.about_vision_desc}</p>
           </div>
         </div>
       </section>
 
-      {/* 3. How DARY Works */}
       <HowItWorks />
-
-      {/* 4. Why Students Choose DARY */}
       <WhyDary />
+      <CallToAction />
     </main>
   );
 }

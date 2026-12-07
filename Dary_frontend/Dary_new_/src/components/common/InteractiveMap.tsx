@@ -756,16 +756,15 @@ export default function InteractiveMap({
         zoomControl: false,
       });
 
-      // CartoDB Voyager tiles: clean, soft real estate colors with high readability
-      const tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 20,
+      // OpenStreetMap standard tiles (CARTO basemaps now answer with "API key required" tiles)
+      const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
       });
 
       tileLayer.on('tileerror', () => {
-        // Fallback to standard OpenStreetMap tiles if CartoDB ever fails
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        // Fallback to OpenStreetMap France tiles if the main server fails
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 19,
         }).addTo(map);
@@ -1459,7 +1458,7 @@ export default function InteractiveMap({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
             <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--navy-900)' }}>
               🏠 {locale === 'ar'
-                ? 'مش موجود في الشقة دلوقتي؟ اكتب عنوان الشقة أو اسم الشارع/المنطقة أو الصق رابط Google Maps وهنحددها على الـ GPS ونملأ كل الحقول تلقائياً:'
+                ? 'لست في الشقة الآن؟ اكتب عنوانها أو اسم الشارع/المنطقة، أو الصق رابط Google Maps، وسنحدد الموقع ونملأ الحقول تلقائيًا:'
                 : 'Not at the apartment right now? Type the apartment address, street, or Google Maps link to pin GPS & auto-fill all fields:'}
             </span>
             {searchingSuggestions && (
@@ -1870,7 +1869,7 @@ export default function InteractiveMap({
                   fontWeight: 800,
                 }}
               >
-                🛣️ {locale === 'ar' ? 'خط السير للشقة (امشي إزاي؟)' : 'Route & Directions to Property'}
+                🛣️ {locale === 'ar' ? 'خط السير إلى الشقة' : 'Route & Directions to Property'}
               </span>
 
               {routeData && (

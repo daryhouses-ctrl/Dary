@@ -202,6 +202,9 @@ export function normalizeProperty(raw: any): Property {
     !matchedLoc.isGenericFallback &&
     matchedLoc.governorateAr &&
     rawGovernorate &&
+    // When the owner filled both city and governorate, trust them: keyword matching
+    // (e.g. "حي الجامعة" also names a district in Mansoura) must not move a listing.
+    !(rawCity && String(rawCity).trim()) &&
     normalizeArabicForSearch(rawGovernorate) !== normalizeArabicForSearch(matchedLoc.governorateAr);
 
   const governorate = hasGovContradiction

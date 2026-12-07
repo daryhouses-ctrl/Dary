@@ -140,3 +140,13 @@
     max-width: none;
   }
 }
+/* Design pass: no visible scrollbar — the arrows (and swipe) do the work */
+.featured-carousel {
+  scrollbar-width: none;
+}
+.featured-carousel::-webkit-scrollbar {
+  display: none;
+}
+/* Title aligned to the start, like the other home sections */
+.featured-header-row .section-header { margin-inline: 0; max-width: none; }
+.featured-header-row .section-title { font-size: clamp(1.5rem, 2.6vw, 2rem); }

@@ -1,101 +1,85 @@
-/* ==========================================================================
-   HOW DARY WORKS SECTION
-   ========================================================================== */
-
+/* How Dary works — three numbered steps on a shared line, no cards */
 .how-section {
-  background-color: var(--color-soft-neutral);
-  padding-block: 4.75rem 4.5rem;
+  padding-block: 5rem;
+  background: var(--surface);
 }
 
-.how-grid {
+.how-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0 0 2.5rem;
+  letter-spacing: -0.01em;
+}
+
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
-.how-card {
-  text-align: start;
-  padding: 2.5rem 2.25rem;
-  border-radius: 24px;
-  border: 1px solid rgba(11, 42, 74, 0.08);
-  background: var(--color-white);
-  box-shadow: 0 4px 20px rgba(11, 42, 74, 0.03);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  display: flex;
-  flex-direction: column;
+.how-step {
+  position: relative;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--navy-100);
 }
 
-.how-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(11, 42, 74, 0.25);
-  box-shadow: 0 12px 32px rgba(11, 42, 74, 0.07);
-}
-
-.how-step-indicator {
-  display: flex;
-  align-items: center;
-  margin-bottom: 1.25rem;
+/* short gold segment on the shared line, above each number */
+.how-step::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--sand-500);
 }
 
 .how-step-num {
-  font-family: inherit;
-  font-size: 0.8125rem;
+  display: block;
+  font-size: 2.75rem;
   font-weight: 800;
-  color: var(--color-blue);
-  background-color: rgba(11, 42, 74, 0.08);
-  border: 1px solid rgba(11, 42, 74, 0.2);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--sand-500);
+  margin-bottom: 1rem;
+  font-variant-numeric: lining-nums;
 }
 
-.how-icon-wrap {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background-color: var(--color-soft-neutral);
-  border: 1px solid rgba(11, 42, 74, 0.08);
-  color: var(--color-navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.35rem;
-  transition: all 0.25s ease;
-}
-
-.how-card:hover .how-icon-wrap {
-  background-color: rgba(11, 42, 74, 0.1);
-  border-color: rgba(11, 42, 74, 0.3);
-  color: var(--color-blue);
-  transform: scale(1.04);
-}
-
-.how-card-title {
-  font-size: 1.35rem;
+.how-step-title {
+  font-size: 1.15rem;
   font-weight: 800;
-  color: var(--color-navy);
-  margin-bottom: 0.65rem;
-  line-height: 1.35;
+  color: var(--navy-900);
+  margin: 0 0 0.5rem;
 }
 
-.how-card-desc {
+.how-step-desc {
   font-size: 0.95rem;
-  line-height: 1.75;
-  color: var(--color-text-secondary);
+  line-height: 1.8;
+  color: var(--ink-muted);
   margin: 0;
+  max-width: 34ch;
 }
 
-@media (max-width: 992px) {
-  .how-section {
-    padding-block: 3.75rem 3.25rem;
+@media (max-width: 768px) {
+  .how-section { padding-block: 3.5rem; }
+  .how-title { margin-bottom: 1.75rem; }
+  .how-steps { grid-template-columns: 1fr; gap: 0; }
+  .how-step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: 1rem;
+    padding-block: 1.25rem;
   }
-
-  .how-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+  .how-step::before { display: none; }
+  .how-step-num {
+    grid-row: span 2;
+    font-size: 2.25rem;
+    margin: 0;
   }
-
-  .how-card {
-    padding: 2rem 1.75rem;
-  }
+  .how-step-desc { max-width: none; }
 }
+/* Tighter hand-off into the CTA band that follows */
+.how-section + .cta-section { padding-top: 0; }

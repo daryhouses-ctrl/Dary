@@ -13,7 +13,7 @@ export default function NotFoundPage() {
         <h1 className="not-found-title">{ar ? 'الصفحة غير موجودة' : 'Page not found'}</h1>
         <p className="not-found-text">
           {ar
-            ? 'الرابط اللي فتحته مش موجود أو اتنقل لمكان تاني.'
+            ? 'الرابط الذي فتحته غير موجود أو تم نقله.'
             : "The link you followed doesn't exist or has moved."}
         </p>
         <div className="not-found-actions">

@@ -12,7 +12,7 @@ export default function CallToAction() {
   // guests are invited to list a property, owners go straight to adding one,
   // students and admins only get the browse button.
   const secondary = !isAuthenticated
-    ? { to: '/register', label: ar ? 'عندك عقار؟ سجّله' : 'List your property' }
+    ? { to: '/register', label: ar ? 'لديك عقار؟ أضفه' : 'List your property' }
     : isOwner && !isAdmin
     ? { to: '/owner-dashboard/properties/new', label: ar ? 'أضف عقار جديد' : 'Add a property' }
     : null;
@@ -29,11 +29,11 @@ export default function CallToAction() {
 
           <div className="cta-copy">
             <h2 id="cta-title" className="cta-title">
-              {ar ? 'لسه بتدوّر على سكن؟' : 'Still looking for a place?'}
+              {ar ? 'ما زلت تبحث عن سكن؟' : 'Still looking for a place?'}
             </h2>
             <p className="cta-desc">
               {ar
-                ? 'شوف كل العقارات المتاحة، وفلتر حسب الجامعة والسعر ونوع السكن.'
+                ? 'تصفّح كل العقارات المتاحة، وصفِّها حسب الجامعة والسعر ونوع السكن.'
                 : 'Browse every available listing and filter by university, price and room type.'}
             </p>
           </div>

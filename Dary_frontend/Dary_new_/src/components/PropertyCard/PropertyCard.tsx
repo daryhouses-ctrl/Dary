@@ -111,45 +111,6 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
             </span>
           </div>
 
-          {/* 4. Dedicated Availability Section */}
-          <div className={`property-availability-box box-${occ.badgeType}`}>
-            {occ.badgeType === 'occupied' && (
-              <div className="property-avail-content">
-                <span className="property-avail-status text-occupied">
-                  {occ.vacatingDate
-                    ? (locale === 'ar' ? `محجوز حتى ${occ.vacatingDate}` : `Booked until ${occ.vacatingDate}`)
-                    : (locale === 'ar' ? 'محجوز بالكامل' : 'Fully Booked')}
-                </span>
-              </div>
-            )}
-
-            {occ.badgeType === 'partial' && (
-              <div className="property-avail-content">
-                <span className="property-avail-status text-partial">
-                  {locale === 'ar'
-                    ? (occ.totalBeds > 1 ? `${occ.availableBeds} من ${occ.totalBeds} أسرّة متاحة` : 'متاح للحجز')
-                    : `${occ.availableBeds} of ${occ.totalBeds} beds available`}
-                </span>
-                {(occ.rangeDisplay || (occ.startFormatted && occ.endFormatted)) && (
-                  <span className="property-avail-period">
-                    {locale === 'ar' ? 'فترة الحجز: ' : 'Booking period: '}
-                    <span className="property-avail-dates">
-                      {occ.rangeDisplay || `${occ.startFormatted} – ${occ.endFormatted}`}
-                    </span>
-                  </span>
-                )}
-              </div>
-            )}
-
-            {occ.badgeType === 'available' && (
-              <div className="property-avail-content">
-                <span className="property-avail-status text-available">
-                  {locale === 'ar' ? 'شاغر ومتاح للحجز' : 'Vacant & Available'}
-                </span>
-              </div>
-            )}
-          </div>
-
           {/* 5. Footer: Price & CTA button on the same horizontal level */}
           <div className="property-card-footer">
             <div className="property-card-price-wrap">

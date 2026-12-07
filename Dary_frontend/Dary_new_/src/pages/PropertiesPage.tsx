@@ -1532,7 +1532,7 @@ export default function PropertiesPage() {
                 {loading
                   ? t.properties_apply_filters
                   : locale === 'ar'
-                  ? `اعرض ${sortedProperties.length} عقار`
+                  ? `عرض ${sortedProperties.length} عقار`
                   : `Show ${sortedProperties.length} properties`}
               </button>
             </div>

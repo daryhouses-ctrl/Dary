@@ -1,0 +1,108 @@
+/* Home — browse by university */
+.uni-section {
+  padding-block: 4.5rem 1rem;
+  background: var(--surface);
+}
+
+.uni-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.uni-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.uni-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.uni-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--sand-500);
+}
+
+.uni-all:hover { color: var(--sand-700); }
+
+.uni-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.uni-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--navy-100);
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.uni-tile:hover {
+  border-color: var(--navy-900);
+  background: var(--navy-50);
+}
+
+.uni-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.uni-tile-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.uni-tile-city {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.uni-tile-arrow {
+  flex-shrink: 0;
+  color: var(--sand-700);
+  transition: transform 0.2s ease;
+}
+
+.uni-tile:hover .uni-tile-arrow { transform: translateX(-4px); }
+[dir='ltr'] .uni-tile:hover .uni-tile-arrow { transform: translateX(4px); }
+
+@media (max-width: 900px) {
+  .uni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .uni-section { padding-block: 3rem 0.5rem; }
+  .uni-head { flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .uni-tile { padding: 0.9rem 1rem; }
+  .uni-tile-name { font-size: 0.92rem; }
+  .uni-tile-arrow { display: none; }
+}

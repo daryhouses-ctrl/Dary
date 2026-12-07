@@ -326,3 +326,15 @@ html[dir="ltr"] .property-card:hover .property-card-btn-arrow {
   }
 }
 
+
+/* Design pass: soft placeholder while the photo loads */
+.property-card-media {
+  background-color: var(--navy-50);
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: pc-shimmer 1.4s ease-in-out infinite;
+}
+.property-card-image { position: relative; }
+@keyframes pc-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .property-card-media { animation: none; } }
+.property-card-specs { margin-bottom: 0.25rem; }

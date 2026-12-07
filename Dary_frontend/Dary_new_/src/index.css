@@ -116,7 +116,7 @@ body {
   color: var(--color-text-primary);
   background-color: var(--color-white);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden turns body into a scroll box and breaks position: sticky */
   width: 100%;
   position: relative;
 }
@@ -127,7 +127,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ul, ol {
@@ -276,4 +276,9 @@ img {
 /* Placeholder shown while a lazily-loaded page chunk downloads */
 .route-loading {
   min-height: 60vh;
+}
+/* Design pass: drop the small pill labels above section titles —
+   the title carries the section on its own. */
+.section-tagline {
+  display: none !important;
 }

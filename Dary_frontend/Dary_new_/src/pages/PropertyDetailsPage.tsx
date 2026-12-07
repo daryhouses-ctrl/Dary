@@ -522,7 +522,7 @@ export default function PropertyDetailsPage() {
   // Gallery state
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [imageFitMode] = useState<'contain' | 'cover'>('contain');
+  const [imageFitMode] = useState<'contain' | 'cover'>('cover');
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
 
@@ -1230,8 +1230,24 @@ export default function PropertyDetailsPage() {
       ? property.title
       : property.title?.[locale] || property.title?.ar || property.title?.en || (locale === 'ar' ? 'عقار سكني' : 'Property Listing');
 
-  const displayLocation =
-    resolvedRev && (resolvedRev.district || resolvedRev.city)
+  // Prefer what the owner entered: the map works on a shifted "approximate" point,
+  // so reverse-geocoding it can name a neighbouring town (e.g. Talkha for Mansoura).
+  const ownerLocation = [
+    property.district,
+    property.city && property.city !== property.district ? property.city : '',
+    property.governorate && property.governorate !== property.city
+      ? locale === 'ar'
+        ? `محافظة ${property.governorate.replace(/^محافظة\s+/, '')}`
+        : property.governorate
+      : '',
+  ]
+    .map((part) => (part || '').trim())
+    .filter(Boolean)
+    .join(locale === 'ar' ? '، ' : ', ');
+
+  const displayLocation = ownerLocation
+    ? ownerLocation
+    : resolvedRev && (resolvedRev.district || resolvedRev.city)
       ? [
           resolvedRev.district,
           resolvedRev.city && resolvedRev.city !== resolvedRev.district ? resolvedRev.city : '',
@@ -1269,6 +1285,8 @@ export default function PropertyDetailsPage() {
       kitchen: { ar: 'مطبخ', en: 'Kitchen' },
       bathroom: { ar: 'حمام', en: 'Bathroom' },
       livingRoom: { ar: 'غرفة معيشة', en: 'Living Room' },
+      living_room: { ar: 'الصالة', en: 'Living Room' },
+      exterior: { ar: 'الواجهة', en: 'Exterior' },
       main: { ar: 'الواجهة الرئيسية', en: 'Main' },
       general: { ar: 'عام', en: 'General' },
     };
@@ -1322,13 +1340,13 @@ export default function PropertyDetailsPage() {
               </span>
             )}
 
-            <span className={`property-badge ${isFullyBooked ? 'property-badge-booked' : 'property-badge-vacant'}`}>
-              {isFullyBooked
-                ? (locale === 'ar'
-                    ? (earliestVacancyDate ? `محجوز حتى ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'محجوز بالكامل')
-                    : (earliestVacancyDate ? `Booked until ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'Fully booked'))
-                : (locale === 'ar' ? 'متاح' : 'Available')}
-            </span>
+            {isFullyBooked && (
+              <span className="property-badge property-badge-booked">
+                {locale === 'ar'
+                  ? (earliestVacancyDate ? `محجوز حتى ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'محجوز بالكامل')
+                  : (earliestVacancyDate ? `Booked until ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'Fully booked')}
+              </span>
+            )}
           </div>
 
           <h1 className="property-main-title">{displayTitle}</h1>
@@ -1343,7 +1361,44 @@ export default function PropertyDetailsPage() {
         </div>
 
         {/* ── Section 3: Multi-Image Interactive Gallery ──────────────────── */}
-        <div className="property-gallery-section">
+        <div className={`property-gallery-section${allImages.length >= 3 ? ' has-mosaic' : ''}`}>
+          {allImages.length >= 3 && (
+            <div className={`pd-mosaic pd-mosaic--${Math.min(allImages.length, 5)}`}>
+              {allImages.slice(0, 5).map((img, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`pd-mosaic-item${idx === 0 ? ' pd-mosaic-item--main' : ''}`}
+                  onClick={() => {
+                    setActiveImageIndex(idx);
+                    setIsLightboxOpen(true);
+                  }}
+                  aria-label={`${displayTitle} - ${idx + 1}`}
+                >
+                  <img
+                    src={img.url}
+                    alt=""
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src =
+                        'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&q=80&w=900&h=506&fit=crop';
+                    }}
+                  />
+                </button>
+              ))}
+              <button
+                type="button"
+                className="pd-mosaic-all"
+                onClick={() => {
+                  setActiveImageIndex(0);
+                  setIsLightboxOpen(true);
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
+                {locale === 'ar' ? `كل الصور (${allImages.length})` : `All photos (${allImages.length})`}
+              </button>
+            </div>
+          )}
           {/* Main Photo Viewport with Ambient Blurred Backdrop & Full Uncropped Image */}
           <div
             onTouchStart={handleTouchStart}
@@ -1544,8 +1599,9 @@ export default function PropertyDetailsPage() {
               <>
                 <button
                   type="button"
+                  className="pd-gallery-arrow"
                   onClick={handlePrevImage}
-                  title={locale === 'ar' ? 'الصورة السابقة (أو اضغط السهم الأيمن)' : 'Previous Photo'}
+                  title={locale === 'ar' ? 'الصورة السابقة' : 'Previous Photo'}
                   style={{
                     position: 'absolute',
                     top: '50%',
@@ -1574,8 +1630,9 @@ export default function PropertyDetailsPage() {
 
                 <button
                   type="button"
+                  className="pd-gallery-arrow"
                   onClick={handleNextImage}
-                  title={locale === 'ar' ? 'الصورة التالية (أو اضغط السهم الأيسر)' : 'Next Photo'}
+                  title={locale === 'ar' ? 'الصورة التالية' : 'Next Photo'}
                   style={{
                     position: 'absolute',
                     top: '50%',
@@ -1649,7 +1706,7 @@ export default function PropertyDetailsPage() {
 
           {/* Thumbnails Row with Auto-scroll */}
           {allImages.length > 1 && (
-            <div style={{ marginTop: '1rem' }}>
+            <div className="pd-thumbs-wrap" style={{ marginTop: '1rem' }}>
               <div
                 ref={thumbnailsRef}
                 style={{
@@ -1767,7 +1824,7 @@ export default function PropertyDetailsPage() {
             </div>
 
             {/* ── Section 5: Key Specifications Grid (6 Tiles) ──────────────── */}
-            <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
+            <div className="property-section-card">
               <h3 className="property-section-title" style={{ margin: '0 0 0.95rem' }}>
                 {locale === 'ar' ? 'المواصفات' : 'Details'}
               </h3>
@@ -1816,7 +1873,7 @@ export default function PropertyDetailsPage() {
 
             {/* ── Section 6: Description ────────────────────────────────────── */}
             {property.description && (
-              <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
+              <div className="property-section-card">
                 <h3 className="property-section-title" style={{ margin: '0 0 0.75rem' }}>
                   {locale === 'ar' ? 'عن السكن' : 'About Property'}
                 </h3>
@@ -1851,11 +1908,11 @@ export default function PropertyDetailsPage() {
                       </svg>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--warning)', marginBottom: '0.35rem' }}>
-                          {locale === 'ar' ? 'عندك حجز في السكن ده' : 'You already have a booking here'}
+                          {locale === 'ar' ? 'لديك حجز في هذا السكن' : 'You already have a booking here'}
                         </div>
                         <p style={{ margin: '0 0 0.65rem', fontSize: '0.86rem', color: 'var(--warning)', lineHeight: 1.6 }}>
                           {locale === 'ar'
-                            ? 'تقدر تحجز تاني — بس اتأكد إنك مش بتكرر نفس الحجز.'
+                            ? 'يمكنك الحجز مرة أخرى، لكن تأكد من أنه ليس حجزًا مكررًا.'
                             : 'You can book again — just make sure it is not a duplicate.'}
                         </p>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', backgroundColor: 'var(--warning-bg)', padding: '8px 12px', borderRadius: '10px' }}>
@@ -2048,7 +2105,7 @@ export default function PropertyDetailsPage() {
 
             {/* ── Section 8: Amenities & Facilities ─────────────────────────── */}
             {Array.isArray(property.amenities) && property.amenities.length > 0 && (
-              <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
+              <div className="property-section-card">
                 <h3 className="property-section-title" style={{ margin: '0 0 0.85rem' }}>
                   {locale === 'ar' ? 'المرافق' : 'Amenities'}
                 </h3>
@@ -2109,7 +2166,7 @@ export default function PropertyDetailsPage() {
             )}
 
             {/* ── Section 9: Bills & Included Utilities ─────────────────────── */}
-            <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
+            <div className="property-section-card">
               <h3 className="property-section-title" style={{ margin: '0 0 0.85rem' }}>
                 {locale === 'ar' ? 'الفواتير' : 'Bills'}
               </h3>
@@ -2130,7 +2187,7 @@ export default function PropertyDetailsPage() {
             </div>
 
             {/* ── Section 10: Approximate Location & Map ───────────────────── */}
-            <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
+            <div className="property-section-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <h3 className="property-section-title" style={{ margin: 0 }}>
                   {locale === 'ar' ? 'الموقع' : 'Location'}
@@ -2264,7 +2321,7 @@ export default function PropertyDetailsPage() {
             </div>
 
             {/* ── Section 11: Student Reviews & Ratings ─────────────────────── */}
-            <div className="property-section-card" style={{ marginTop: '1rem', marginBottom: '2rem' }}>
+            <div className="property-section-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-navy)', margin: 0 }}>
                   {locale === 'ar' ? 'التقييمات' : 'Reviews'}
@@ -2348,7 +2405,7 @@ export default function PropertyDetailsPage() {
                     </svg>
                   </div>
                   <div style={{ fontWeight: 700, color: 'var(--color-navy)', fontSize: '0.95rem' }}>
-                    {locale === 'ar' ? 'لسه مفيش تقييمات' : 'No reviews yet'}
+                    {locale === 'ar' ? 'لا توجد تقييمات بعد' : 'No reviews yet'}
                   </div>
                 </div>
               ) : (
@@ -2547,7 +2604,7 @@ export default function PropertyDetailsPage() {
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--warning)', marginBottom: '0.4rem' }}>
-                          {locale === 'ar' ? 'عندك حجز في السكن ده' : 'You already have a booking here'}
+                          {locale === 'ar' ? 'لديك حجز في هذا السكن' : 'You already have a booking here'}
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', backgroundColor: 'var(--warning-bg)', padding: '6px 8px', borderRadius: '8px', fontSize: '0.74rem' }}>
                           {existingUserBookings.slice(0, 3).map((bk, i) => {
@@ -2699,36 +2756,15 @@ export default function PropertyDetailsPage() {
                 <button
                   type="button"
                   onClick={handleOpenReportModal}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    padding: '0.65rem',
-                    borderRadius: '10px',
-                    background: 'var(--danger-bg)',
-                    color: 'var(--danger)',
-                    fontWeight: 600,
-                    fontSize: '0.85rem',
-                    border: '1px solid #FECACA',
-                    cursor: 'pointer',
-                    marginTop: '0.65rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                  }}
+                  className="pd-report-link"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="8" x2="12" y2="12" />
-                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                  </svg>
-                  <span>{locale === 'ar' ? 'إبلاغ عن مشكلة' : 'Report a problem'}</span>
+                  {locale === 'ar' ? 'هل توجد مشكلة في هذا الإعلان؟ أبلغنا' : 'Something wrong with this listing? Report it'}
                 </button>
 
                 {!isOwner && (
                   <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--ink-muted)', lineHeight: 1.6, textAlign: 'center' }}>
                     {locale === 'ar'
-                      ? 'بعد ما تبعت الطلب، مشرف داري هيكلمك على واتساب يكمّل معاك الحجز.'
+                      ? 'بعد إرسال الطلب، سيتواصل معك مشرف من داري عبر واتساب لإتمام الحجز.'
                       : 'After you send a request, a Dary admin will contact you on WhatsApp to finish the booking.'}
                   </p>
                 )}
