@@ -1,7 +1,7 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLocale } from '../../utils/LocaleContext';
-import logo from '../../assets/branding/FINAL-LOGO1.png';
+import logo from '../../assets/branding/dary-logo-gold.png';
 
 interface OwnerDashboardSidebarProps {
   basePath?: string;
@@ -183,13 +183,13 @@ export default function OwnerDashboardSidebar({
           {user?.avatar ? (
             <img src={user.avatar} alt={displayName} className="dary-user-avatar" />
           ) : (
-            <div className="dary-user-avatar" style={{ backgroundColor: '#B69F77', color: '#0B2A4A' }}>
+            <div className="dary-user-avatar" style={{ backgroundColor: 'var(--sand-500)', color: 'var(--navy-900)' }}>
               {avatarLetter}
             </div>
           )}
           <div className="dary-user-info">
             <span className="dary-user-name">{displayName}</span>
-            <span className="dary-user-role-badge" style={{ color: '#B69F77' }}>
+            <span className="dary-user-role-badge" style={{ color: 'var(--sand-500)' }}>
               {locale === 'ar' ? 'مالك عقار • Owner' : 'Property Owner'}
             </span>
           </div>

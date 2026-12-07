@@ -2,6 +2,11 @@ import { useLocale } from '../../utils/LocaleContext';
 import PropertySearch from '../PropertySearch/PropertySearch';
 import TrustFeatures from '../TrustFeatures/TrustFeatures';
 import heroApartmentImg from '../../assets/hero/hero-apartment.jpg';
+
+// Hero photo: a lived-in apartment with a study corner (Unsplash, free licence).
+// Served by Unsplash's image CDN at the size we need; falls back to the bundled photo.
+const HERO_PHOTO =
+  'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1920&q=75';
 import './Hero.css';
 
 export default function Hero() {
@@ -24,8 +29,12 @@ export default function Hero() {
       {/* Cinematic Full-Bleed 100vh Residential Bedroom Photography */}
       <div className="hero-media-wrap">
         <img
-          src={heroApartmentImg}
-          alt="Modern Student Apartment Bedroom"
+          src={HERO_PHOTO}
+          alt={locale === 'ar' ? 'شقة طلابية فيها ركن للمذاكرة' : 'Student apartment with a study corner'}
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.src !== heroApartmentImg) img.src = heroApartmentImg;
+          }}
           className="hero-image"
           loading="eager"
         />

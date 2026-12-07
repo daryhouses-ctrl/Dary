@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { formatCount } from '../../utils/i18n';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import './InteractiveMap.css';
 import {
   LocationService,
@@ -114,14 +115,14 @@ const CATEGORY_META: Record<
   NearbyPlace['category'],
   { icon: string; ar: string; en: string; bg: string; color: string }
 > = {
-  university: { icon: '🎓', ar: 'جامعة / كلية', en: 'University', bg: '#DBEAFE', color: '#1D4ED8' },
-  transport: { icon: '🚇', ar: 'مواصلات / مترو', en: 'Transit', bg: '#E0E7FF', color: '#4338CA' },
-  pharmacy: { icon: '💊', ar: 'صيدلية', en: 'Pharmacy', bg: '#DCFCE7', color: '#15803D' },
-  hospital: { icon: '🏥', ar: 'مستشفى / مركز طبي', en: 'Medical', bg: '#FEE2E2', color: '#B91C1C' },
-  supermarket: { icon: '🛒', ar: 'سوبر ماركت', en: 'Supermarket', bg: '#FEF3C7', color: '#B45309' },
+  university: { icon: '🎓', ar: 'جامعة / كلية', en: 'University', bg: 'var(--navy-50)', color: 'var(--navy-700)' },
+  transport: { icon: '🚇', ar: 'مواصلات / مترو', en: 'Transit', bg: 'var(--navy-50)', color: '#4338CA' },
+  pharmacy: { icon: '💊', ar: 'صيدلية', en: 'Pharmacy', bg: 'var(--success-bg)', color: 'var(--success)' },
+  hospital: { icon: '🏥', ar: 'مستشفى / مركز طبي', en: 'Medical', bg: 'var(--danger-bg)', color: 'var(--danger)' },
+  supermarket: { icon: '🛒', ar: 'سوبر ماركت', en: 'Supermarket', bg: 'var(--warning-bg)', color: 'var(--warning)' },
   restaurant: { icon: '🍽️', ar: 'مطعم', en: 'Restaurant', bg: '#FFEDD5', color: '#C2410C' },
   cafe: { icon: '☕', ar: 'كافيه / مذاكرة', en: 'Study Cafe', bg: '#F3E8FF', color: '#6B21A8' },
-  other: { icon: '📍', ar: 'خدمة قريبة', en: 'Nearby Place', bg: '#F1F5F9', color: '#475569' },
+  other: { icon: '📍', ar: 'خدمة قريبة', en: 'Nearby Place', bg: 'var(--surface-alt)', color: 'var(--ink-muted)' },
 };
 
 export default function InteractiveMap({
@@ -179,6 +180,24 @@ export default function InteractiveMap({
 
   const safeLat = activeCoords.latitude;
   const safeLng = activeCoords.longitude;
+
+  // Privacy: in approximate mode the 1 km circle must NOT be centred on the real
+  // building, otherwise its centre gives the exact location away. Shift the centre by a
+  // stable pseudo-random offset (300–600 m, derived from the property id) so it stays
+  // the same between visits but still contains the property inside the 1 km circle.
+  const approxCenter = useMemo(() => {
+    const seed = String(fullContext.id || `${safeLat.toFixed(3)},${safeLng.toFixed(3)}`);
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const angle = ((h >>> 0) % 360) * (Math.PI / 180);
+    const distKm = 0.3 + (((h >>> 9) % 1000) / 1000) * 0.3;
+    const dLat = (distKm / 111.32) * Math.cos(angle);
+    const dLng = (distKm / (111.32 * Math.cos((safeLat * Math.PI) / 180) || 1)) * Math.sin(angle);
+    return { lat: safeLat + dLat, lng: safeLng + dLng };
+  }, [fullContext.id, safeLat, safeLng]);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -883,7 +902,7 @@ export default function InteractiveMap({
               ${m.subtitle ? `<div class="dary-popup-location"><span>📍</span><span>${m.subtitle}</span></div>` : ''}
               ${(m.bedrooms || m.bathrooms) ? `
                 <div class="dary-popup-specs">
-                  ${m.bedrooms ? `<span>🛏️ ${m.bedrooms} ${locale === 'ar' ? 'غرف' : 'beds'}</span>` : ''}
+                  ${m.bedrooms ? `<span>🛏️ ${formatCount(Number(m.bedrooms), 'room', locale)}</span>` : ''}
                   ${m.bathrooms ? `<span>🚿 ${m.bathrooms} ${locale === 'ar' ? 'حمام' : 'baths'}</span>` : ''}
                 </div>
               ` : ''}
@@ -920,11 +939,11 @@ export default function InteractiveMap({
       }
     } else if (approximateLocation) {
       // 1. Draw 1 km radius circle (1000m) around the approximate location
-      const areaCircle = L.circle([safeLat, safeLng], {
+      const areaCircle = L.circle([approxCenter.lat, approxCenter.lng], {
         radius: 1000,
-        color: '#2F6BFF',
+        color: '#0B2A4A',
         weight: 1.8,
-        fillColor: '#2F6BFF',
+        fillColor: '#0B2A4A',
         fillOpacity: 0.08,
         dashArray: '6, 6',
       }).addTo(layerGroup);
@@ -934,7 +953,7 @@ export default function InteractiveMap({
         try {
           map.fitBounds(areaCircle.getBounds(), { padding: [22, 22], maxZoom: 15 });
         } catch {
-          map.setView([safeLat, safeLng], 14, { animate: false });
+          map.setView([approxCenter.lat, approxCenter.lng], 14, { animate: false });
         }
       }
 
@@ -960,7 +979,7 @@ export default function InteractiveMap({
         popupAnchor: [0, -20],
       });
 
-      const approxMarker = L.marker([safeLat, safeLng], {
+      const approxMarker = L.marker([approxCenter.lat, approxCenter.lng], {
         icon: approxIcon,
         draggable: false,
       }).addTo(layerGroup);
@@ -972,14 +991,14 @@ export default function InteractiveMap({
 
       approxMarker.bindPopup(`
         <div style="font-family: system-ui, sans-serif; direction: ${locale === 'ar' ? 'rtl' : 'ltr'}; text-align: start; min-width: 210px; padding: 4px;">
-          <div style="font-weight: 800; color: #0B2A4A; font-size: 13.5px; margin-bottom: 4px;">${popupTitle}</div>
-          <div style="font-size: 12px; color: #475569; line-height: 1.45;">${popupDesc}</div>
+          <div style="font-weight: 800; color: var(--navy-900); font-size: 13.5px; margin-bottom: 4px;">${popupTitle}</div>
+          <div style="font-size: 12px; color: var(--ink-muted); line-height: 1.45;">${popupDesc}</div>
         </div>
       `);
 
       // Radius Circle around approximate marker for nearby places search if expanded beyond 1 km
       if (showNearby && radiusKm !== 1) {
-        L.circle([safeLat, safeLng], {
+        L.circle([approxCenter.lat, approxCenter.lng], {
           radius: radiusKm * 1000,
           color: '#B69F77',
           weight: 1.5,
@@ -1029,9 +1048,9 @@ export default function InteractiveMap({
       );
       mainMarker.bindPopup(`
         <div style="font-family: system-ui, sans-serif; direction: ${locale === 'ar' ? 'rtl' : 'ltr'}; text-align: start; min-width: 190px;">
-          <div style="font-weight: 800; color: #0B2A4A; font-size: 14px;">${popupTitle}</div>
-          <div style="font-size: 12px; color: #64748B; margin-top: 3px; margin-bottom: 8px;">📍 ${popupSub}</div>
-          <a href="${popupDirUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 5px 10px; background: #2F6BFF; color: #fff; border-radius: 6px; text-decoration: none; font-size: 11.5px; font-weight: 700;">
+          <div style="font-weight: 800; color: var(--navy-900); font-size: 14px;">${popupTitle}</div>
+          <div style="font-size: 12px; color: var(--ink-muted); margin-top: 3px; margin-bottom: 8px;">📍 ${popupSub}</div>
+          <a href="${popupDirUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 5px 10px; background: var(--navy-900); color: #fff; border-radius: 6px; text-decoration: none; font-size: 11.5px; font-weight: 700;">
             🗺️ ${locale === 'ar' ? 'فتح في خرائط جوجل ↗' : 'Open in Google Maps ↗'}
           </a>
         </div>
@@ -1041,9 +1060,9 @@ export default function InteractiveMap({
       if (showNearby) {
         L.circle([safeLat, safeLng], {
           radius: radiusKm * 1000,
-          color: '#2F6BFF',
+          color: '#0B2A4A',
           weight: 1.5,
-          fillColor: '#2F6BFF',
+          fillColor: '#0B2A4A',
           fillOpacity: 0.06,
           dashArray: '6, 6',
         }).addTo(layerGroup);
@@ -1082,10 +1101,10 @@ export default function InteractiveMap({
           const m = L.marker([place.latitude, place.longitude], { icon: placeIcon }).addTo(layerGroup);
           m.bindPopup(`
             <div style="font-family: system-ui, sans-serif; direction: ${locale === 'ar' ? 'rtl' : 'ltr'}; text-align: start;">
-              <div style="font-weight: 700; color: #0B2A4A; font-size: 13px;">${meta.icon} ${
+              <div style="font-weight: 700; color: var(--navy-900); font-size: 13px;">${meta.icon} ${
             locale === 'ar' ? place.name : place.nameEn || place.name
           }</div>
-              <div style="font-size: 11px; color: #64748B; margin-top: 3px;">
+              <div style="font-size: 11px; color: var(--ink-muted); margin-top: 3px;">
                 ${place.distanceKm !== undefined ? `${place.distanceKm} ${locale === 'ar' ? 'كم' : 'km'}` : ''}
                 ${place.address ? ` • ${place.address}` : ''}
               </div>
@@ -1140,11 +1159,11 @@ export default function InteractiveMap({
       });
 
       uMarker.bindPopup(
-        `<div style="font-weight: 700; color: #065F46; font-family: system-ui, sans-serif; direction: ${
+        `<div style="font-weight: 700; color: var(--success); font-family: system-ui, sans-serif; direction: ${
           locale === 'ar' ? 'rtl' : 'ltr'
         };">
           <div>📍 ${locale === 'ar' ? 'موقعك / نقطة الانطلاق' : 'Your Starting Location'}</div>
-          <div style="font-size: 11px; color: #475569; font-weight: 500; margin-top: 2px;">${
+          <div style="font-size: 11px; color: var(--ink-muted); font-weight: 500; margin-top: 2px;">${
             locale === 'ar' ? 'اسحب النقطة الخضراء لتغيير مكان انطلاقك' : 'Drag green pin to change starting point'
           }</div>
         </div>`
@@ -1168,7 +1187,7 @@ export default function InteractiveMap({
         }).addTo(layerGroup);
 
         L.polyline(routePoints, {
-          color: travelMode === 'walking' ? '#10B981' : '#2F6BFF',
+          color: travelMode === 'walking' ? '#10B981' : '#0B2A4A',
           weight: 5,
           opacity: 0.95,
           dashArray: travelMode === 'walking' ? '8, 10' : undefined,
@@ -1200,6 +1219,7 @@ export default function InteractiveMap({
     disableUserLocation,
     hideRouteControls,
     approximateLocation,
+    approxCenter,
   ]);
 
   const distanceFromUser =
@@ -1212,8 +1232,11 @@ export default function InteractiveMap({
       ? nearbyPlaces
       : nearbyPlaces.filter((p) => p.category === selectedCategory);
 
-  const displayAddress =
-    (manualPinPickRef.current ? resolvedAddressText : '') ||
+  // In approximate (privacy) mode never show the reverse-geocoded street/building to visitors;
+  // the parent passes a safe subtitle (district, city) for them.
+  const displayAddress = approximateLocation
+    ? (subtitle || [fullContext.district, fullContext.city].filter(Boolean).join(locale === 'ar' ? '، ' : ', ') || (locale === 'ar' ? 'المنطقة التقريبية' : 'Approximate area'))
+    : (manualPinPickRef.current ? resolvedAddressText : '') ||
     formatCleanAddress(fullContext, resolvedAddressText, locale) ||
     resolvedAddressText ||
     subtitle ||
@@ -1237,13 +1260,13 @@ export default function InteractiveMap({
       className="dary-map-container"
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
     >
-      {/* Top Action Bar */}
+      {/* Top Action Bar (hidden on the property page: its section already shows the area and privacy note) */}
       <div
         style={{
           padding: '0.95rem 1.25rem',
-          backgroundColor: '#F8FAFC',
-          borderBottom: '1px solid #E2E8F0',
-          display: 'flex',
+          backgroundColor: 'var(--surface-alt)',
+          borderBottom: '1px solid var(--navy-100)',
+          display: approximateLocation && hideRouteControls ? 'none' : 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
@@ -1256,8 +1279,8 @@ export default function InteractiveMap({
               width: '36px',
               height: '36px',
               borderRadius: '10px',
-              backgroundColor: '#EFF6FF',
-              color: '#2F6BFF',
+              backgroundColor: 'var(--navy-50)',
+              color: '#0B2A4A',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1268,7 +1291,7 @@ export default function InteractiveMap({
             🗺️
           </span>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span>{title || (locale === 'ar' ? 'الخريطة التفاعلية والموقع الجغرافي' : 'Interactive Map & Location')}</span>
               {markers.length > 0 && (
                 <span className="dary-map-count-badge">
@@ -1276,28 +1299,28 @@ export default function InteractiveMap({
                 </span>
               )}
               {geocodingBusy && (
-                <span style={{ fontSize: '0.74rem', color: '#2F6BFF', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.74rem', color: 'var(--navy-900)', fontWeight: 600 }}>
                   ({locale === 'ar' ? 'جاري فهم العنوان وتحديد الشارع بالظبط...' : 'Resolving exact street address...'})
                 </span>
               )}
             </div>
-            <div style={{ fontSize: '0.82rem', color: '#1E293B', fontWeight: 700, marginTop: '2px' }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--navy-900)', fontWeight: 700, marginTop: '2px' }}>
               📍 {displayAddress}
             </div>
             {(showCoordinates || approximateLocation || editable) && (
-              <div style={{ fontSize: '0.74rem', color: '#64748B', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginTop: '2px' }}>
                 {showCoordinates && (
-                  <span style={{ direction: 'ltr', unicodeBidi: 'embed', fontFamily: 'monospace', backgroundColor: '#E2E8F0', padding: '1px 6px', borderRadius: '4px', color: '#0B2A4A' }}>
+                  <span style={{ direction: 'ltr', unicodeBidi: 'embed', fontFamily: 'monospace', backgroundColor: 'var(--navy-100)', padding: '1px 6px', borderRadius: '4px', color: 'var(--navy-900)' }}>
                     {safeLat.toFixed(5)}, {safeLng.toFixed(5)}
                   </span>
                 )}
                 {approximateLocation && (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '999px', backgroundColor: '#FEF3C7', color: '#92400E', fontSize: '0.73rem', fontWeight: 700, border: '1px solid #FDE68A' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '2px 8px', borderRadius: '999px', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)', fontSize: '0.73rem', fontWeight: 700, border: '1px solid #FDE68A' }}>
                     🛡️ {locale === 'ar' ? 'موقع تقريبي لحفظ خصوصية السكن' : 'Approximate Area (Privacy Protected)'}
                   </span>
                 )}
                 {editable && (
-                  <span style={{ color: '#2F6BFF', fontWeight: 600 }}>
+                  <span style={{ color: 'var(--navy-900)', fontWeight: 600 }}>
                     • {locale === 'ar' ? 'اضغط في أي مكان على الخريطة أو اسحب الدبوس لتحديد الموقع والعنوان تلقائياً' : 'Click map or drag pin to set location & address'}
                   </span>
                 )}
@@ -1313,7 +1336,7 @@ export default function InteractiveMap({
                 style={{
                   padding: '0.4rem 0.75rem',
                   borderRadius: '999px',
-                  backgroundColor: '#ECFDF5',
+                  backgroundColor: 'var(--success-bg)',
                   border: '1px solid #A7F3D0',
                   color: '#065F46',
                   fontSize: '0.8rem',
@@ -1331,7 +1354,7 @@ export default function InteractiveMap({
               style={{
                 padding: '0.5rem 0.95rem',
                 borderRadius: '10px',
-                backgroundColor: '#2F6BFF',
+                backgroundColor: 'var(--navy-900)',
                 color: '#FFFFFF',
                 border: 'none',
                 fontSize: '0.82rem',
@@ -1340,7 +1363,7 @@ export default function InteractiveMap({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                boxShadow: '0 2px 8px rgba(47, 107, 255, 0.25)',
+                boxShadow: '0 2px 8px rgba(11, 42, 74, 0.25)',
               }}
             >
               <span>🧭</span>
@@ -1366,7 +1389,7 @@ export default function InteractiveMap({
                 style={{
                   padding: '0.5rem 0.85rem',
                   borderRadius: '10px',
-                  backgroundColor: pickOriginMode ? '#065F46' : '#F0FDF4',
+                  backgroundColor: pickOriginMode ? 'var(--success)' : 'var(--success-bg)',
                   color: pickOriginMode ? '#FFFFFF' : '#065F46',
                   border: '1px solid #86EFAC',
                   fontSize: '0.8rem',
@@ -1397,9 +1420,9 @@ export default function InteractiveMap({
               style={{
                 padding: '0.5rem 0.9rem',
                 borderRadius: '10px',
-                backgroundColor: '#0B2A4A',
+                backgroundColor: 'var(--navy-900)',
                 color: '#FFFFFF',
-                border: '1px solid #0B2A4A',
+                border: '1px solid var(--navy-900)',
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 textDecoration: 'none',
@@ -1426,21 +1449,21 @@ export default function InteractiveMap({
         <div
           style={{
             padding: '0.85rem 1.25rem',
-            backgroundColor: '#EFF6FF',
-            borderBottom: '1px solid #DBEAFE',
+            backgroundColor: 'var(--navy-50)',
+            borderBottom: '1px solid var(--navy-50)',
             display: 'flex',
             flexDirection: 'column',
             gap: '0.55rem',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0B2A4A' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--navy-900)' }}>
               🏠 {locale === 'ar'
                 ? 'مش موجود في الشقة دلوقتي؟ اكتب عنوان الشقة أو اسم الشارع/المنطقة أو الصق رابط Google Maps وهنحددها على الـ GPS ونملأ كل الحقول تلقائياً:'
                 : 'Not at the apartment right now? Type the apartment address, street, or Google Maps link to pin GPS & auto-fill all fields:'}
             </span>
             {searchingSuggestions && (
-              <span style={{ fontSize: '0.75rem', color: '#2563EB', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--navy-900)', fontWeight: 700 }}>
                 ⏳ {locale === 'ar' ? 'جاري البحث عن اقتراحات العنوان...' : 'Searching addresses...'}
               </span>
             )}
@@ -1476,7 +1499,7 @@ export default function InteractiveMap({
                   width: '100%',
                   padding: '0.6rem 0.9rem',
                   borderRadius: '10px',
-                  border: '1.5px solid #93C5FD',
+                  border: '1.5px solid var(--navy-100)',
                   fontSize: '0.84rem',
                   backgroundColor: '#FFFFFF',
                   outline: 'none',
@@ -1493,7 +1516,7 @@ export default function InteractiveMap({
                     left: 0,
                     right: 0,
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #BFDBFE',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '12px',
                     boxShadow: '0 12px 28px rgba(11, 42, 74, 0.16)',
                     zIndex: 9999,
@@ -1510,8 +1533,8 @@ export default function InteractiveMap({
                       padding: '0.3rem 0.65rem',
                       fontSize: '0.73rem',
                       fontWeight: 700,
-                      color: '#64748B',
-                      borderBottom: '1px solid #F1F5F9',
+                      color: '#5B6F86',
+                      borderBottom: '1px solid var(--surface-alt)',
                     }}
                   >
                     <span>
@@ -1522,7 +1545,7 @@ export default function InteractiveMap({
                     <button
                       type="button"
                       onClick={() => setShowSuggestions(false)}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748B', fontWeight: 800 }}
+                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-muted)', fontWeight: 800 }}
                     >
                       ✕
                     </button>
@@ -1543,19 +1566,19 @@ export default function InteractiveMap({
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '2px',
-                        borderBottom: '1px solid #F8FAFC',
+                        borderBottom: '1px solid var(--surface-alt)',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = '#EFF6FF';
+                        e.currentTarget.style.backgroundColor = 'var(--navy-50)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.backgroundColor = 'transparent';
                       }}
                     >
-                      <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0B2A4A' }}>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                         📍 {item.title}
                       </div>
-                      <div style={{ fontSize: '0.75rem', color: '#475569' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
                         {item.subtitle}
                         {item.nearestUniversity ? ` • 🎓 أقرب جامعة: ${item.nearestUniversity} (${item.distanceToUniversityKm} كم)` : ''}
                       </div>
@@ -1575,7 +1598,7 @@ export default function InteractiveMap({
               style={{
                 padding: '0.6rem 1rem',
                 borderRadius: '10px',
-                backgroundColor: '#0B2A4A',
+                backgroundColor: 'var(--navy-900)',
                 color: '#FFFFFF',
                 border: 'none',
                 fontSize: '0.82rem',
@@ -1616,7 +1639,7 @@ export default function InteractiveMap({
                 borderRadius: '10px',
                 backgroundColor: '#FFFFFF',
                 color: '#1D4ED8',
-                border: '1.5px solid #93C5FD',
+                border: '1.5px solid var(--navy-100)',
                 fontSize: '0.8rem',
                 fontWeight: 800,
                 cursor: geocodingBusy ? 'not-allowed' : 'pointer',
@@ -1674,7 +1697,7 @@ export default function InteractiveMap({
         <div
           style={{
             padding: '0.65rem 1.25rem',
-            backgroundColor: gpsStatusMsg.type === 'success' ? '#ECFDF5' : '#FEF2F2',
+            backgroundColor: gpsStatusMsg.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
             borderBottom: `1px solid ${gpsStatusMsg.type === 'success' ? '#A7F3D0' : '#FECACA'}`,
             color: gpsStatusMsg.type === 'success' ? '#065F46' : '#B91C1C',
             fontSize: '0.83rem',
@@ -1716,7 +1739,7 @@ export default function InteractiveMap({
         {!leafletFailed ? (
           <div
             ref={mapContainerRef}
-            style={{ width: '100%', height: '100%', zIndex: 1, backgroundColor: '#F1F5F9' }}
+            style={{ width: '100%', height: '100%', zIndex: 1, backgroundColor: 'var(--surface-alt)' }}
           />
         ) : (
           <iframe
@@ -1841,7 +1864,7 @@ export default function InteractiveMap({
                 style={{
                   padding: '0.35rem 0.7rem',
                   borderRadius: '8px',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontSize: '0.82rem',
                   fontWeight: 800,
@@ -1869,7 +1892,7 @@ export default function InteractiveMap({
                     style={{
                       padding: '0.3rem 0.65rem',
                       borderRadius: '8px',
-                      backgroundColor: '#ECFDF5',
+                      backgroundColor: 'var(--success-bg)',
                       border: '1px solid #A7F3D0',
                       color: '#065F46',
                       fontSize: '0.78rem',
@@ -1882,8 +1905,8 @@ export default function InteractiveMap({
                     style={{
                       padding: '0.3rem 0.65rem',
                       borderRadius: '8px',
-                      backgroundColor: '#EFF6FF',
-                      border: '1px solid #BFDBFE',
+                      backgroundColor: 'var(--navy-50)',
+                      border: '1px solid var(--navy-100)',
                       color: '#1D4ED8',
                       fontSize: '0.78rem',
                       fontWeight: 800,
@@ -1906,9 +1929,9 @@ export default function InteractiveMap({
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: travelMode === 'walking' ? '1px solid #059669' : '1px solid #CBD5E1',
+                  border: travelMode === 'walking' ? '1px solid #059669' : '1px solid var(--navy-100)',
                   backgroundColor: travelMode === 'walking' ? '#10B981' : '#FFFFFF',
-                  color: travelMode === 'walking' ? '#FFFFFF' : '#475569',
+                  color: travelMode === 'walking' ? '#FFFFFF' : '#5B6F86',
                 }}
               >
                 🚶 {locale === 'ar' ? 'مشياً' : 'Walking'}
@@ -1922,9 +1945,9 @@ export default function InteractiveMap({
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: travelMode === 'driving' ? '1px solid #2F6BFF' : '1px solid #CBD5E1',
-                  backgroundColor: travelMode === 'driving' ? '#2F6BFF' : '#FFFFFF',
-                  color: travelMode === 'driving' ? '#FFFFFF' : '#475569',
+                  border: travelMode === 'driving' ? '1px solid var(--navy-900)' : '1px solid var(--navy-100)',
+                  backgroundColor: travelMode === 'driving' ? 'var(--navy-900)' : '#FFFFFF',
+                  color: travelMode === 'driving' ? '#FFFFFF' : '#5B6F86',
                 }}
               >
                 🚗 {locale === 'ar' ? 'بالسيارة / مواصلات' : 'Driving'}
@@ -1937,7 +1960,7 @@ export default function InteractiveMap({
                 style={{
                   padding: '0.38rem 0.8rem',
                   borderRadius: '8px',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontSize: '0.78rem',
                   fontWeight: 700,
@@ -1958,7 +1981,7 @@ export default function InteractiveMap({
                   padding: '0.35rem 0.65rem',
                   borderRadius: '8px',
                   backgroundColor: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   color: '#334155',
                   fontSize: '0.76rem',
                   fontWeight: 700,
@@ -1984,7 +2007,7 @@ export default function InteractiveMap({
                 style={{
                   padding: '0.35rem 0.55rem',
                   borderRadius: '8px',
-                  backgroundColor: '#FEE2E2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FECACA',
                   color: '#B91C1C',
                   fontSize: '0.76rem',
@@ -2032,13 +2055,13 @@ export default function InteractiveMap({
                       fontSize: '0.82rem',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#0B2A4A', fontWeight: 700 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'var(--navy-900)', fontWeight: 700 }}>
                       <span
                         style={{
                           width: '26px',
                           height: '26px',
                           borderRadius: '50%',
-                          backgroundColor: '#EFF6FF',
+                          backgroundColor: 'var(--navy-50)',
                           color: '#1D4ED8',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -2080,7 +2103,7 @@ export default function InteractiveMap({
 
       {/* Real Nearby Places Section */}
       {showNearby && (
-        <div style={{ padding: '1.15rem 1.25rem', borderTop: '1px solid #E2E8F0', backgroundColor: '#FFFFFF' }}>
+        <div style={{ padding: '1.15rem 1.25rem', borderTop: '1px solid var(--navy-100)', backgroundColor: '#FFFFFF' }}>
           <div
             style={{
               display: 'flex',
@@ -2092,7 +2115,7 @@ export default function InteractiveMap({
             }}
           >
             <div>
-              <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800, color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>🧭</span>
                 <span>
                   {locale === 'ar'
@@ -2104,7 +2127,7 @@ export default function InteractiveMap({
 
             {/* Radius Filter Selector */}
             <div className="dary-map-radius-selector">
-              <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
                 {locale === 'ar' ? 'نطاق البحث:' : 'Radius:'}
               </span>
               {[1, 3, 5].map((r) => (
@@ -2132,9 +2155,9 @@ export default function InteractiveMap({
                 fontWeight: 700,
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                border: selectedCategory === 'all' ? '1px solid #0B2A4A' : '1px solid #E2E8F0',
-                backgroundColor: selectedCategory === 'all' ? '#0B2A4A' : '#F8FAFC',
-                color: selectedCategory === 'all' ? '#FFFFFF' : '#475569',
+                border: selectedCategory === 'all' ? '1px solid var(--navy-900)' : '1px solid var(--navy-100)',
+                backgroundColor: selectedCategory === 'all' ? 'var(--navy-900)' : 'var(--surface-alt)',
+                color: selectedCategory === 'all' ? '#FFFFFF' : '#5B6F86',
               }}
             >
               {locale === 'ar' ? `الكل (${nearbyPlaces.length})` : `All (${nearbyPlaces.length})`}
@@ -2157,9 +2180,9 @@ export default function InteractiveMap({
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
-                    border: active ? `1px solid ${meta.color}` : '1px solid #E2E8F0',
-                    backgroundColor: active ? meta.bg : '#F8FAFC',
-                    color: active ? meta.color : '#475569',
+                    border: active ? `1px solid ${meta.color}` : '1px solid var(--navy-100)',
+                    backgroundColor: active ? meta.bg : 'var(--surface-alt)',
+                    color: active ? meta.color : '#5B6F86',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -2175,11 +2198,11 @@ export default function InteractiveMap({
 
           {/* Nearby Places Grid */}
           {loadingNearby ? (
-            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.85rem', color: '#64748B' }}>
+            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar' ? 'جاري البحث الفعلي عن الأماكن القريبة من هذا الموقع على الخريطة...' : 'Fetching real nearby places from map...'}
             </div>
           ) : filteredNearby.length === 0 ? (
-            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.84rem', color: '#64748B', backgroundColor: '#F8FAFC', borderRadius: '10px' }}>
+            <div style={{ padding: '1rem', textAlign: 'center', fontSize: '0.84rem', color: 'var(--ink-muted)', backgroundColor: 'var(--surface-alt)', borderRadius: '10px' }}>
               {locale === 'ar'
                 ? 'لا توجد أماكن مسجلة في هذا النطاق الصغير. جرب زيادة نطاق البحث إلى 3 أو 5 كم.'
                 : 'No places found within this small radius. Try expanding the radius to 3 or 5 km.'}
@@ -2233,8 +2256,8 @@ export default function InteractiveMap({
                       gap: '0.6rem',
                       padding: '0.65rem 0.8rem',
                       borderRadius: '12px',
-                      backgroundColor: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
+                      backgroundColor: 'var(--surface-alt)',
+                      border: '1px solid var(--navy-100)',
                       cursor: 'pointer',
                       textAlign: 'start',
                       transition: 'all 0.15s ease',
@@ -2270,7 +2293,7 @@ export default function InteractiveMap({
                         >
                           {locale === 'ar' ? place.name : place.nameEn || place.name}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {place.address || (locale === 'ar' ? `${meta.ar} • اضغط لرسم الطريق` : `${meta.en} • Click for route`)}
                         </div>
                       </div>
@@ -2279,7 +2302,7 @@ export default function InteractiveMap({
                     {place.distanceKm !== undefined && (
                       <span
                         style={{
-                          backgroundColor: '#EFF6FF',
+                          backgroundColor: 'var(--navy-50)',
                           color: '#1D4ED8',
                           padding: '2px 7px',
                           borderRadius: '6px',

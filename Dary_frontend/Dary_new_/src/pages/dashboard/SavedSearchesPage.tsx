@@ -1,3 +1,5 @@
+import DIcon from '../../components/common/DIcon';
+import { formatCount } from '../../utils/i18n';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -71,8 +73,8 @@ export default function SavedSearchesPage() {
             marginBottom: '1rem',
             padding: '0.75rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -116,7 +118,7 @@ export default function SavedSearchesPage() {
 
         {loading ? (
           <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل عمليات البحث...' : 'Loading searches...'}
             </p>
@@ -131,7 +133,7 @@ export default function SavedSearchesPage() {
           </div>
         ) : searches.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">🔍</div>
+            <div className="dary-empty-icon"><DIcon name="search" /></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد عمليات بحث محفوظة' : 'No Saved Searches'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -176,23 +178,23 @@ export default function SavedSearchesPage() {
                     </h3>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--dary-muted)' }}>
                       {item.city && (
-                        <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
-                          📍 {item.city}
+                        <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                          {item.city}
                         </span>
                       )}
                       {item.propertyType && (
-                        <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
-                          🏢 {item.propertyType}
+                        <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                          {item.propertyType}
                         </span>
                       )}
                       {(item.minPrice || item.maxPrice) && (
-                        <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
-                          💰 {item.minPrice || 0} - {item.maxPrice || '∞'} {locale === 'ar' ? 'ج.م' : 'EGP'}
+                        <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                          {item.minPrice || 0} - {item.maxPrice || '∞'} {locale === 'ar' ? 'ج.م' : 'EGP'}
                         </span>
                       )}
                       {item.rooms && (
-                        <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
-                          🛏️ {item.rooms} {locale === 'ar' ? 'غرف' : 'Rooms'}
+                        <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.6rem', borderRadius: '6px' }}>
+                          {formatCount(item.rooms, 'room', locale)}
                         </span>
                       )}
                     </div>
@@ -221,8 +223,8 @@ export default function SavedSearchesPage() {
                       style={{
                         padding: '0.5rem 0.75rem',
                         borderRadius: '8px',
-                        backgroundColor: '#FEE2E2',
-                        color: '#DC2626',
+                        backgroundColor: 'var(--danger-bg)',
+                        color: 'var(--danger)',
                         border: 'none',
                         fontSize: '0.85rem',
                         fontWeight: 600,

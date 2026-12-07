@@ -393,7 +393,7 @@ export default function RegisterPage() {
               <label htmlFor="reg-email" className="auth-label">
                 {t.auth_email_label}
                 {role === 'owner' && (
-                  <span style={{ fontWeight: 500, color: '#64748B', marginInlineStart: '0.35rem' }}>
+                  <span style={{ fontWeight: 500, color: 'var(--ink-muted)', marginInlineStart: '0.35rem' }}>
                     {locale === 'ar' ? '(اختياري)' : '(Optional)'}
                   </span>
                 )}
@@ -463,7 +463,7 @@ export default function RegisterPage() {
             <div className="auth-field-group">
               <label htmlFor="reg-whatsapp" className="auth-label">
                 {t.auth_whatsapp_label}
-                <span style={{ fontWeight: 500, color: '#64748B', marginInlineStart: '0.35rem' }}>
+                <span style={{ fontWeight: 500, color: 'var(--ink-muted)', marginInlineStart: '0.35rem' }}>
                   {locale === 'ar' ? '(اختياري)' : '(Optional)'}
                 </span>
               </label>
@@ -630,9 +630,9 @@ export default function RegisterPage() {
 
             {/* Google Sign In Divider & Button */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', margin: '1rem 0' }}>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
-              <span style={{ fontSize: '0.8rem', color: '#94A3B8', fontWeight: 600 }}>{locale === 'ar' ? 'أو' : 'OR'}</span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--navy-100)' }} />
+              <span style={{ fontSize: '0.8rem', color: 'var(--line-strong)', fontWeight: 600 }}>{locale === 'ar' ? 'أو' : 'OR'}</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--navy-100)' }} />
             </div>
 
             <a
@@ -650,9 +650,9 @@ export default function RegisterPage() {
                 width: '100%',
                 padding: '0.75rem 1rem',
                 borderRadius: '12px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--navy-100)',
                 backgroundColor: '#FFFFFF',
-                color: '#1E293B',
+                color: 'var(--navy-900)',
                 fontSize: '0.9rem',
                 fontWeight: 700,
                 textDecoration: 'none',

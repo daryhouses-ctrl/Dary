@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--navy-100);
   border-radius: 14px;
   padding-inline: 0.95rem 0.85rem;
   padding-block: 0;
@@ -28,15 +28,15 @@
 }
 
 .dary-select-trigger:hover {
-  border-color: #CBD5E1;
-  background-color: #F8FAFC;
+  border-color: var(--navy-100);
+  background-color: var(--surface-alt);
 }
 
 .dary-select-trigger.is-open,
 .dary-select-container.is-active .dary-select-trigger {
-  border-color: #2F6BFF;
+  border-color: var(--navy-900);
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(11, 42, 74, 0.12);
 }
 
 /* Trigger Label & Value */
@@ -52,7 +52,7 @@
 .dary-select-label {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #64748B;
+  color: var(--ink-muted);
   line-height: 1.1;
   margin-bottom: 2px;
   white-space: nowrap;
@@ -61,7 +61,7 @@
 .dary-select-value {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #0B2A4A;
+  color: var(--navy-900);
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -69,7 +69,7 @@
 }
 
 .dary-select-value.is-placeholder {
-  color: #94A3B8;
+  color: var(--line-strong);
   font-weight: 500;
 }
 
@@ -80,7 +80,7 @@
   gap: 6px;
   margin-inline-start: 6px;
   flex-shrink: 0;
-  color: #64748B;
+  color: var(--ink-muted);
 }
 
 .dary-select-chevron {
@@ -89,7 +89,7 @@
 
 .dary-select-chevron.is-open {
   transform: rotate(180deg);
-  color: #2F6BFF;
+  color: var(--navy-900);
 }
 
 /* Floating Menu */
@@ -101,7 +101,7 @@
   max-width: 380px;
   max-height: 260px;
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--navy-100);
   border-radius: 14px;
   box-shadow: 0 12px 32px -4px rgba(11, 42, 74, 0.14), 0 4px 12px -2px rgba(11, 42, 74, 0.05);
   z-index: 1050;
@@ -139,7 +139,7 @@
   display: flex;
   align-items: center;
   padding: 0.6rem 0.75rem 0.45rem;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid var(--surface-alt);
   background: #FFFFFF;
   flex-shrink: 0;
 }
@@ -149,19 +149,19 @@
   height: 36px;
   padding-inline: 0.75rem 1.75rem;
   border-radius: 8px;
-  border: 1px solid #E2E8F0;
-  background-color: #F8FAFC;
+  border: 1px solid var(--navy-100);
+  background-color: var(--surface-alt);
   font-family: inherit;
   font-size: 0.82rem;
-  color: #0B2A4A;
+  color: var(--navy-900);
   outline: none;
   transition: all 0.15s ease;
 }
 
 .dary-select-search-input:focus {
-  border-color: #2F6BFF;
+  border-color: var(--navy-900);
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 2px rgba(47, 107, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(11, 42, 74, 0.1);
 }
 
 .dary-select-search-clear {
@@ -171,8 +171,8 @@
   height: 18px;
   border-radius: 50%;
   border: none;
-  background: #E2E8F0;
-  color: #64748B;
+  background: var(--navy-100);
+  color: var(--ink-muted);
   font-size: 10px;
   cursor: pointer;
   display: flex;
@@ -181,8 +181,8 @@
 }
 
 .dary-select-search-clear:hover {
-  background: #CBD5E1;
-  color: #0B2A4A;
+  background: var(--navy-100);
+  color: var(--navy-900);
 }
 
 /* Scrollable Options List */
@@ -234,26 +234,26 @@
 
 .dary-select-option:hover,
 .dary-select-option.is-highlighted {
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
 }
 
 .dary-select-option.is-selected {
-  background-color: #EFF6FF;
-  color: #2F6BFF;
+  background-color: var(--navy-50);
+  color: var(--navy-900);
   font-weight: 700;
 }
 
 .dary-select-option-text {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #0B2A4A;
+  color: var(--navy-900);
   line-height: 1.3;
   flex: 1;
   word-break: break-word;
 }
 
 .dary-select-option.is-selected .dary-select-option-text {
-  color: #2F6BFF;
+  color: var(--navy-900);
   font-weight: 700;
 }
 
@@ -268,28 +268,28 @@
 .dary-select-option-count {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #64748B;
-  background: #F1F5F9;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
   padding: 2px 7px;
   border-radius: 999px;
 }
 
 .dary-select-option.is-selected .dary-select-option-count {
-  background: #DBEAFE;
-  color: #1E40AF;
+  background: var(--navy-50);
+  color: var(--navy-700);
 }
 
 .dary-select-option-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #B69F77;
+  color: var(--sand-500);
   background: rgba(182, 159, 119, 0.12);
   padding: 2px 6px;
   border-radius: 6px;
 }
 
 .dary-select-check {
-  color: #2F6BFF;
+  color: var(--navy-900);
   flex-shrink: 0;
 }
 
@@ -298,7 +298,7 @@
   padding: 1.25rem 0.85rem;
   text-align: center;
   font-size: 0.82rem;
-  color: #94A3B8;
+  color: var(--line-strong);
   font-weight: 600;
 }
 

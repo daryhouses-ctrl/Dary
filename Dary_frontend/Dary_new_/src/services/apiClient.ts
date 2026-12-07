@@ -259,6 +259,11 @@ export class ApiClient {
       headers.set('Content-Type', 'application/json');
     }
 
+    // Tell the backend which language to answer in (its i18n reads Accept-Language)
+    if (!headers.has('Accept-Language') && typeof document !== 'undefined') {
+      headers.set('Accept-Language', document.documentElement.lang === 'en' ? 'en' : 'ar');
+    }
+
     // Protected endpoint check - don't refresh on auth-specific routes
     const isAuthEndpoint =
       endpoint.includes('/auth/login') ||
@@ -367,11 +372,13 @@ export class ApiClient {
         const json = await response.json().catch(() => null);
 
         if (!response.ok) {
-          let message =
+          let message = humanizeApiMessage(
             json?.message ||
             json?.error?.message ||
             response.statusText ||
-            'Request failed';
+            'Request failed',
+            response.status,
+          );
           
           if (json?.errors && Array.isArray(json.errors) && json.errors.length > 0) {
             const details = json.errors.map((e: any) => e.message || `${e.path || e.field}: ${e.message}`).join(', ');
@@ -521,4 +528,25 @@ export class ApiClient {
   static delete<T>(endpoint: string, options?: RequestOptions): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: 'DELETE' });
   }
+}
+
+
+/**
+ * The backend sometimes answers with an untranslated i18n key such as "property.notFound".
+ * Never show those raw keys to users: fall back to a readable message for the HTTP status.
+ */
+function humanizeApiMessage(message: string, status: number): string {
+  const looksLikeKey = /^[a-zA-Z]+(\.[a-zA-Z0-9_]+)+$/.test(String(message).trim());
+  if (!looksLikeKey) return message;
+  const ar = typeof document === 'undefined' || document.documentElement.lang !== 'en';
+  const byStatus: Record<number, [string, string]> = {
+    400: ['البيانات المدخلة غير صحيحة، راجعها وحاول مرة أخرى.', 'Some of the information you entered is invalid. Please check it and try again.'],
+    401: ['البريد الإلكتروني أو كلمة المرور غير صحيحة، أو انتهت الجلسة.', 'Incorrect email or password, or your session has expired.'],
+    403: ['ليس لديك صلاحية للقيام بهذا الإجراء.', 'You do not have permission to do this.'],
+    404: ['العنصر المطلوب غير موجود أو تم حذفه.', 'The requested item was not found or has been removed.'],
+    409: ['هذا العنصر موجود بالفعل.', 'This item already exists.'],
+    429: ['محاولات كثيرة، انتظر قليلًا ثم حاول مرة أخرى.', 'Too many attempts. Please wait a moment and try again.'],
+  };
+  const pair = byStatus[status] || ['حدث خطأ غير متوقع، حاول مرة أخرى.', 'Something went wrong. Please try again.'];
+  return ar ? pair[0] : pair[1];
 }

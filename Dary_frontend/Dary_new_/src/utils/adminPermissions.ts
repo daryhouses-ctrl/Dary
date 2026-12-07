@@ -168,7 +168,7 @@ export const ADMIN_ROLE_PRESETS: AdminRolePreset[] = [
     nameAr: 'مشرف معاينة واعتماد سكنات',
     nameEn: 'Property Inspection Specialist',
     modules: ['properties'],
-    badgeColor: '#16A34A',
+    badgeColor: 'var(--success)',
   },
   {
     id: 'SUPPORT',
@@ -189,14 +189,14 @@ export const ADMIN_ROLE_PRESETS: AdminRolePreset[] = [
     nameAr: 'مشرف محتوى وبلاغات وتقييمات',
     nameEn: 'Content & Trust Moderator',
     modules: ['reports', 'reviews'],
-    badgeColor: '#D97706',
+    badgeColor: 'var(--warning)',
   },
   {
     id: 'FULL',
     nameAr: 'مدير نظام كامل الصلاحيات',
     nameEn: 'Full Administrator',
     modules: ['properties', 'tickets', 'bookings', 'reports', 'reviews', 'users', 'analytics', 'calendar'],
-    badgeColor: '#0B2A4A',
+    badgeColor: 'var(--navy-900)',
   },
 ];
 

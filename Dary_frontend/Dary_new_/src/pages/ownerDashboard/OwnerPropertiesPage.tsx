@@ -1,3 +1,5 @@
+import DIcon from '../../components/common/DIcon';
+import { formatCount } from '../../utils/i18n';
 import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -260,34 +262,34 @@ export default function OwnerPropertiesPage() {
 
       if (isFull) {
         return (
-          <span className="dary-badge dary-badge-cancelled" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>
-            🔒 {locale === 'ar' ? 'معتمد (محجوز بالكامل)' : 'Approved (Booked)'}
+          <span className="dary-badge dary-badge-cancelled" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}>
+            {locale === 'ar' ? 'معتمد (محجوز بالكامل)' : 'Approved (Booked)'}
           </span>
         );
       }
       if (isPartial) {
         return (
-          <span className="dary-badge dary-badge-pending" style={{ backgroundColor: '#FEF3C7', color: '#92400E' }}>
-            ⚠️ {locale === 'ar' ? 'معتمد (محجوز جزئياً)' : 'Approved (Partial)'}
+          <span className="dary-badge dary-badge-pending" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            {locale === 'ar' ? 'معتمد (محجوز جزئياً)' : 'Approved (Partial)'}
           </span>
         );
       }
       return (
-        <span className="dary-badge dary-badge-closed" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
+        <span className="dary-badge dary-badge-closed" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
           ✓ {locale === 'ar' ? 'معتمد ومتاح' : 'Approved & Live'}
         </span>
       );
     }
     if (isPendingStatus(status)) {
       return (
-        <span className="dary-badge dary-badge-pending" style={{ backgroundColor: '#FEF9C3', color: '#A16207' }}>
-          ⏳ {locale === 'ar' ? 'قيد مراجعة الإدارة' : 'Pending Review'}
+        <span className="dary-badge dary-badge-pending" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+          {locale === 'ar' ? 'قيد مراجعة الإدارة' : 'Pending Review'}
         </span>
       );
     }
     if (s === 'REJECTED') {
       return (
-        <span className="dary-badge dary-badge-cancelled" style={{ color: '#DC2626', backgroundColor: '#FEE2E2' }}>
+        <span className="dary-badge dary-badge-cancelled" style={{ color: 'var(--danger)', backgroundColor: 'var(--danger-bg)' }}>
           ✕ {locale === 'ar' ? 'مرفوض' : 'Rejected'}
         </span>
       );
@@ -295,7 +297,7 @@ export default function OwnerPropertiesPage() {
     if (s === 'SUSPENDED') {
       return (
         <span className="dary-badge dary-badge-cancelled">
-          ⏸️ {locale === 'ar' ? 'معلّق' : 'Suspended'}
+          {locale === 'ar' ? 'معلّق' : 'Suspended'}
         </span>
       );
     }
@@ -423,7 +425,7 @@ export default function OwnerPropertiesPage() {
       if (isBookingConstraint) {
         setDeleteModalBlockedReason(
           locale === 'ar'
-            ? 'تعذر حذف العقار لوجود سجلات حجوزات مرتبطة به في قاعدة البيانات. لا يمكن حذف العقار طالما ارتبطت به حجوزات، ولكن يمكنك إيقاف عرضه للطلاب عبر زر (🟢 متاح / 🔴 غير متاح).'
+            ? 'تعذر حذف العقار لوجود سجلات حجوزات مرتبطة به في قاعدة البيانات. لا يمكن حذف العقار طالما ارتبطت به حجوزات، ولكن يمكنك إيقاف عرضه للطلاب عبر زر (متاح / غير متاح).'
             : 'Cannot delete this property because booking records are linked to it in the database. You can hide it from students using the Availability toggle instead.'
         );
       } else {
@@ -565,8 +567,8 @@ export default function OwnerPropertiesPage() {
             marginBottom: '1rem',
             padding: '0.85rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: pageMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: pageMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: pageMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: pageMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${pageMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -590,7 +592,7 @@ export default function OwnerPropertiesPage() {
       <div className="dary-welcome-card" style={{ marginBottom: '1.5rem' }}>
         <div>
           <h1 className="dary-welcome-title">
-            {locale === 'ar' ? 'عقاراتي المسجلة 🏢' : 'My Registered Properties 🏢'}
+            {locale === 'ar' ? 'عقاراتي المسجلة ' : 'My Registered Properties '}
           </h1>
           <p className="dary-welcome-subtitle">
             {locale === 'ar'
@@ -603,7 +605,7 @@ export default function OwnerPropertiesPage() {
           <Link
             to="new"
             className="dary-primary-btn"
-            style={{ textDecoration: 'none', backgroundColor: '#16A34A', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
           >
             <span>+</span>
             <span>{locale === 'ar' ? 'إضافة عقار جديد' : 'Add New Property'}</span>
@@ -614,8 +616,8 @@ export default function OwnerPropertiesPage() {
       {/* 2. Quick Metrics Row */}
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
-            🏢
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+            <DIcon name="building" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -628,7 +630,7 @@ export default function OwnerPropertiesPage() {
         </div>
 
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#16A34A' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
             ✓
           </div>
           <div>
@@ -642,8 +644,8 @@ export default function OwnerPropertiesPage() {
         </div>
 
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF9C3', color: '#CA8A04' }}>
-            ⏳
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="clock" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -704,7 +706,7 @@ export default function OwnerPropertiesPage() {
                 setSearchQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder={locale === 'ar' ? '🔍 ابحث بالعنوان أو المدينة أو الحي...' : '🔍 Search by title, city, district...'}
+              placeholder={locale === 'ar' ? 'ابحث بالعنوان أو المدينة أو الحي...' : 'Search by title, city, district...'}
               className="dary-input"
               style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem', margin: 0 }}
             />
@@ -716,7 +718,7 @@ export default function OwnerPropertiesPage() {
       <div className="dary-section-card">
         {loading ? (
           <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل العقارات...' : 'Loading properties...'}
             </p>
@@ -731,7 +733,7 @@ export default function OwnerPropertiesPage() {
           </div>
         ) : filteredProperties.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">🏢</div>
+            <div className="dary-empty-icon"><DIcon name="building" /></div>
             <h4 className="dary-empty-title">
               {statusFilter === 'ALL' && !searchQuery
                 ? locale === 'ar'
@@ -808,7 +810,7 @@ export default function OwnerPropertiesPage() {
                     transition: 'transform 0.2s ease, box-shadow 0.2s ease',
                   }}
                 >
-                  <div style={{ position: 'relative', height: '180px', backgroundColor: '#F1F5F9' }}>
+                  <div style={{ position: 'relative', height: '180px', backgroundColor: 'var(--surface-alt)' }}>
                     <img
                       src={image}
                       alt={property.title}
@@ -827,21 +829,21 @@ export default function OwnerPropertiesPage() {
                       {property.title}
                     </h3>
                     <p style={{ margin: '0 0 0.75rem', fontSize: '0.825rem', color: 'var(--dary-muted)' }}>
-                      📍 {property.city ? `${property.city} • ` : ''}
+                      {property.city ? `${property.city} • ` : ''}
                       {property.address || property.district || property.governorate || ''}
                     </p>
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem', fontSize: '0.8rem', color: 'var(--dary-muted)' }}>
-                      <span style={{ backgroundColor: '#F8FAFC', padding: '0.25rem 0.65rem', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                        🏢 {getPropertyTypeLabel(property.propertyType)}
+                      <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.25rem 0.65rem', borderRadius: '6px', border: '1px solid var(--navy-100)' }}>
+                        {getPropertyTypeLabel(property.propertyType)}
                       </span>
-                      <span style={{ backgroundColor: '#F8FAFC', padding: '0.25rem 0.65rem', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                        🛏️ {roomCount} {locale === 'ar' ? 'غرف' : 'Rooms'}
+                      <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.25rem 0.65rem', borderRadius: '6px', border: '1px solid var(--navy-100)' }}>
+                        {formatCount(roomCount, 'room', locale)}
                       </span>
                     </div>
 
                     {isPending && (
-                      <div style={{ backgroundColor: '#FEF9C3', border: '1px solid #FDE047', borderRadius: '8px', padding: '0.5rem 0.75rem', marginBottom: '0.85rem', fontSize: '0.775rem', color: '#854D0E', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <div style={{ backgroundColor: 'var(--warning-bg)', border: '1px solid #FDE047', borderRadius: '8px', padding: '0.5rem 0.75rem', marginBottom: '0.85rem', fontSize: '0.775rem', color: '#854D0E', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <span>ℹ️</span>
                         <span>{locale === 'ar' ? 'قيد مراجعة واعتماد الإدارة ليظهر للطلاب' : 'Under admin review to go live'}</span>
                       </div>
@@ -850,20 +852,20 @@ export default function OwnerPropertiesPage() {
                     {isRejected && (
                       <div
                         style={{
-                          backgroundColor: '#FEF2F2',
+                          backgroundColor: 'var(--danger-bg)',
                           border: '1px solid #FECACA',
                           borderRadius: '8px',
                           padding: '0.65rem 0.85rem',
                           marginBottom: '0.85rem',
                           fontSize: '0.8rem',
-                          color: '#991B1B',
+                          color: 'var(--danger)',
                         }}
                       >
                         <div style={{ fontWeight: 700, marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <span>🚫</span>
+                          <span><DIcon name="ban" /></span>
                           <span>{locale === 'ar' ? 'سبب رفض النشر من الإدارة:' : 'Rejection Reason from Admin:'}</span>
                         </div>
-                        <p style={{ margin: 0, fontSize: '0.825rem', color: '#B91C1C', lineHeight: 1.5, wordBreak: 'break-word' }}>
+                        <p style={{ margin: 0, fontSize: '0.825rem', color: 'var(--danger)', lineHeight: 1.5, wordBreak: 'break-word' }}>
                           {rejectReasonText || (locale === 'ar' ? 'لم يتم إرفاق سبب محدد. يرجى مراجعة تفاصيل العقار وتحديثها.' : 'No specific reason provided. Please review property details.')}
                         </p>
                       </div>
@@ -889,19 +891,19 @@ export default function OwnerPropertiesPage() {
                           style={{
                             padding: '0.35rem 0.65rem',
                             borderRadius: '6px',
-                            border: '1px solid #CBD5E1',
-                            backgroundColor: property.isAvailable !== false ? '#F0FDF4' : '#FEF2F2',
-                            color: property.isAvailable !== false ? '#15803D' : '#DC2626',
+                            border: '1px solid var(--navy-100)',
+                            backgroundColor: property.isAvailable !== false ? 'var(--success-bg)' : 'var(--danger-bg)',
+                            color: property.isAvailable !== false ? 'var(--success)' : 'var(--danger)',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             cursor: actionLoadingId === property.id ? 'not-allowed' : 'pointer',
                           }}
                         >
                           {actionLoadingId === property.id
-                            ? '⏳'
+                            ? ''
                             : property.isAvailable !== false
-                            ? (locale === 'ar' ? '🟢 متاح' : '🟢 Active')
-                            : (locale === 'ar' ? '🔴 غير متاح' : '🔴 Hidden')}
+                            ? (locale === 'ar' ? 'متاح' : 'Active')
+                            : (locale === 'ar' ? 'غير متاح' : 'Hidden')}
                         </button>
 
                         {/* Manage Rooms */}
@@ -911,15 +913,15 @@ export default function OwnerPropertiesPage() {
                           style={{
                             padding: '0.35rem 0.65rem',
                             borderRadius: '6px',
-                            border: '1px solid #2F6BFF',
-                            backgroundColor: '#EFF6FF',
-                            color: '#2F6BFF',
+                            border: '1px solid var(--navy-900)',
+                            backgroundColor: 'var(--navy-50)',
+                            color: 'var(--navy-900)',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             cursor: 'pointer',
                           }}
                         >
-                          🛏️ {locale === 'ar' ? 'الغرف' : 'Rooms'}
+                          {locale === 'ar' ? 'الغرف' : 'Rooms'}
                         </button>
 
                         {/* Image Manager */}
@@ -938,7 +940,7 @@ export default function OwnerPropertiesPage() {
                             cursor: 'pointer',
                           }}
                         >
-                          🖼️ {locale === 'ar' ? 'الصور' : 'Images'}
+                          {locale === 'ar' ? 'الصور' : 'Images'}
                         </button>
 
                         {/* Edit Property */}
@@ -949,8 +951,8 @@ export default function OwnerPropertiesPage() {
                             padding: '0.35rem 0.65rem',
                             borderRadius: '6px',
                             border: '1px solid #FCD34D',
-                            backgroundColor: '#FFFBEB',
-                            color: '#92400E',
+                            backgroundColor: 'var(--warning-bg)',
+                            color: 'var(--warning)',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             textDecoration: 'none',
@@ -959,7 +961,7 @@ export default function OwnerPropertiesPage() {
                             gap: '0.2rem',
                           }}
                         >
-                          ✏️ {locale === 'ar' ? 'تعديل' : 'Edit'}
+                          {locale === 'ar' ? 'تعديل' : 'Edit'}
                         </Link>
 
                         {/* View Listing */}
@@ -968,7 +970,7 @@ export default function OwnerPropertiesPage() {
                           style={{
                             padding: '0.35rem 0.65rem',
                             borderRadius: '6px',
-                            backgroundColor: '#0B2A4A',
+                            backgroundColor: 'var(--navy-900)',
                             color: '#FFFFFF',
                             fontSize: '0.75rem',
                             fontWeight: 600,
@@ -998,16 +1000,16 @@ export default function OwnerPropertiesPage() {
                               style={{
                                 padding: '0.35rem 0.55rem',
                                 borderRadius: '6px',
-                                border: hasBooking ? '1px solid #CBD5E1' : '1px solid #FCA5A5',
-                                backgroundColor: hasBooking ? '#F8FAFC' : '#FEF2F2',
-                                color: hasBooking ? '#64748B' : '#DC2626',
+                                border: hasBooking ? '1px solid var(--navy-100)' : '1px solid #FCA5A5',
+                                backgroundColor: hasBooking ? 'var(--surface-alt)' : 'var(--danger-bg)',
+                                color: hasBooking ? 'var(--ink-muted)' : 'var(--danger)',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 cursor: actionLoadingId === property.id ? 'not-allowed' : 'pointer',
                                 opacity: hasBooking ? 0.85 : 1,
                               }}
                             >
-                              {actionLoadingId === property.id ? '⏳' : hasBooking ? '🔒' : '🗑️'}
+                              {actionLoadingId === property.id ? '' : hasBooking ? '' : ''}
                             </button>
                           );
                         })()}
@@ -1070,13 +1072,13 @@ export default function OwnerPropertiesPage() {
             }}
           >
             {/* Modal Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid var(--navy-100)', paddingBottom: '0.75rem' }}>
               <div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0B2A4A', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>🛏️</span>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span><DIcon name="bed" /></span>
                   <span>{locale === 'ar' ? 'إدارة غرف وأسرة العقار' : 'Manage Rooms & Beds'}</span>
                 </h3>
-                <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+                <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
                   {manageRoomsProperty.title}
                 </p>
               </div>
@@ -1088,7 +1090,7 @@ export default function OwnerPropertiesPage() {
                   border: 'none',
                   fontSize: '1.5rem',
                   cursor: 'pointer',
-                  color: '#64748B',
+                  color: 'var(--ink-muted)',
                 }}
               >
                 ×
@@ -1102,8 +1104,8 @@ export default function OwnerPropertiesPage() {
                   marginBottom: '1.25rem',
                   padding: '0.75rem 1rem',
                   borderRadius: '8px',
-                  backgroundColor: roomModalMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-                  color: roomModalMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+                  backgroundColor: roomModalMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+                  color: roomModalMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                 }}
@@ -1114,12 +1116,12 @@ export default function OwnerPropertiesPage() {
 
             {/* Existing Rooms Section */}
             <div style={{ marginBottom: '2rem' }}>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.85rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.85rem' }}>
                 {locale === 'ar' ? '1. الغرف الحالية المسجلة' : '1. Existing Rooms'} ({roomsList.length})
               </h4>
 
               {roomsList.length === 0 ? (
-                <div style={{ padding: '1.5rem', textAlign: 'center', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px dashed #CBD5E1', color: '#64748B', fontSize: '0.875rem' }}>
+                <div style={{ padding: '1.5rem', textAlign: 'center', backgroundColor: 'var(--surface-alt)', borderRadius: '10px', border: '1px dashed var(--navy-100)', color: 'var(--ink-muted)', fontSize: '0.875rem' }}>
                   {locale === 'ar' ? 'لا توجد غرف مسجلة لهذا السكن بعد. يمكنك إضافة أول غرفة بالأسفل.' : 'No rooms registered yet. Add a room below.'}
                 </div>
               ) : (
@@ -1135,7 +1137,7 @@ export default function OwnerPropertiesPage() {
                       <div
                         key={room.id || idx}
                         style={{
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid var(--navy-100)',
                           borderRadius: '10px',
                           padding: '1rem',
                           backgroundColor: isEditing ? '#F0F9FF' : '#FFFFFF',
@@ -1146,8 +1148,8 @@ export default function OwnerPropertiesPage() {
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.95rem' }}>
-                              🚪 {locale === 'ar' ? `غرفة ${rType}` : `Room ${rType}`}
+                            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.95rem' }}>
+                              {locale === 'ar' ? `غرفة ${rType}` : `Room ${rType}`}
                             </span>
                             <span
                               style={{
@@ -1155,8 +1157,8 @@ export default function OwnerPropertiesPage() {
                                 borderRadius: '9999px',
                                 fontSize: '0.72rem',
                                 fontWeight: 700,
-                                backgroundColor: rAvail > 0 ? '#DCFCE7' : '#FEE2E2',
-                                color: rAvail > 0 ? '#15803D' : '#B91C1C',
+                                backgroundColor: rAvail > 0 ? 'var(--success-bg)' : 'var(--danger-bg)',
+                                color: rAvail > 0 ? 'var(--success)' : 'var(--danger)',
                               }}
                             >
                               {rAvail > 0 ? (locale === 'ar' ? 'شاغر' : 'Available') : (locale === 'ar' ? 'ممتلئ' : 'Full')}
@@ -1177,15 +1179,15 @@ export default function OwnerPropertiesPage() {
                                   style={{
                                     padding: '0.3rem 0.6rem',
                                     borderRadius: '6px',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--navy-100)',
                                     backgroundColor: '#FFFFFF',
-                                    color: '#0B2A4A',
+                                    color: 'var(--navy-900)',
                                     fontSize: '0.75rem',
                                     fontWeight: 600,
                                     cursor: 'pointer',
                                   }}
                                 >
-                                  ✏️ {locale === 'ar' ? 'تعديل' : 'Edit'}
+                                  {locale === 'ar' ? 'تعديل' : 'Edit'}
                                 </button>
                                 {room.id && (
                                   <button
@@ -1195,14 +1197,14 @@ export default function OwnerPropertiesPage() {
                                       padding: '0.3rem 0.6rem',
                                       borderRadius: '6px',
                                       border: '1px solid #FCA5A5',
-                                      backgroundColor: '#FEF2F2',
-                                      color: '#DC2626',
+                                      backgroundColor: 'var(--danger-bg)',
+                                      color: 'var(--danger)',
                                       fontSize: '0.75rem',
                                       fontWeight: 600,
                                       cursor: 'pointer',
                                     }}
                                   >
-                                    🗑️ {locale === 'ar' ? 'حذف' : 'Delete'}
+                                    {locale === 'ar' ? 'حذف' : 'Delete'}
                                   </button>
                                 )}
                               </>
@@ -1216,7 +1218,7 @@ export default function OwnerPropertiesPage() {
                                     padding: '0.3rem 0.75rem',
                                     borderRadius: '6px',
                                     border: 'none',
-                                    backgroundColor: '#16A34A',
+                                    backgroundColor: 'var(--success)',
                                     color: '#FFFFFF',
                                     fontSize: '0.75rem',
                                     fontWeight: 700,
@@ -1232,9 +1234,9 @@ export default function OwnerPropertiesPage() {
                                   style={{
                                     padding: '0.3rem 0.6rem',
                                     borderRadius: '6px',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--navy-100)',
                                     backgroundColor: '#FFFFFF',
-                                    color: '#475569',
+                                    color: 'var(--ink-muted)',
                                     fontSize: '0.75rem',
                                     cursor: 'pointer',
                                   }}
@@ -1248,9 +1250,9 @@ export default function OwnerPropertiesPage() {
 
                         {/* Room Details / Edit Row */}
                         {isEditing ? (
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', paddingTop: '0.5rem', borderTop: '1px dashed #CBD5E1' }}>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', paddingTop: '0.5rem', borderTop: '1px dashed var(--navy-100)' }}>
                             <div>
-                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#475569', marginBottom: '0.2rem' }}>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.2rem' }}>
                                 {locale === 'ar' ? 'سعر السرير (ج.م):' : 'Bed Price (EGP):'}
                               </label>
                               <input
@@ -1258,11 +1260,11 @@ export default function OwnerPropertiesPage() {
                                 min={1}
                                 value={editPrice}
                                 onChange={(e) => setEditPrice(Number(e.target.value))}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                               />
                             </div>
                             <div>
-                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#475569', marginBottom: '0.2rem' }}>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.2rem' }}>
                                 {locale === 'ar' ? 'إجمالي الأسرة:' : 'Total Beds:'}
                               </label>
                               <input
@@ -1270,11 +1272,11 @@ export default function OwnerPropertiesPage() {
                                 min={1}
                                 value={editTotalBeds}
                                 onChange={(e) => setEditTotalBeds(Number(e.target.value))}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                               />
                             </div>
                             <div>
-                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#475569', marginBottom: '0.2rem' }}>
+                              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.2rem' }}>
                                 {locale === 'ar' ? 'الأسرة الشاغرة:' : 'Available Beds:'}
                               </label>
                               <input
@@ -1283,17 +1285,17 @@ export default function OwnerPropertiesPage() {
                                 max={editTotalBeds}
                                 value={editAvailableBeds}
                                 onChange={(e) => setEditAvailableBeds(Number(e.target.value))}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                               />
                             </div>
                           </div>
                         ) : (
-                          <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.825rem', color: '#64748B', flexWrap: 'wrap' }}>
-                            <span>💰 {locale === 'ar' ? 'سعر السرير:' : 'Bed Price:'} <strong style={{ color: '#0B2A4A' }}>{Number(rPrice).toLocaleString()} ج.م</strong></span>
-                            <span>🛏️ {locale === 'ar' ? 'الأسرة المتاحة:' : 'Available Beds:'} <strong style={{ color: '#0B2A4A' }}>{rAvail} من أصل {rTotal}</strong></span>
+                          <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.825rem', color: 'var(--ink-muted)', flexWrap: 'wrap' }}>
+                            <span>{locale === 'ar' ? 'سعر السرير:' : 'Bed Price:'} <strong style={{ color: 'var(--navy-900)' }}>{Number(rPrice).toLocaleString()} ج.م</strong></span>
+                            <span>{locale === 'ar' ? 'الأسرة المتاحة:' : 'Available Beds:'} <strong style={{ color: 'var(--navy-900)' }}>{rAvail} من أصل {rTotal}</strong></span>
                             {room.photoUrl && (
-                              <a href={room.photoUrl} target="_blank" rel="noreferrer" style={{ color: '#2F6BFF', textDecoration: 'underline' }}>
-                                📷 {locale === 'ar' ? 'صورة الغرفة' : 'Room Photo'}
+                              <a href={room.photoUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--navy-900)', textDecoration: 'underline' }}>
+                                {locale === 'ar' ? 'صورة الغرفة' : 'Room Photo'}
                               </a>
                             )}
                           </div>
@@ -1306,16 +1308,16 @@ export default function OwnerPropertiesPage() {
             </div>
 
             {/* Add New Room Section */}
-            <div style={{ backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0', padding: '1.25rem' }}>
-              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <span>➕</span>
+            <div style={{ backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px solid var(--navy-100)', padding: '1.25rem' }}>
+              <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <span><DIcon name="plus" /></span>
                 <span>{locale === 'ar' ? '2. إضافة غرفة جديدة لهذا السكن' : '2. Add New Room'}</span>
               </h4>
 
               <form onSubmit={handleAddRoom}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.85rem', marginBottom: '1rem' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '0.25rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
                       {locale === 'ar' ? 'نوع الغرفة' : 'Room Type'} *
                     </label>
                     <select
@@ -1327,7 +1329,7 @@ export default function OwnerPropertiesPage() {
                         setNewTotalBeds(defaultBeds);
                         setNewAvailableBeds(defaultBeds);
                       }}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem', backgroundColor: '#FFFFFF' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem', backgroundColor: '#FFFFFF' }}
                     >
                       <option value="SINGLE">{locale === 'ar' ? 'فردية (SINGLE - سرير واحد)' : 'Single (1 Bed)'}</option>
                       <option value="DOUBLE">{locale === 'ar' ? 'ثنائية (DOUBLE - سريرين)' : 'Double (2 Beds)'}</option>
@@ -1337,7 +1339,7 @@ export default function OwnerPropertiesPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '0.25rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
                       {locale === 'ar' ? 'سعر السرير شهرياً (ج.م)' : 'Price Per Bed (EGP)'} *
                     </label>
                     <input
@@ -1346,12 +1348,12 @@ export default function OwnerPropertiesPage() {
                       min={100}
                       value={newPricePerBed}
                       onChange={(e) => setNewPricePerBed(Number(e.target.value))}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '0.25rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
                       {locale === 'ar' ? 'إجمالي الأسرة' : 'Total Beds'} *
                     </label>
                     <input
@@ -1365,12 +1367,12 @@ export default function OwnerPropertiesPage() {
                         setNewTotalBeds(val);
                         if (newAvailableBeds > val) setNewAvailableBeds(val);
                       }}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '0.25rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
                       {locale === 'ar' ? 'الأسرة الشاغرة حالياً' : 'Available Beds'} *
                     </label>
                     <input
@@ -1380,13 +1382,13 @@ export default function OwnerPropertiesPage() {
                       max={newTotalBeds}
                       value={newAvailableBeds}
                       onChange={(e) => setNewAvailableBeds(Number(e.target.value))}
-                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid #CBD5E1', fontSize: '0.85rem' }}
+                      style={{ width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--navy-100)', fontSize: '0.85rem' }}
                     />
                   </div>
                 </div>
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '0.25rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
                     {locale === 'ar' ? 'صورة الغرفة (اختياري)' : 'Room Photo (Optional)'}
                   </label>
                   <input
@@ -1404,9 +1406,9 @@ export default function OwnerPropertiesPage() {
                     style={{
                       padding: '0.55rem 1.15rem',
                       borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       backgroundColor: '#FFFFFF',
-                      color: '#475569',
+                      color: 'var(--ink-muted)',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}
@@ -1420,7 +1422,7 @@ export default function OwnerPropertiesPage() {
                       padding: '0.55rem 1.35rem',
                       borderRadius: '8px',
                       border: 'none',
-                      backgroundColor: '#2F6BFF',
+                      backgroundColor: 'var(--navy-900)',
                       color: '#FFFFFF',
                       fontWeight: 700,
                       cursor: isAddingRoom ? 'not-allowed' : 'pointer',
@@ -1428,7 +1430,7 @@ export default function OwnerPropertiesPage() {
                   >
                     {isAddingRoom
                       ? (locale === 'ar' ? 'جاري الإضافة...' : 'Adding...')
-                      : (locale === 'ar' ? '➕ إضافة الغرفة' : '➕ Add Room')}
+                      : (locale === 'ar' ? 'إضافة الغرفة' : 'Add Room')}
                   </button>
                 </div>
               </form>
@@ -1480,7 +1482,7 @@ export default function OwnerPropertiesPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: '2.6rem', textAlign: 'center', marginBottom: '0.6rem' }}>
-              {deleteModalBlockedReason ? '🔒' : '🗑️'}
+              {deleteModalBlockedReason ? '' : ''}
             </div>
 
             <h3
@@ -1488,7 +1490,7 @@ export default function OwnerPropertiesPage() {
                 margin: '0 0 0.5rem',
                 fontSize: '1.15rem',
                 fontWeight: 800,
-                color: deleteModalBlockedReason ? '#92400E' : '#991B1B',
+                color: deleteModalBlockedReason ? 'var(--warning)' : 'var(--danger)',
                 textAlign: 'center',
               }}
             >
@@ -1503,8 +1505,8 @@ export default function OwnerPropertiesPage() {
 
             <div
               style={{
-                backgroundColor: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                backgroundColor: 'var(--surface-alt)',
+                border: '1px solid var(--navy-100)',
                 borderRadius: '10px',
                 padding: '0.65rem 0.9rem',
                 marginBottom: '1rem',
@@ -1514,19 +1516,19 @@ export default function OwnerPropertiesPage() {
                 fontSize: '0.92rem',
               }}
             >
-              🏢 {deleteModalProperty.title}
+              {deleteModalProperty.title}
             </div>
 
             {deleteModalBlockedReason ? (
               <div
                 style={{
-                  backgroundColor: '#FFFBEB',
+                  backgroundColor: 'var(--warning-bg)',
                   border: '1px solid #FDE68A',
                   borderRadius: '10px',
                   padding: '0.9rem 1rem',
                   marginBottom: '1.25rem',
                   fontSize: '0.86rem',
-                  color: '#92400E',
+                  color: 'var(--warning)',
                   lineHeight: 1.65,
                 }}
               >
@@ -1537,7 +1539,7 @@ export default function OwnerPropertiesPage() {
                 style={{
                   margin: '0 0 1.25rem',
                   fontSize: '0.88rem',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   lineHeight: 1.6,
                   textAlign: 'center',
                 }}
@@ -1551,17 +1553,17 @@ export default function OwnerPropertiesPage() {
             {deleteModalError && (
               <div
                 style={{
-                  backgroundColor: '#FEF2F2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FECACA',
                   borderRadius: '10px',
                   padding: '0.75rem 0.9rem',
                   marginBottom: '1.15rem',
                   fontSize: '0.84rem',
-                  color: '#B91C1C',
+                  color: 'var(--danger)',
                   lineHeight: 1.5,
                 }}
               >
-                ⚠️ {deleteModalError}
+                {deleteModalError}
               </div>
             )}
 
@@ -1577,9 +1579,9 @@ export default function OwnerPropertiesPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#F1F5F9',
-                  color: '#475569',
-                  border: '1px solid #CBD5E1',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
+                  border: '1px solid var(--navy-100)',
                   fontWeight: 700,
                   fontSize: '0.875rem',
                   cursor: actionLoadingId ? 'not-allowed' : 'pointer',
@@ -1607,7 +1609,7 @@ export default function OwnerPropertiesPage() {
                   style={{
                     padding: '0.6rem 1.25rem',
                     borderRadius: '10px',
-                    backgroundColor: '#0B2A4A',
+                    backgroundColor: 'var(--navy-900)',
                     color: '#FFFFFF',
                     border: 'none',
                     fontWeight: 700,
@@ -1615,7 +1617,7 @@ export default function OwnerPropertiesPage() {
                     cursor: 'pointer',
                   }}
                 >
-                  {locale === 'ar' ? '🔴 إخفاء العقار مؤقتاً بدل الحذف' : '🔴 Hide Property Temporarily'}
+                  {locale === 'ar' ? 'إخفاء العقار مؤقتاً بدل الحذف' : 'Hide Property Temporarily'}
                 </button>
               )}
 
@@ -1627,7 +1629,7 @@ export default function OwnerPropertiesPage() {
                   style={{
                     padding: '0.6rem 1.35rem',
                     borderRadius: '10px',
-                    backgroundColor: '#DC2626',
+                    backgroundColor: 'var(--danger)',
                     color: '#FFFFFF',
                     border: 'none',
                     fontWeight: 700,
@@ -1638,11 +1640,11 @@ export default function OwnerPropertiesPage() {
                 >
                   {actionLoadingId === deleteModalProperty.id
                     ? locale === 'ar'
-                      ? '⏳ جاري الحذف...'
-                      : '⏳ Deleting...'
+                      ? 'جاري الحذف...'
+                      : 'Deleting...'
                     : locale === 'ar'
-                    ? '🗑️ نعم، حذف العقار نهائياً'
-                    : '🗑️ Yes, Delete Permanently'}
+                    ? 'نعم، حذف العقار نهائياً'
+                    : 'Yes, Delete Permanently'}
                 </button>
               )}
             </div>

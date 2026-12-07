@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { useAuth } from '../../context/AuthContext';
@@ -682,8 +683,8 @@ export default function AdminUsersPage() {
       {/* Page Header */}
       <div className="dary-page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <h1 className="dary-page-title" style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>👥</span>
+          <h1 className="dary-page-title" style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span><DIcon name="users" /></span>
             <span>{locale === 'ar' ? 'إدارة المستخدمين والأدوار' : 'Users & Access Control'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -704,8 +705,8 @@ export default function AdminUsersPage() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 backgroundColor: '#FFFFFF',
-                color: '#0B2A4A',
-                border: '1px solid #B69F77',
+                color: 'var(--navy-900)',
+                border: '1px solid var(--sand-500)',
                 padding: '0.7rem 1.25rem',
                 fontSize: '0.9rem',
                 fontWeight: 700,
@@ -713,7 +714,7 @@ export default function AdminUsersPage() {
                 textDecoration: 'none',
               }}
             >
-              <span>🛡️</span>
+              <span><DIcon name="shield" /></span>
               <span>{locale === 'ar' ? 'مصفوفة الأدوار والصلاحيات (RBAC)' : 'Roles & Permissions Matrix'}</span>
             </Link>
             */}
@@ -726,14 +727,14 @@ export default function AdminUsersPage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                backgroundColor: '#0B2A4A',
+                backgroundColor: 'var(--navy-900)',
                 padding: '0.75rem 1.4rem',
                 fontSize: '0.92rem',
                 fontWeight: 700,
                 boxShadow: '0 4px 12px rgba(11, 42, 74, 0.2)',
               }}
             >
-              <span>➕</span>
+              <span><DIcon name="plus" /></span>
               <span>{locale === 'ar' ? 'إضافة مسؤول وتحديد صلاحياته' : 'Add Admin with Permissions'}</span>
             </button>
           </div>
@@ -750,8 +751,8 @@ export default function AdminUsersPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: actionMessage.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-            color: actionMessage.type === 'success' ? '#15803D' : '#B91C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#86EFAC' : '#FCA5A5'}`,
           }}
         >
@@ -770,8 +771,8 @@ export default function AdminUsersPage() {
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {statusMetrics.map((item, idx) => (
           <div key={idx} className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
-              👤
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+              <DIcon name="user" />
             </div>
             <div>
               <h3 className="dary-metric-number">
@@ -800,7 +801,7 @@ export default function AdminUsersPage() {
                 width: '100%',
                 padding: '0.65rem 1rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.9rem',
                 outline: 'none',
               }}
@@ -819,7 +820,7 @@ export default function AdminUsersPage() {
                 width: '100%',
                 padding: '0.65rem 1rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.9rem',
                 backgroundColor: '#FFFFFF',
                 outline: 'none',
@@ -845,7 +846,7 @@ export default function AdminUsersPage() {
                 width: '100%',
                 padding: '0.65rem 1rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.9rem',
                 backgroundColor: '#FFFFFF',
                 outline: 'none',
@@ -872,13 +873,13 @@ export default function AdminUsersPage() {
       {/* Users Table */}
       <div className="dary-card">
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 1rem',
@@ -894,9 +895,9 @@ export default function AdminUsersPage() {
             </button>
           </div>
         ) : displayedUsers.length === 0 ? (
-          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: '#64748B' }}>
-            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>👥</span>
-            <p style={{ fontWeight: 600, color: '#0B2A4A' }}>
+          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="users" /></span>
+            <p style={{ fontWeight: 600, color: 'var(--navy-900)' }}>
               {locale === 'ar' ? 'لم يتم العثور على مستخدمين مطابقين.' : 'No matching users found.'}
             </p>
           </div>
@@ -905,13 +906,13 @@ export default function AdminUsersPage() {
             <div style={{ overflowX: 'auto' }}>
               <table className="dary-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'المستخدم' : 'User'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الدور (Role)' : 'Role'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الهاتف' : 'Phone'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'تاريخ التسجيل' : 'Registered'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'إجراءات الإدارة' : 'Actions'}</th>
+                  <tr style={{ borderBottom: '2px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'المستخدم' : 'User'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الدور (Role)' : 'Role'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الهاتف' : 'Phone'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'تاريخ التسجيل' : 'Registered'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'إجراءات الإدارة' : 'Actions'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -933,22 +934,22 @@ export default function AdminUsersPage() {
                       directRole === 'super_admin'
                         ? { bg: '#EDE9FE', color: '#6D28D9', label: locale === 'ar' ? 'المدير العام' : 'SUPER_ADMIN' }
                         : directRole === 'admin'
-                        ? { bg: '#FEF3C7', color: '#B45309', label: locale === 'ar' ? 'مدير نظام' : 'ADMIN' }
+                        ? { bg: 'var(--warning-bg)', color: 'var(--warning)', label: locale === 'ar' ? 'مدير نظام' : 'ADMIN' }
                         : directRole === 'owner'
-                        ? { bg: '#EFF6FF', color: '#1D4ED8', label: locale === 'ar' ? 'مالك عقار' : 'OWNER' }
-                        : { bg: '#F1F5F9', color: '#475569', label: locale === 'ar' ? 'طالب / مستأجر' : 'TENANT' };
+                        ? { bg: 'var(--navy-50)', color: 'var(--navy-700)', label: locale === 'ar' ? 'مالك عقار' : 'OWNER' }
+                        : { bg: 'var(--surface-alt)', color: 'var(--ink-muted)', label: locale === 'ar' ? 'طالب / مستأجر' : 'TENANT' };
 
                     const statusBadgeStyle =
                       u.status === 'ACTIVE'
-                        ? { bg: '#DCFCE7', color: '#15803D', label: locale === 'ar' ? 'نشط' : 'ACTIVE' }
+                        ? { bg: 'var(--success-bg)', color: 'var(--success)', label: locale === 'ar' ? 'نشط' : 'ACTIVE' }
                         : u.status === 'INACTIVE'
-                        ? { bg: '#FEF3C7', color: '#D97706', label: locale === 'ar' ? 'غير نشط' : 'INACTIVE' }
+                        ? { bg: 'var(--warning-bg)', color: 'var(--warning)', label: locale === 'ar' ? 'غير نشط' : 'INACTIVE' }
                         : u.status === 'SUSPENDED'
-                        ? { bg: '#FEE2E2', color: '#B91C1C', label: locale === 'ar' ? 'معلّق' : 'SUSPENDED' }
-                        : { bg: '#EFF6FF', color: '#2563EB', label: u.status || 'PENDING' };
+                        ? { bg: 'var(--danger-bg)', color: 'var(--danger)', label: locale === 'ar' ? 'معلّق' : 'SUSPENDED' }
+                        : { bg: 'var(--navy-50)', color: 'var(--navy-900)', label: u.status || 'PENDING' };
 
                     return (
-                      <tr key={u.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <tr key={u.id} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
                         <td style={{ padding: '0.85rem 1rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                             <div
@@ -956,7 +957,7 @@ export default function AdminUsersPage() {
                                 width: '36px',
                                 height: '36px',
                                 borderRadius: '50%',
-                                backgroundColor: '#0B2A4A',
+                                backgroundColor: 'var(--navy-900)',
                                 color: '#FFFFFF',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -968,8 +969,8 @@ export default function AdminUsersPage() {
                               {(fullName[0] || 'U').toUpperCase()}
                             </div>
                             <div>
-                              <div style={{ fontWeight: 600, color: '#0B2A4A' }}>{fullName}</div>
-                              <div style={{ fontSize: '0.8rem', color: '#64748B' }}>{u.email}</div>
+                              <div style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{fullName}</div>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>{u.email}</div>
                             </div>
                           </div>
                         </td>
@@ -998,11 +999,11 @@ export default function AdminUsersPage() {
                                     key={modId}
                                     style={{
                                       fontSize: '0.68rem',
-                                      backgroundColor: '#F1F5F9',
-                                      color: '#1E293B',
+                                      backgroundColor: 'var(--surface-alt)',
+                                      color: 'var(--navy-900)',
                                       padding: '1px 6px',
                                       borderRadius: '4px',
-                                      border: '1px solid #E2E8F0',
+                                      border: '1px solid var(--navy-100)',
                                       fontWeight: 600,
                                     }}
                                   >
@@ -1029,12 +1030,12 @@ export default function AdminUsersPage() {
                           </span>
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#64748B', fontSize: '0.85rem' }}>
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                           {u.phone || '—'}
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#64748B', fontSize: '0.82rem' }}>
-                          {u.createdAt ? new Date(u.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.82rem' }}>
+                          {u.createdAt ? new Date(u.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                         </td>
 
                         <td style={{ padding: '0.85rem 1rem' }}>
@@ -1048,8 +1049,8 @@ export default function AdminUsersPage() {
                                 style={{
                                   padding: '0.35rem 0.75rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#FEF3C7',
-                                  color: '#92400E',
+                                  backgroundColor: 'var(--warning-bg)',
+                                  color: 'var(--warning)',
                                   border: '1px solid #FCD34D',
                                   fontSize: '0.78rem',
                                   fontWeight: 600,
@@ -1059,7 +1060,7 @@ export default function AdminUsersPage() {
                                   gap: '4px',
                                 }}
                               >
-                                <span>🛡️</span>
+                                <span><DIcon name="shield" /></span>
                                 <span>{locale === 'ar' ? 'الصلاحيات' : 'Permissions'}</span>
                               </button>
                             )}
@@ -1072,9 +1073,9 @@ export default function AdminUsersPage() {
                               style={{
                                 padding: '0.35rem 0.75rem',
                                 borderRadius: '6px',
-                                backgroundColor: '#F8FAFC',
-                                color: '#0B2A4A',
-                                border: '1px solid #CBD5E1',
+                                backgroundColor: 'var(--surface-alt)',
+                                color: 'var(--navy-900)',
+                                border: '1px solid var(--navy-100)',
                                 fontSize: '0.78rem',
                                 fontWeight: 600,
                                 cursor: isBusy ? 'not-allowed' : 'pointer',
@@ -1083,7 +1084,7 @@ export default function AdminUsersPage() {
                                 gap: '4px',
                               }}
                             >
-                              <span>🎭</span>
+                              <span></span>
                               <span>{locale === 'ar' ? 'تغيير الدور' : 'Change Role'}</span>
                             </button>
 
@@ -1096,7 +1097,7 @@ export default function AdminUsersPage() {
                                 padding: '0.35rem 0.75rem',
                                 borderRadius: '6px',
                                 backgroundColor: '#FFFFFF',
-                                color: u.status === 'SUSPENDED' ? '#DC2626' : u.status === 'INACTIVE' ? '#D97706' : '#16A34A',
+                                color: u.status === 'SUSPENDED' ? 'var(--danger)' : u.status === 'INACTIVE' ? 'var(--warning)' : 'var(--success)',
                                 border: `1px solid ${u.status === 'SUSPENDED' ? '#FCA5A5' : u.status === 'INACTIVE' ? '#FCD34D' : '#86EFAC'}`,
                                 fontSize: '0.78rem',
                                 fontWeight: 600,
@@ -1106,7 +1107,7 @@ export default function AdminUsersPage() {
                                 gap: '4px',
                               }}
                             >
-                              <span>⚙️</span>
+                              <span><DIcon name="settings" /></span>
                               <span>{locale === 'ar' ? 'تعديل الحالة' : 'Change Status'}</span>
                             </button>
 
@@ -1140,8 +1141,8 @@ export default function AdminUsersPage() {
                                 style={{
                                   padding: '0.35rem 0.75rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#DCFCE7',
-                                  color: '#15803D',
+                                  backgroundColor: 'var(--success-bg)',
+                                  color: 'var(--success)',
                                   border: '1px solid #86EFAC',
                                   fontSize: '0.78rem',
                                   fontWeight: 700,
@@ -1151,7 +1152,7 @@ export default function AdminUsersPage() {
                                   gap: '4px',
                                 }}
                               >
-                                <span>⚡</span>
+                                <span><DIcon name="zap" /></span>
                                 <span>{locale === 'ar' ? 'تفعيل الحساب (نشط)' : 'Activate (ACTIVE)'}</span>
                               </button>
                             )}
@@ -1205,23 +1206,23 @@ export default function AdminUsersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🎭</span>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#0B2A4A', fontWeight: 800 }}>
+                <span style={{ fontSize: '1.4rem' }}></span>
+                <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--navy-900)', fontWeight: 800 }}>
                   {locale === 'ar' ? 'تعيين دور المستخدم' : 'Assign User Role'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setRoleModalUser(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: 'var(--ink-muted)' }}
               >
                 ✕
               </button>
             </div>
 
-            <p style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
               {locale === 'ar' ? 'تعديل الرتبة والصلاحيات للمستخدم:' : 'Update role and permissions for:'}{' '}
-              <strong style={{ color: '#0B2A4A' }}>
+              <strong style={{ color: 'var(--navy-900)' }}>
                 {roleModalUser.name || `${roleModalUser.firstName || ''} ${roleModalUser.lastName || ''}`.trim() || roleModalUser.email}
               </strong>
             </p>
@@ -1230,25 +1231,25 @@ export default function AdminUsersPage() {
               {[
                 {
                   value: 'super_admin',
-                  icon: '🛡️',
+                  icon: <DIcon name="shield" />,
                   title: locale === 'ar' ? 'المدير العام (Super Admin)' : 'Super Admin',
                   desc: locale === 'ar' ? 'كامل الصلاحيات للنظام، إدارة المسؤولين، البيانات، الإعدادات العليا' : 'Has full access to the entire system',
                 },
                 {
                   value: 'admin',
-                  icon: '👔',
+                  icon: <DIcon name="briefcase" />,
                   title: locale === 'ar' ? 'مدير نظام (Admin)' : 'Admin',
                   desc: locale === 'ar' ? 'إدارة العمليات، مراجعة العقارات، إدارة المستخدمين والشكاوى' : 'Manages system operations and users',
                 },
                 {
                   value: 'owner',
-                  icon: '🏢',
+                  icon: <DIcon name="building" />,
                   title: locale === 'ar' ? 'مالك عقار (Owner)' : 'Property Owner',
                   desc: locale === 'ar' ? 'إضافة وإدارة العقارات والغرف واستقبال الحجوزات وإدارة المحفظة' : 'Owns and manages properties',
                 },
                 {
                   value: 'tenant',
-                  icon: '🎓',
+                  icon: <DIcon name="cap" />,
                   title: locale === 'ar' ? 'طالب / مستأجر (Tenant)' : 'Tenant / Student',
                   desc: locale === 'ar' ? 'تصفح سكنات الطلاب، حجز الغرف، تقديم المراجعات والدعم' : 'Books and rents properties',
                 },
@@ -1261,7 +1262,7 @@ export default function AdminUsersPage() {
                     gap: '0.85rem',
                     padding: '0.85rem 1rem',
                     borderRadius: '10px',
-                    border: selectedRole === r.value ? '2px solid #0B2A4A' : '1px solid #E2E8F0',
+                    border: selectedRole === r.value ? '2px solid var(--navy-900)' : '1px solid var(--navy-100)',
                     backgroundColor: selectedRole === r.value ? 'rgba(11, 42, 74, 0.04)' : '#FFFFFF',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
@@ -1273,14 +1274,14 @@ export default function AdminUsersPage() {
                     value={r.value}
                     checked={selectedRole === r.value}
                     onChange={() => setSelectedRole(r.value)}
-                    style={{ accentColor: '#0B2A4A', width: '18px', height: '18px', marginTop: '2px' }}
+                    style={{ accentColor: 'var(--navy-900)', width: '18px', height: '18px', marginTop: '2px' }}
                   />
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>{r.icon}</span>
                       <span>{r.title}</span>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px', lineHeight: 1.4 }}>{r.desc}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '2px', lineHeight: 1.4 }}>{r.desc}</div>
                   </div>
                 </label>
               ))}
@@ -1290,18 +1291,18 @@ export default function AdminUsersPage() {
             {selectedRole === 'admin' && (
               <div
                 style={{
-                  backgroundColor: '#F8FAFC',
-                  border: '1px solid #CBD5E1',
+                  backgroundColor: 'var(--surface-alt)',
+                  border: '1px solid var(--navy-100)',
                   borderRadius: '12px',
                   padding: '1rem',
                   marginBottom: '1.25rem',
                 }}
               >
-                <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span>🛡️</span>
+                <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span><DIcon name="shield" /></span>
                   <span>{locale === 'ar' ? 'تحديد الصلاحيات الممنوحة لهذا المسؤول:' : 'Assign Specific Permissions for this Admin:'}</span>
                 </div>
-                <p style={{ fontSize: '0.78rem', color: '#64748B', marginBottom: '0.75rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
                   {locale === 'ar'
                     ? 'سيتمكن هذا المسؤول من رؤية والتحكم فقط في الأقسام التي تختارها هنا عند تسجيل دخوله.'
                     : 'This admin will only see and manage the modules selected below upon login.'}
@@ -1318,9 +1319,9 @@ export default function AdminUsersPage() {
                         padding: '0.3rem 0.65rem',
                         fontSize: '0.75rem',
                         borderRadius: '6px',
-                        border: '1px solid #CBD5E1',
+                        border: '1px solid var(--navy-100)',
                         backgroundColor: '#FFFFFF',
-                        color: '#0B2A4A',
+                        color: 'var(--navy-900)',
                         cursor: 'pointer',
                         fontWeight: 600,
                       }}
@@ -1343,12 +1344,12 @@ export default function AdminUsersPage() {
                           gap: '0.45rem',
                           fontSize: '0.82rem',
                           cursor: 'pointer',
-                          color: checked ? '#0B2A4A' : '#64748B',
+                          color: checked ? 'var(--navy-900)' : 'var(--ink-muted)',
                           fontWeight: checked ? 700 : 500,
-                          backgroundColor: checked ? '#EFF6FF' : '#FFFFFF',
+                          backgroundColor: checked ? 'var(--navy-50)' : '#FFFFFF',
                           padding: '0.4rem 0.6rem',
                           borderRadius: '6px',
-                          border: checked ? '1px solid #93C5FD' : '1px solid #E2E8F0',
+                          border: checked ? '1px solid var(--navy-100)' : '1px solid var(--navy-100)',
                           transition: 'all 0.15s ease',
                         }}
                       >
@@ -1362,7 +1363,7 @@ export default function AdminUsersPage() {
                               setRoleModalAdminModules(roleModalAdminModules.filter((id) => id !== m.id));
                             }
                           }}
-                          style={{ accentColor: '#0B2A4A', width: '16px', height: '16px' }}
+                          style={{ accentColor: 'var(--navy-900)', width: '16px', height: '16px' }}
                         />
                         <span>{m.icon}</span>
                         <span>{locale === 'ar' ? m.titleAr : m.titleEn}</span>
@@ -1380,9 +1381,9 @@ export default function AdminUsersPage() {
                 style={{
                   padding: '0.6rem 1.2rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -1397,7 +1398,7 @@ export default function AdminUsersPage() {
                   padding: '0.6rem 1.4rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   cursor: activeUpdatingId === roleModalUser.id ? 'not-allowed' : 'pointer',
@@ -1438,23 +1439,23 @@ export default function AdminUsersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>🛡️</span>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#0B2A4A', fontWeight: 800 }}>
+                <span style={{ fontSize: '1.4rem' }}><DIcon name="shield" /></span>
+                <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--navy-900)', fontWeight: 800 }}>
                   {locale === 'ar' ? 'تعديل صلاحيات المسؤول' : 'Edit Admin Permissions'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPermissionsModalUser(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: 'var(--ink-muted)' }}
               >
                 ✕
               </button>
             </div>
 
-            <p style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
               {locale === 'ar' ? 'تحديد الأقسام المسموح بالوصول إليها للمسؤول:' : 'Set permitted dashboard modules for:'}{' '}
-              <strong style={{ color: '#0B2A4A' }}>
+              <strong style={{ color: 'var(--navy-900)' }}>
                 {permissionsModalUser.name || permissionsModalUser.email}
               </strong>
             </p>
@@ -1470,9 +1471,9 @@ export default function AdminUsersPage() {
                     padding: '0.35rem 0.75rem',
                     fontSize: '0.78rem',
                     borderRadius: '6px',
-                    border: '1px solid #CBD5E1',
-                    backgroundColor: '#F8FAFC',
-                    color: '#0B2A4A',
+                    border: '1px solid var(--navy-100)',
+                    backgroundColor: 'var(--surface-alt)',
+                    color: 'var(--navy-900)',
                     cursor: 'pointer',
                     fontWeight: 600,
                   }}
@@ -1495,12 +1496,12 @@ export default function AdminUsersPage() {
                       gap: '0.5rem',
                       fontSize: '0.85rem',
                       cursor: 'pointer',
-                      color: checked ? '#0B2A4A' : '#64748B',
+                      color: checked ? 'var(--navy-900)' : 'var(--ink-muted)',
                       fontWeight: checked ? 700 : 500,
-                      backgroundColor: checked ? '#EFF6FF' : '#FFFFFF',
+                      backgroundColor: checked ? 'var(--navy-50)' : '#FFFFFF',
                       padding: '0.5rem 0.75rem',
                       borderRadius: '8px',
-                      border: checked ? '1.5px solid #3B82F6' : '1px solid #E2E8F0',
+                      border: checked ? '1.5px solid var(--navy-700)' : '1px solid var(--navy-100)',
                       transition: 'all 0.15s ease',
                     }}
                   >
@@ -1514,7 +1515,7 @@ export default function AdminUsersPage() {
                           setEditingPermissions(editingPermissions.filter((id) => id !== m.id));
                         }
                       }}
-                      style={{ accentColor: '#0B2A4A', width: '16px', height: '16px' }}
+                      style={{ accentColor: 'var(--navy-900)', width: '16px', height: '16px' }}
                     />
                     <span>{m.icon}</span>
                     <span>{locale === 'ar' ? m.titleAr : m.titleEn}</span>
@@ -1530,9 +1531,9 @@ export default function AdminUsersPage() {
                 style={{
                   padding: '0.6rem 1.2rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -1546,7 +1547,7 @@ export default function AdminUsersPage() {
                   padding: '0.6rem 1.4rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -1589,8 +1590,8 @@ export default function AdminUsersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>➕</span>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#0B2A4A', fontWeight: 800 }}>
+                <span style={{ fontSize: '1.4rem' }}><DIcon name="plus" /></span>
+                <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--navy-900)', fontWeight: 800 }}>
                   {locale === 'ar' ? 'إضافة مسؤول وتحديد صلاحياته' : 'Add Admin & Assign Permissions'}
                 </h3>
               </div>
@@ -1601,7 +1602,7 @@ export default function AdminUsersPage() {
                   setCreationStep('form');
                   setCreateModalError(null);
                 }}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: 'var(--ink-muted)' }}
               >
                 ✕
               </button>
@@ -1613,7 +1614,7 @@ export default function AdminUsersPage() {
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gap: '8px',
-                backgroundColor: '#F1F5F9',
+                backgroundColor: 'var(--surface-alt)',
                 padding: '4px',
                 borderRadius: '10px',
                 marginBottom: '1.25rem',
@@ -1629,7 +1630,7 @@ export default function AdminUsersPage() {
                   padding: '0.65rem 0.75rem',
                   fontSize: '0.84rem',
                   fontWeight: adminModalTab === 'existing' ? 700 : 500,
-                  color: adminModalTab === 'existing' ? '#0B2A4A' : '#64748B',
+                  color: adminModalTab === 'existing' ? 'var(--navy-900)' : 'var(--ink-muted)',
                   backgroundColor: adminModalTab === 'existing' ? '#FFFFFF' : 'transparent',
                   border: 'none',
                   borderRadius: '8px',
@@ -1642,7 +1643,7 @@ export default function AdminUsersPage() {
                   gap: '6px',
                 }}
               >
-                <span>👤</span>
+                <span><DIcon name="user" /></span>
                 <span>{locale === 'ar' ? 'ترقية مستخدم مسجل (مفعّل)' : 'Promote Existing User'}</span>
               </button>
 
@@ -1656,7 +1657,7 @@ export default function AdminUsersPage() {
                   padding: '0.65rem 0.75rem',
                   fontSize: '0.84rem',
                   fontWeight: adminModalTab === 'new' ? 700 : 500,
-                  color: adminModalTab === 'new' ? '#0B2A4A' : '#64748B',
+                  color: adminModalTab === 'new' ? 'var(--navy-900)' : 'var(--ink-muted)',
                   backgroundColor: adminModalTab === 'new' ? '#FFFFFF' : 'transparent',
                   border: 'none',
                   borderRadius: '8px',
@@ -1669,7 +1670,7 @@ export default function AdminUsersPage() {
                   gap: '6px',
                 }}
               >
-                <span>✨</span>
+                <span><DIcon name="star" /></span>
                 <span>{locale === 'ar' ? 'إنشاء مسؤول جديد (مباشر)' : 'Create New Admin'}</span>
               </button>
             </div>
@@ -1679,8 +1680,8 @@ export default function AdminUsersPage() {
                 style={{
                   padding: '0.8rem 1rem',
                   borderRadius: '8px',
-                  backgroundColor: '#FEE2E2',
-                  color: '#B91C1C',
+                  backgroundColor: 'var(--danger-bg)',
+                  color: 'var(--danger)',
                   border: '1px solid #FCA5A5',
                   fontSize: '0.85rem',
                   marginBottom: '1.25rem',
@@ -1689,7 +1690,7 @@ export default function AdminUsersPage() {
                   gap: '8px',
                 }}
               >
-                <span>⚠️</span>
+                <span><DIcon name="alert" /></span>
                 <span style={{ flex: 1, lineHeight: 1.5 }}>{createModalError}</span>
               </div>
             )}
@@ -1697,14 +1698,14 @@ export default function AdminUsersPage() {
             {/* TAB 1: PROMOTE EXISTING USER */}
             {adminModalTab === 'existing' && (
               <div>
-                <p style={{ fontSize: '0.84rem', color: '#64748B', marginBottom: '1.2rem', lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', marginBottom: '1.2rem', lineHeight: 1.5 }}>
                   {locale === 'ar'
                     ? 'اختر مستخدماً مسجلاً ومفعلاً بالفعل في النظام لمنحه صلاحيات الإشراف، ليتمكن فوراً من تسجيل الدخول والوصول للأقسام المحددة له دون الحاجة لخطوات تحقق إضافية.'
                     : 'Select an existing verified user to grant them admin privileges and scoped dashboard modules.'}
                 </p>
 
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '6px' }}>
                     {locale === 'ar' ? 'اختر المستخدم المراد ترقيته *' : 'Select User *'}
                   </label>
                   <select
@@ -1714,7 +1715,7 @@ export default function AdminUsersPage() {
                       width: '100%',
                       padding: '0.75rem 0.85rem',
                       borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.88rem',
                       outline: 'none',
                       backgroundColor: '#FFFFFF',
@@ -1731,7 +1732,7 @@ export default function AdminUsersPage() {
                         });
                       return (
                         <option key={u.id} value={u.id}>
-                          {u.name || (locale === 'ar' ? 'مستخدم بدون اسم' : 'User')} — {u.email} ({isAdm ? (locale === 'ar' ? 'مسؤول حالي' : 'Current Admin') : (locale === 'ar' ? 'مستخدم عادي' : 'Regular User')}) {u.isVerified ? '✅' : '⏳'}
+                          {u.name || (locale === 'ar' ? 'مستخدم بدون اسم' : 'User')} — {u.email} ({isAdm ? (locale === 'ar' ? 'مسؤول حالي' : 'Current Admin') : (locale === 'ar' ? 'مستخدم عادي' : 'Regular User')}) {u.isVerified ? '' : ''}
                         </option>
                       );
                     })}
@@ -1739,12 +1740,12 @@ export default function AdminUsersPage() {
                 </div>
 
                 {/* Module Permissions Picker */}
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem' }}>
-                  <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span>🛡️</span>
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span><DIcon name="shield" /></span>
                     <span>{locale === 'ar' ? 'تحديد الصلاحيات الممنوحة له:' : 'Select Authorized Scope:'}</span>
                   </div>
-                  <p style={{ fontSize: '0.78rem', color: '#64748B', marginBottom: '0.75rem' }}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
                     {locale === 'ar' ? 'اختر دوراً جاهزاً أو قم بتحديد الأقسام يدوياً:' : 'Choose a role template or pick individual modules:'}
                   </p>
 
@@ -1764,9 +1765,9 @@ export default function AdminUsersPage() {
                             padding: '0.35rem 0.7rem',
                             fontSize: '0.76rem',
                             borderRadius: '6px',
-                            border: isSelected ? '1.5px solid #0B2A4A' : '1px solid #CBD5E1',
-                            backgroundColor: isSelected ? '#0B2A4A' : '#FFFFFF',
-                            color: isSelected ? '#FFFFFF' : '#0B2A4A',
+                            border: isSelected ? '1.5px solid var(--navy-900)' : '1px solid var(--navy-100)',
+                            backgroundColor: isSelected ? 'var(--navy-900)' : '#FFFFFF',
+                            color: isSelected ? '#FFFFFF' : 'var(--navy-900)',
                             cursor: 'pointer',
                             fontWeight: 700,
                             transition: 'all 0.15s ease',
@@ -1791,12 +1792,12 @@ export default function AdminUsersPage() {
                             gap: '0.5rem',
                             fontSize: '0.82rem',
                             cursor: 'pointer',
-                            color: checked ? '#0B2A4A' : '#64748B',
+                            color: checked ? 'var(--navy-900)' : 'var(--ink-muted)',
                             fontWeight: checked ? 700 : 500,
-                            backgroundColor: checked ? '#EFF6FF' : '#FFFFFF',
+                            backgroundColor: checked ? 'var(--navy-50)' : '#FFFFFF',
                             padding: '0.45rem 0.65rem',
                             borderRadius: '6px',
-                            border: checked ? '1px solid #93C5FD' : '1px solid #E2E8F0',
+                            border: checked ? '1px solid var(--navy-100)' : '1px solid var(--navy-100)',
                             transition: 'all 0.15s ease',
                           }}
                         >
@@ -1811,7 +1812,7 @@ export default function AdminUsersPage() {
                                 setNewAdminModules(newAdminModules.filter((id) => id !== m.id));
                               }
                             }}
-                            style={{ accentColor: '#0B2A4A', width: '16px', height: '16px' }}
+                            style={{ accentColor: 'var(--navy-900)', width: '16px', height: '16px' }}
                           />
                           <span>{m.icon}</span>
                           <span>{locale === 'ar' ? m.titleAr : m.titleEn}</span>
@@ -1828,9 +1829,9 @@ export default function AdminUsersPage() {
                     style={{
                       padding: '0.65rem 1.2rem',
                       borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       backgroundColor: '#FFFFFF',
-                      color: '#475569',
+                      color: 'var(--ink-muted)',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}
@@ -1845,7 +1846,7 @@ export default function AdminUsersPage() {
                       padding: '0.65rem 1.5rem',
                       borderRadius: '8px',
                       border: 'none',
-                      backgroundColor: (!selectedExistingUserId || promotingUser || newAdminModules.length === 0) ? '#94A3B8' : '#0B2A4A',
+                      backgroundColor: (!selectedExistingUserId || promotingUser || newAdminModules.length === 0) ? 'var(--line-strong)' : 'var(--navy-900)',
                       color: '#FFFFFF',
                       fontWeight: 700,
                       cursor: (!selectedExistingUserId || promotingUser || newAdminModules.length === 0) ? 'not-allowed' : 'pointer',
@@ -1867,7 +1868,7 @@ export default function AdminUsersPage() {
               <div>
                 {creationStep === 'form' && (
                   <form onSubmit={handleCreateAdminSubmit}>
-                    <p style={{ fontSize: '0.84rem', color: '#64748B', marginBottom: '1.2rem', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', marginBottom: '1.2rem', lineHeight: 1.5 }}>
                       {locale === 'ar'
                         ? 'إنشاء حساب مسؤول جديد، تحديد بيانات دخوله، وتعيين الصلاحيات المخصصة له ليتم تفعيله واعتماده فوراً في خطوة واحدة.'
                         : 'Register a new admin account with credentials and authorized modules. Activated directly in one step.'}
@@ -1875,7 +1876,7 @@ export default function AdminUsersPage() {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '0.85rem' }}>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '4px' }}>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '4px' }}>
                           {locale === 'ar' ? 'الاسم الأول *' : 'First Name *'}
                         </label>
                         <input
@@ -1884,11 +1885,11 @@ export default function AdminUsersPage() {
                           value={newAdminFirstName}
                           onChange={(e) => setNewAdminFirstName(e.target.value)}
                           placeholder={locale === 'ar' ? 'مثال: أحمد' : 'e.g. Ahmed'}
-                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none' }}
+                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none' }}
                         />
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '4px' }}>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '4px' }}>
                           {locale === 'ar' ? 'اسم العائلة' : 'Last Name'}
                         </label>
                         <input
@@ -1896,13 +1897,13 @@ export default function AdminUsersPage() {
                           value={newAdminLastName}
                           onChange={(e) => setNewAdminLastName(e.target.value)}
                           placeholder={locale === 'ar' ? 'مثال: محمد' : 'e.g. Mohamed'}
-                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none' }}
+                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none' }}
                         />
                       </div>
                     </div>
 
                     <div style={{ marginBottom: '0.85rem' }}>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '4px' }}>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '4px' }}>
                         {locale === 'ar' ? 'البريد الإلكتروني للوصول *' : 'Email Address *'}
                       </label>
                       <input
@@ -1911,14 +1912,14 @@ export default function AdminUsersPage() {
                         value={newAdminEmail}
                         onChange={(e) => setNewAdminEmail(e.target.value)}
                         placeholder="admin.inspect@dary.com"
-                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none' }}
+                        style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none' }}
                       />
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1.25rem' }}>
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                          <label style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A' }}>
+                          <label style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)' }}>
                             {locale === 'ar' ? 'كلمة المرور *' : 'Password *'}
                           </label>
                           <button
@@ -1927,14 +1928,14 @@ export default function AdminUsersPage() {
                             style={{
                               background: 'none',
                               border: 'none',
-                              color: '#2F6BFF',
+                              color: 'var(--navy-900)',
                               fontSize: '0.74rem',
                               cursor: 'pointer',
                               fontWeight: 700,
                               padding: 0,
                             }}
                           >
-                            {locale === 'ar' ? '🎲 توليد كلمة سر' : '🎲 Generate'}
+                            {locale === 'ar' ? 'توليد كلمة سر' : 'Generate'}
                           </button>
                         </div>
                         <input
@@ -1943,14 +1944,14 @@ export default function AdminUsersPage() {
                           value={newAdminPassword}
                           onChange={(e) => setNewAdminPassword(e.target.value)}
                           placeholder="Admin@2026!"
-                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none', fontFamily: 'monospace' }}
+                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none', fontFamily: 'monospace' }}
                         />
-                        <span style={{ fontSize: '0.72rem', color: '#64748B', display: 'block', marginTop: '2px' }}>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', display: 'block', marginTop: '2px' }}>
                           {locale === 'ar' ? '8 خانات على الأقل (حرف كبير، صغير، رقم، رمز)' : 'Min 8 chars (upper, lower, digit, symbol)'}
                         </span>
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '4px' }}>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '4px' }}>
                           {locale === 'ar' ? 'رقم الهاتف' : 'Phone Number'}
                         </label>
                         <input
@@ -1958,21 +1959,21 @@ export default function AdminUsersPage() {
                           value={newAdminPhone}
                           onChange={(e) => setNewAdminPhone(e.target.value)}
                           placeholder="+201012345678"
-                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none' }}
+                          style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none' }}
                         />
-                        <span style={{ fontSize: '0.72rem', color: '#64748B', display: 'block', marginTop: '2px' }}>
+                        <span style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', display: 'block', marginTop: '2px' }}>
                           {locale === 'ar' ? 'مثال: +201012345678 أو 01012345678' : 'e.g. +201012345678'}
                         </span>
                       </div>
                     </div>
 
                     {/* Module Permissions Picker */}
-                    <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem' }}>
-                      <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span>🛡️</span>
+                    <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '10px', padding: '1rem', marginBottom: '1.5rem' }}>
+                      <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.88rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <span><DIcon name="shield" /></span>
                         <span>{locale === 'ar' ? 'تحديد الصلاحيات الممنوحة:' : 'Select Authorized Scope:'}</span>
                       </div>
-                      <p style={{ fontSize: '0.78rem', color: '#64748B', marginBottom: '0.75rem' }}>
+                      <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginBottom: '0.75rem' }}>
                         {locale === 'ar' ? 'اختر دوراً جاهزاً أو قم بتحديد الأقسام يدوياً:' : 'Choose a role template or pick individual modules:'}
                       </p>
 
@@ -1992,9 +1993,9 @@ export default function AdminUsersPage() {
                                 padding: '0.35rem 0.7rem',
                                 fontSize: '0.76rem',
                                 borderRadius: '6px',
-                                border: isSelected ? '1.5px solid #0B2A4A' : '1px solid #CBD5E1',
-                                backgroundColor: isSelected ? '#0B2A4A' : '#FFFFFF',
-                                color: isSelected ? '#FFFFFF' : '#0B2A4A',
+                                border: isSelected ? '1.5px solid var(--navy-900)' : '1px solid var(--navy-100)',
+                                backgroundColor: isSelected ? 'var(--navy-900)' : '#FFFFFF',
+                                color: isSelected ? '#FFFFFF' : 'var(--navy-900)',
                                 cursor: 'pointer',
                                 fontWeight: 700,
                                 transition: 'all 0.15s ease',
@@ -2019,12 +2020,12 @@ export default function AdminUsersPage() {
                                 gap: '0.5rem',
                                 fontSize: '0.82rem',
                                 cursor: 'pointer',
-                                color: checked ? '#0B2A4A' : '#64748B',
+                                color: checked ? 'var(--navy-900)' : 'var(--ink-muted)',
                                 fontWeight: checked ? 700 : 500,
-                                backgroundColor: checked ? '#EFF6FF' : '#FFFFFF',
+                                backgroundColor: checked ? 'var(--navy-50)' : '#FFFFFF',
                                 padding: '0.45rem 0.65rem',
                                 borderRadius: '6px',
-                                border: checked ? '1px solid #93C5FD' : '1px solid #E2E8F0',
+                                border: checked ? '1px solid var(--navy-100)' : '1px solid var(--navy-100)',
                                 transition: 'all 0.15s ease',
                               }}
                             >
@@ -2039,7 +2040,7 @@ export default function AdminUsersPage() {
                                     setNewAdminModules(newAdminModules.filter((id) => id !== m.id));
                                   }
                                 }}
-                                style={{ accentColor: '#0B2A4A', width: '16px', height: '16px' }}
+                                style={{ accentColor: 'var(--navy-900)', width: '16px', height: '16px' }}
                               />
                               <span>{m.icon}</span>
                               <span>{locale === 'ar' ? m.titleAr : m.titleEn}</span>
@@ -2056,9 +2057,9 @@ export default function AdminUsersPage() {
                         style={{
                           padding: '0.65rem 1.2rem',
                           borderRadius: '8px',
-                          border: '1px solid #CBD5E1',
+                          border: '1px solid var(--navy-100)',
                           backgroundColor: '#FFFFFF',
-                          color: '#475569',
+                          color: 'var(--ink-muted)',
                           fontWeight: 600,
                           cursor: 'pointer',
                         }}
@@ -2072,7 +2073,7 @@ export default function AdminUsersPage() {
                           padding: '0.65rem 1.5rem',
                           borderRadius: '8px',
                           border: 'none',
-                          backgroundColor: '#0B2A4A',
+                          backgroundColor: 'var(--navy-900)',
                           color: '#FFFFFF',
                           fontWeight: 700,
                           cursor: creatingAdmin ? 'not-allowed' : 'pointer',
@@ -2098,8 +2099,8 @@ export default function AdminUsersPage() {
                           width: '56px',
                           height: '56px',
                           borderRadius: '50%',
-                          backgroundColor: '#EFF6FF',
-                          color: '#2563EB',
+                          backgroundColor: 'var(--navy-50)',
+                          color: 'var(--navy-900)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -2107,12 +2108,12 @@ export default function AdminUsersPage() {
                           margin: '0 auto 0.75rem auto',
                         }}
                       >
-                        📩
+                        
                       </div>
-                      <h4 style={{ margin: '0 0 0.4rem 0', color: '#0B2A4A', fontSize: '1.1rem', fontWeight: 800 }}>
+                      <h4 style={{ margin: '0 0 0.4rem 0', color: 'var(--navy-900)', fontSize: '1.1rem', fontWeight: 800 }}>
                         {locale === 'ar' ? 'تأكيد كود التحقق (OTP)' : 'Enter OTP Code'}
                       </h4>
-                      <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748B', lineHeight: 1.5 }}>
+                      <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)', lineHeight: 1.5 }}>
                         {locale === 'ar'
                           ? `تم تسجيل الحساب (${pendingRegisteredUser?.email}). أدخل الرمز المرسل لتفعيل الحساب كـ مسؤول فوراً.`
                           : `Account registered for (${pendingRegisteredUser?.email}). Enter OTP code to activate.`}
@@ -2121,24 +2122,24 @@ export default function AdminUsersPage() {
 
                     <div
                       style={{
-                        backgroundColor: '#EFF6FF',
-                        border: '1px solid #BFDBFE',
+                        backgroundColor: 'var(--navy-50)',
+                        border: '1px solid var(--navy-100)',
                         borderRadius: '8px',
                         padding: '0.75rem 1rem',
                         fontSize: '0.8rem',
-                        color: '#1E40AF',
+                        color: 'var(--navy-700)',
                         marginBottom: '1.25rem',
                         lineHeight: 1.5,
                       }}
                     >
-                      💡 <strong>{locale === 'ar' ? 'ملحوظة للمطور:' : 'Dev Tip:'}</strong>{' '}
+                      <strong>{locale === 'ar' ? 'ملحوظة للمطور:' : 'Dev Tip:'}</strong>{' '}
                       {locale === 'ar'
                         ? 'كود الـ OTP يظهر في نافذة الـ Terminal الخاصة بالـ Backend. يمكنك إدخاله هنا أو الضغط على "تخطي التحقق الآن" لتفعيل الحساب مباشرة.'
                         : 'Check backend terminal for OTP code, or click "Skip OTP" to finalize directly.'}
                     </div>
 
                     <div style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '8px' }}>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '8px' }}>
                         {locale === 'ar' ? 'كود التحقق المتكون من 6 أرقام' : '6-digit OTP Code'}
                       </label>
                       <input
@@ -2154,7 +2155,7 @@ export default function AdminUsersPage() {
                           textAlign: 'center',
                           padding: '0.75rem',
                           borderRadius: '8px',
-                          border: '2px solid #0B2A4A',
+                          border: '2px solid var(--navy-900)',
                           fontSize: '1.5rem',
                           fontWeight: 800,
                           letterSpacing: '6px',
@@ -2171,15 +2172,15 @@ export default function AdminUsersPage() {
                         style={{
                           padding: '0.65rem 1rem',
                           borderRadius: '8px',
-                          border: '1px dashed #94A3B8',
-                          backgroundColor: '#F8FAFC',
-                          color: '#475569',
+                          border: '1px dashed var(--line-strong)',
+                          backgroundColor: 'var(--surface-alt)',
+                          color: 'var(--ink-muted)',
                           fontSize: '0.82rem',
                           fontWeight: 600,
                           cursor: 'pointer',
                         }}
                       >
-                        {locale === 'ar' ? 'تخطي التحقق الآن (مباشر) ⚡' : 'Skip OTP Verification ⚡'}
+                        {locale === 'ar' ? 'تخطي التحقق الآن (مباشر) ' : 'Skip OTP Verification '}
                       </button>
 
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -2189,9 +2190,9 @@ export default function AdminUsersPage() {
                           style={{
                             padding: '0.65rem 1rem',
                             borderRadius: '8px',
-                            border: '1px solid #CBD5E1',
+                            border: '1px solid var(--navy-100)',
                             backgroundColor: '#FFFFFF',
-                            color: '#475569',
+                            color: 'var(--ink-muted)',
                             fontWeight: 600,
                             cursor: 'pointer',
                           }}
@@ -2205,13 +2206,13 @@ export default function AdminUsersPage() {
                             padding: '0.65rem 1.4rem',
                             borderRadius: '8px',
                             border: 'none',
-                            backgroundColor: (verifyingOtp || !otpCode.trim()) ? '#94A3B8' : '#0B2A4A',
+                            backgroundColor: (verifyingOtp || !otpCode.trim()) ? 'var(--line-strong)' : 'var(--navy-900)',
                             color: '#FFFFFF',
                             fontWeight: 700,
                             cursor: (verifyingOtp || !otpCode.trim()) ? 'not-allowed' : 'pointer',
                           }}
                         >
-                          {verifyingOtp ? (locale === 'ar' ? 'جاري التحقق...' : 'Verifying...') : (locale === 'ar' ? 'تأكيد وتفعيل المسؤول ✅' : 'Verify & Activate ✅')}
+                          {verifyingOtp ? (locale === 'ar' ? 'جاري التحقق...' : 'Verifying...') : (locale === 'ar' ? 'تأكيد وتفعيل المسؤول ' : 'Verify & Activate ')}
                         </button>
                       </div>
                     </div>
@@ -2255,8 +2256,8 @@ export default function AdminUsersPage() {
                 width: '64px',
                 height: '64px',
                 borderRadius: '50%',
-                backgroundColor: '#DCFCE7',
-                color: '#15803D',
+                backgroundColor: 'var(--success-bg)',
+                color: 'var(--success)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2267,10 +2268,10 @@ export default function AdminUsersPage() {
               ✓
             </div>
 
-            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.3rem', color: '#0B2A4A', fontWeight: 800 }}>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.3rem', color: 'var(--navy-900)', fontWeight: 800 }}>
               {locale === 'ar' ? 'تم إنشاء حساب المسؤول بنجاح!' : 'Admin Account Created!'}
             </h3>
-            <p style={{ fontSize: '0.88rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
               {locale === 'ar'
                 ? 'يمكن للمسؤول الآن تسجيل الدخول مباشرة بهذه البيانات، وستظهر له لوحة التحكم بالأقسام المحددة فقط.'
                 : 'The admin can now log in with these credentials and access their scoped dashboard.'}
@@ -2278,27 +2279,27 @@ export default function AdminUsersPage() {
 
             <div
               style={{
-                backgroundColor: '#F8FAFC',
+                backgroundColor: 'var(--surface-alt)',
                 borderRadius: '10px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--navy-100)',
                 padding: '1rem',
                 textAlign: locale === 'ar' ? 'right' : 'left',
                 marginBottom: '1.25rem',
               }}
             >
               <div style={{ marginBottom: '0.5rem', fontSize: '0.85rem' }}>
-                <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'المسؤول: ' : 'Admin: '}</span>
-                <strong style={{ color: '#0B2A4A' }}>{credentialsModal.name}</strong>
+                <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'المسؤول: ' : 'Admin: '}</span>
+                <strong style={{ color: 'var(--navy-900)' }}>{credentialsModal.name}</strong>
               </div>
               <div style={{ marginBottom: '0.5rem', fontSize: '0.85rem' }}>
-                <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'البريد الإلكتروني: ' : 'Email: '}</span>
-                <strong style={{ color: '#0B2A4A', fontFamily: 'monospace' }}>{credentialsModal.email}</strong>
+                <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'البريد الإلكتروني: ' : 'Email: '}</span>
+                <strong style={{ color: 'var(--navy-900)', fontFamily: 'monospace' }}>{credentialsModal.email}</strong>
               </div>
               <div style={{ marginBottom: '0.75rem', fontSize: '0.85rem' }}>
-                <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'كلمة المرور: ' : 'Password: '}</span>
-                <strong style={{ color: '#0B2A4A', fontFamily: 'monospace' }}>{credentialsModal.password}</strong>
+                <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'كلمة المرور: ' : 'Password: '}</span>
+                <strong style={{ color: 'var(--navy-900)', fontFamily: 'monospace' }}>{credentialsModal.password}</strong>
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: '0.35rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', marginBottom: '0.35rem' }}>
                 {locale === 'ar' ? 'الصلاحيات الممنوحة:' : 'Assigned Modules:'}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
@@ -2310,7 +2311,7 @@ export default function AdminUsersPage() {
                       style={{
                         padding: '2px 8px',
                         backgroundColor: '#EEF2FF',
-                        color: '#3730A3',
+                        color: 'var(--navy-700)',
                         borderRadius: '4px',
                         fontSize: '0.75rem',
                         fontWeight: 700,
@@ -2331,9 +2332,9 @@ export default function AdminUsersPage() {
                   flex: 1,
                   padding: '0.7rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
-                  backgroundColor: copiedCredentials ? '#DCFCE7' : '#FFFFFF',
-                  color: copiedCredentials ? '#15803D' : '#0B2A4A',
+                  border: '1px solid var(--navy-100)',
+                  backgroundColor: copiedCredentials ? 'var(--success-bg)' : '#FFFFFF',
+                  color: copiedCredentials ? 'var(--success)' : 'var(--navy-900)',
                   fontWeight: 700,
                   fontSize: '0.88rem',
                   cursor: 'pointer',
@@ -2343,7 +2344,7 @@ export default function AdminUsersPage() {
                   gap: '6px',
                 }}
               >
-                <span>{copiedCredentials ? '✓' : '📋'}</span>
+                <span>{copiedCredentials ? '✓' : ''}</span>
                 <span>{copiedCredentials ? (locale === 'ar' ? 'تم النسخ!' : 'Copied!') : (locale === 'ar' ? 'نسخ بيانات الدخول' : 'Copy Credentials')}</span>
               </button>
               <button
@@ -2354,7 +2355,7 @@ export default function AdminUsersPage() {
                   padding: '0.7rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '0.88rem',
@@ -2396,23 +2397,23 @@ export default function AdminUsersPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>⚙️</span>
-                <h3 style={{ margin: 0, fontSize: '1.2rem', color: '#0B2A4A', fontWeight: 800 }}>
+                <span style={{ fontSize: '1.4rem' }}><DIcon name="settings" /></span>
+                <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--navy-900)', fontWeight: 800 }}>
                   {locale === 'ar' ? 'تعديل حالة الحساب' : 'Update Account Status'}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setStatusModalUser(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.25rem', cursor: 'pointer', color: 'var(--ink-muted)' }}
               >
                 ✕
               </button>
             </div>
 
-            <p style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
               {locale === 'ar' ? 'تعديل حالة حساب المستخدم:' : 'Update account status for:'}{' '}
-              <strong style={{ color: '#0B2A4A' }}>
+              <strong style={{ color: 'var(--navy-900)' }}>
                 {statusModalUser.name || `${statusModalUser.firstName || ''} ${statusModalUser.lastName || ''}`.trim() || statusModalUser.email}
               </strong>
             </p>
@@ -2421,24 +2422,24 @@ export default function AdminUsersPage() {
               {[
                 {
                   value: 'ACTIVE',
-                  icon: '🟢',
+                  icon: <DIcon name="dot" />,
                   title: locale === 'ar' ? 'نشط (ACTIVE)' : 'Active',
                   desc: locale === 'ar' ? 'الحساب مفعّل بالكامل ويمكن للمستخدم تسجيل الدخول واستخدام المنصة' : 'Account is fully active and user can log in',
-                  color: '#16A34A',
+                  color: 'var(--success)',
                 },
                 {
                   value: 'INACTIVE',
-                  icon: '⚪',
+                  icon: <DIcon name="dot" />,
                   title: locale === 'ar' ? 'غير نشط / معطل (INACTIVE)' : 'Inactive',
                   desc: locale === 'ar' ? 'تعطيل الحساب مؤقتاً وتسجيل خروج المستخدم فوراً دون حظره نهائياً' : 'Temporarily deactivate account and revoke access',
-                  color: '#D97706',
+                  color: 'var(--warning)',
                 },
                 {
                   value: 'SUSPENDED',
-                  icon: '🔴',
+                  icon: <DIcon name="dot" />,
                   title: locale === 'ar' ? 'معلّق / محظور (SUSPENDED)' : 'Suspended',
                   desc: locale === 'ar' ? 'تعليق الحساب وحظر المستخدم من تسجيل الدخول لمخالفة سياسات المنصة' : 'Suspend account and block user completely',
-                  color: '#DC2626',
+                  color: 'var(--danger)',
                 },
               ].map((s) => (
                 <label
@@ -2449,7 +2450,7 @@ export default function AdminUsersPage() {
                     gap: '0.85rem',
                     padding: '0.85rem 1rem',
                     borderRadius: '10px',
-                    border: selectedStatus === s.value ? `2px solid ${s.color}` : '1px solid #E2E8F0',
+                    border: selectedStatus === s.value ? `2px solid ${s.color}` : '1px solid var(--navy-100)',
                     backgroundColor: selectedStatus === s.value ? 'rgba(11, 42, 74, 0.03)' : '#FFFFFF',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
@@ -2464,11 +2465,11 @@ export default function AdminUsersPage() {
                     style={{ accentColor: s.color, width: '18px', height: '18px', marginTop: '2px' }}
                   />
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.92rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>{s.icon}</span>
                       <span>{s.title}</span>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '2px', lineHeight: 1.4 }}>{s.desc}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '2px', lineHeight: 1.4 }}>{s.desc}</div>
                   </div>
                 </label>
               ))}
@@ -2481,9 +2482,9 @@ export default function AdminUsersPage() {
                 style={{
                   padding: '0.6rem 1.2rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -2498,7 +2499,7 @@ export default function AdminUsersPage() {
                   padding: '0.6rem 1.4rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: selectedStatus === 'SUSPENDED' ? '#DC2626' : selectedStatus === 'INACTIVE' ? '#D97706' : '#16A34A',
+                  backgroundColor: selectedStatus === 'SUSPENDED' ? 'var(--danger)' : selectedStatus === 'INACTIVE' ? 'var(--warning)' : 'var(--success)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   cursor: activeUpdatingId === statusModalUser.id ? 'not-allowed' : 'pointer',

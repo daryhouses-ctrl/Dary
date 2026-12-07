@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useMemo } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { useOwnerCalendar } from '../../hooks/useDashboardQueries';
@@ -51,10 +52,10 @@ export default function OwnerCalendarPage() {
       <div className="dary-section-card" style={{ marginBottom: '1.5rem' }}>
         <div className="dary-section-header" style={{ marginBottom: '1.25rem' }}>
           <div>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              {locale === 'ar' ? '🗓️ تقويم التسكين وإشغال العقارات' : '🗓️ Occupancy & Stays Calendar'}
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'تقويم التسكين وإشغال العقارات' : 'Occupancy & Stays Calendar'}
             </h2>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'متابعة مواعيد وصول الطلاب، فترات الحجز السارية، وتواريخ انتهاء عقود الإيجار لجميع عقاراتك.'
                 : 'Supervise tenant check-in dates, active room stays, and lease expiration schedules.'}
@@ -64,45 +65,45 @@ export default function OwnerCalendarPage() {
 
         {/* 2. Top Summary Metric Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-          <div style={{ padding: '1.25rem', backgroundColor: '#F0FDF4', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#166534', display: 'block', marginBottom: '0.4rem' }}>
-              🟢 {locale === 'ar' ? 'الحجوزات السارية الآن' : 'Active Bookings'}
+          <div style={{ padding: '1.25rem', backgroundColor: 'var(--success-bg)', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--success)', display: 'block', marginBottom: '0.4rem' }}>
+              {locale === 'ar' ? 'الحجوزات السارية الآن' : 'Active Bookings'}
             </span>
             <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#14532D' }}>
               {loading ? '...' : activeBookings}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#15803D' }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--success)' }}>
               {locale === 'ar' ? 'طلاب مقيمون حاليًا في السكن' : 'Students currently staying'}
             </span>
           </div>
 
-          <div style={{ padding: '1.25rem', backgroundColor: '#EFF6FF', borderRadius: '12px', border: '1px solid #BFDBFE' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#1E40AF', display: 'block', marginBottom: '0.4rem' }}>
-              🟡 {locale === 'ar' ? 'الحجوزات القادمة' : 'Upcoming Bookings'}
+          <div style={{ padding: '1.25rem', backgroundColor: 'var(--navy-50)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--navy-700)', display: 'block', marginBottom: '0.4rem' }}>
+              {locale === 'ar' ? 'الحجوزات القادمة' : 'Upcoming Bookings'}
             </span>
             <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1E3A8A' }}>
               {loading ? '...' : upcomingBookings}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#2563EB' }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--navy-900)' }}>
               {locale === 'ar' ? 'مواعيد وصول وتسكين قادمة' : 'Upcoming check-in dates'}
             </span>
           </div>
 
-          <div style={{ padding: '1.25rem', backgroundColor: '#FFFBEB', borderRadius: '12px', border: '1px solid #FDE68A' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#92400E', display: 'block', marginBottom: '0.4rem' }}>
-              ⏰ {locale === 'ar' ? 'تنتهي خلال 30 يوماً' : 'Expiring Soon'}
+          <div style={{ padding: '1.25rem', backgroundColor: 'var(--warning-bg)', borderRadius: '12px', border: '1px solid #FDE68A' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--warning)', display: 'block', marginBottom: '0.4rem' }}>
+              {locale === 'ar' ? 'تنتهي خلال 30 يوماً' : 'Expiring Soon'}
             </span>
             <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#78350F' }}>
               {loading ? '...' : expiringSoon}
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#D97706' }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--warning)' }}>
               {locale === 'ar' ? 'عقود توشك على الانتهاء' : 'Contracts expiring soon'}
             </span>
           </div>
 
           <div style={{ padding: '1.25rem', backgroundColor: '#FAF5FF', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
             <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B21A8', display: 'block', marginBottom: '0.4rem' }}>
-              🛏️ {locale === 'ar' ? 'الأسرّة المشغولة' : 'Occupied Beds'}
+              {locale === 'ar' ? 'الأسرّة المشغولة' : 'Occupied Beds'}
             </span>
             <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#581C87' }}>
               {loading ? '...' : occupiedBeds}
@@ -114,8 +115,8 @@ export default function OwnerCalendarPage() {
         </div>
 
         {/* 3. Filter Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', padding: '0.85rem 1rem', backgroundColor: '#F8FAFC', borderRadius: '10px', border: '1px solid #E2E8F0', marginBottom: '1.5rem' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', padding: '0.85rem 1rem', backgroundColor: 'var(--surface-alt)', borderRadius: '10px', border: '1px solid var(--navy-100)', marginBottom: '1.5rem' }}>
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)' }}>
             {locale === 'ar' ? `إجمالي الحجوزات المجدولة (${totalBookings || rawBookings.length})` : `Total Scheduled Bookings (${totalBookings || rawBookings.length})`}
           </span>
 
@@ -132,8 +133,8 @@ export default function OwnerCalendarPage() {
                   padding: '0.35rem 0.75rem',
                   borderRadius: '6px',
                   border: 'none',
-                  backgroundColor: daysFilter === days ? '#0B2A4A' : '#FFFFFF',
-                  color: daysFilter === days ? '#FFFFFF' : '#475569',
+                  backgroundColor: daysFilter === days ? 'var(--navy-900)' : '#FFFFFF',
+                  color: daysFilter === days ? '#FFFFFF' : 'var(--ink-muted)',
                   fontWeight: daysFilter === days ? 700 : 500,
                   fontSize: '0.8rem',
                   cursor: 'pointer',
@@ -148,8 +149,8 @@ export default function OwnerCalendarPage() {
 
         {/* 4. Bookings Cards List */}
         {loading ? (
-          <div style={{ padding: '3rem 0', textAlign: 'center', color: '#64748B' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+          <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل جدول المواعيد...' : 'Loading schedules...'}
             </p>
@@ -163,12 +164,12 @@ export default function OwnerCalendarPage() {
             </button>
           </div>
         ) : rawBookings.length === 0 ? (
-          <div style={{ padding: '3rem 1rem', textAlign: 'center', backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px dashed #CBD5E1' }}>
-            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>🗓️</span>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0B2A4A', margin: '0 0 0.4rem' }}>
+          <div style={{ padding: '3rem 1rem', textAlign: 'center', backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px dashed var(--navy-100)' }}>
+            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="calendar" /></span>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
               {locale === 'ar' ? 'لا توجد حجوزات مجدولة حاليًا' : 'No Scheduled Bookings Found'}
             </h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748B', maxWidth: '480px', margin: '0 auto' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', maxWidth: '480px', margin: '0 auto' }}>
               {locale === 'ar'
                 ? 'عندما يقدم الطلاب طلبات حجز على عقاراتك وتتم معالجتها، ستظهر فترات الإقامة وتواريخ الوصول والمغادرة هنا تلقائيًا.'
                 : 'As students book rooms in your properties, their stay duration, check-in, and check-out dates will appear here.'}
@@ -193,16 +194,16 @@ export default function OwnerCalendarPage() {
               const isConfirmed = st === 'CONFIRMED';
               const isContacted = st === 'CONTACTED';
               const isPending = st === 'PENDING';
-              const bg = isClosed ? '#DCFCE7' : isConfirmed ? '#E0E7FF' : isContacted ? '#E0F2FE' : isPending ? '#FEF9C3' : '#FEE2E2';
-              const color = isClosed ? '#15803D' : isConfirmed ? '#3730A3' : isContacted ? '#0369A1' : isPending ? '#A16207' : '#B91C1C';
+              const bg = isClosed ? 'var(--success-bg)' : isConfirmed ? 'var(--navy-50)' : isContacted ? '#E0F2FE' : isPending ? 'var(--warning-bg)' : 'var(--danger-bg)';
+              const color = isClosed ? 'var(--success)' : isConfirmed ? 'var(--navy-700)' : isContacted ? '#0369A1' : isPending ? 'var(--warning)' : 'var(--danger)';
               const statusLabel = isClosed
-                ? (locale === 'ar' ? '🏁 مكتمل نهائياً' : '🏁 Closed')
+                ? (locale === 'ar' ? 'مكتمل نهائياً' : 'Closed')
                 : isConfirmed
                 ? (locale === 'ar' ? '✓ مؤكد (مبلغ معلق)' : '✓ Confirmed')
                 : isContacted
-                ? (locale === 'ar' ? '📞 تم التواصل' : '📞 Contacted')
+                ? (locale === 'ar' ? 'تم التواصل' : 'Contacted')
                 : isPending
-                ? (locale === 'ar' ? '⏳ قيد الانتظار' : '⏳ Pending')
+                ? (locale === 'ar' ? 'قيد الانتظار' : 'Pending')
                 : st === 'CANCELLED'
                 ? (locale === 'ar' ? '✕ ملغي' : '✕ Cancelled')
                 : b.status || 'PENDING';
@@ -211,7 +212,7 @@ export default function OwnerCalendarPage() {
                 <div
                   key={b.id || idx}
                   style={{
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '12px',
                     padding: '1.25rem',
                     backgroundColor: '#FFFFFF',
@@ -225,7 +226,7 @@ export default function OwnerCalendarPage() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                      <h3 style={{ margin: 0, fontSize: '1.05rem', color: '#0B2A4A', fontWeight: 700 }}>
+                      <h3 style={{ margin: 0, fontSize: '1.05rem', color: 'var(--navy-900)', fontWeight: 700 }}>
                         {propertyTitle}
                       </h3>
                       <span
@@ -242,10 +243,10 @@ export default function OwnerCalendarPage() {
                       </span>
                     </div>
 
-                    <div style={{ fontSize: '0.825rem', color: '#64748B', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                      <span>👤 {tenantName}</span>
+                    <div style={{ fontSize: '0.825rem', color: 'var(--ink-muted)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                      <span>{tenantName}</span>
                       <span>•</span>
-                      <span>🏠 {roomName} ({beds} {locale === 'ar' ? 'سرير' : 'beds'})</span>
+                      <span>{roomName} ({beds} {locale === 'ar' ? 'سرير' : 'beds'})</span>
                       {tenantPhone && (
                         <>
                           <span>•</span>
@@ -253,23 +254,23 @@ export default function OwnerCalendarPage() {
                             href={`https://wa.me/${tenantPhone.replace(/[^0-9]/g, '')}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ color: '#16A34A', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
+                            style={{ color: 'var(--success)', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
                           >
-                            💬 {tenantPhone}
+                            {tenantPhone}
                           </a>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <div style={{ textAlign: locale === 'ar' ? 'left' : 'right', borderInlineStart: '2px solid #F1F5F9', paddingInlineStart: '1rem' }}>
-                    <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.2rem' }}>
+                  <div style={{ textAlign: locale === 'ar' ? 'left' : 'right', borderInlineStart: '2px solid var(--surface-alt)', paddingInlineStart: '1rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--line-strong)', fontWeight: 600, textTransform: 'uppercase', marginBottom: '0.2rem' }}>
                       {locale === 'ar' ? 'فترة الإقامة' : 'Stay Duration'}
                     </div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A' }}>
-                      {start ? new Date(start).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
-                      <span style={{ color: '#94A3B8', margin: '0 0.35rem' }}>→</span>
-                      {end ? new Date(end).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)' }}>
+                      {start ? new Date(start).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
+                      <span style={{ color: 'var(--line-strong)', margin: '0 0.35rem' }}>→</span>
+                      {end ? new Date(end).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                     </div>
                   </div>
                 </div>
@@ -289,7 +290,7 @@ export default function OwnerCalendarPage() {
               setPage(1);
             }}
             limitOptions={[10, 20, 50]}
-            style={{ marginTop: '1.25rem', border: '1px solid #E2E8F0', borderRadius: '12px' }}
+            style={{ marginTop: '1.25rem', border: '1px solid var(--navy-100)', borderRadius: '12px' }}
           />
         </>
       )}

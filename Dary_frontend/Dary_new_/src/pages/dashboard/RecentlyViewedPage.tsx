@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -103,8 +104,8 @@ export default function RecentlyViewedPage() {
             marginBottom: '1rem',
             padding: '0.75rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -145,8 +146,8 @@ export default function RecentlyViewedPage() {
               style={{
                 padding: '0.55rem 1rem',
                 borderRadius: '8px',
-                backgroundColor: '#FEE2E2',
-                color: '#DC2626',
+                backgroundColor: 'var(--danger-bg)',
+                color: 'var(--danger)',
                 border: 'none',
                 fontSize: '0.85rem',
                 fontWeight: 600,
@@ -166,7 +167,7 @@ export default function RecentlyViewedPage() {
 
         {loading ? (
           <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل السجل...' : 'Loading history...'}
             </p>
@@ -181,7 +182,7 @@ export default function RecentlyViewedPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">🕒</div>
+            <div className="dary-empty-icon"><DIcon name="clock" /></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'لم تشاهد أي سكنات مؤخرًا' : 'No Recently Viewed Items'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -223,7 +224,7 @@ export default function RecentlyViewedPage() {
                     flexDirection: 'column',
                   }}
                 >
-                  <div style={{ position: 'relative', height: '170px', backgroundColor: '#F1F5F9' }}>
+                  <div style={{ position: 'relative', height: '170px', backgroundColor: 'var(--surface-alt)' }}>
                     <img
                       src={image}
                       alt={title}
@@ -251,7 +252,7 @@ export default function RecentlyViewedPage() {
                         justifyContent: 'center',
                         cursor: 'pointer',
                         boxShadow: '0 2px 6px rgba(0, 0, 0, 0.15)',
-                        color: '#64748B',
+                        color: 'var(--ink-muted)',
                       }}
                     >
                       ✕
@@ -341,10 +342,10 @@ export default function RecentlyViewedPage() {
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
             }}
           >
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.5rem' }}>
               {locale === 'ar' ? 'مسح سجل المشاهدة' : 'Clear View History'}
             </h3>
-            <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
               {locale === 'ar'
                 ? 'هل أنت متأكد من مسح جميع العقارات التي شاهدتها مؤخرًا من سجلك؟'
                 : 'Are you sure you want to clear your entire recently viewed housing history?'}
@@ -357,9 +358,9 @@ export default function RecentlyViewedPage() {
                 style={{
                   padding: '0.55rem 1rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#64748B',
+                  color: 'var(--ink-muted)',
                   fontWeight: 600,
                   fontSize: '0.875rem',
                   cursor: 'pointer',
@@ -374,7 +375,7 @@ export default function RecentlyViewedPage() {
                 style={{
                   padding: '0.55rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '0.875rem',

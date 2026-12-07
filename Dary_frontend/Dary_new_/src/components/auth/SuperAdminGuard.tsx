@@ -30,7 +30,7 @@ export default function SuperAdminGuard({ children }: SuperAdminGuardProps) {
             height: '80px',
             borderRadius: '50%',
             backgroundColor: 'rgba(239, 68, 68, 0.1)',
-            color: '#DC2626',
+            color: 'var(--danger)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -41,10 +41,10 @@ export default function SuperAdminGuard({ children }: SuperAdminGuardProps) {
         >
           🛡️
         </div>
-        <h2 style={{ color: '#0B2A4A', fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>
+        <h2 style={{ color: 'var(--navy-900)', fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>
           {locale === 'ar' ? 'صلاحية المدير العام (Super Admin) فقط' : 'Super Admin Access Only'}
         </h2>
-        <p style={{ color: '#64748B', maxWidth: '520px', fontSize: '0.96rem', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+        <p style={{ color: 'var(--ink-muted)', maxWidth: '520px', fontSize: '0.96rem', lineHeight: 1.6, marginBottom: '1.75rem' }}>
           {locale === 'ar'
             ? 'هذه الشاشة مخصصة حصرياً للمدير العام للنظام لإدارة وتعديل الأدوار وصلاحيات الوصول الحساسة (RBAC).'
             : 'This control section is strictly reserved for the Super Admin to govern system roles and granular access permissions (RBAC).'}
@@ -53,7 +53,7 @@ export default function SuperAdminGuard({ children }: SuperAdminGuardProps) {
           to="/admin"
           style={{
             padding: '0.75rem 2rem',
-            backgroundColor: '#0B2A4A',
+            backgroundColor: 'var(--navy-900)',
             color: '#FFFFFF',
             borderRadius: '8px',
             fontWeight: 700,

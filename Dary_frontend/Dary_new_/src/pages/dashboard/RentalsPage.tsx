@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -130,14 +131,14 @@ export default function RentalsPage() {
     if (s === 'PENDING') {
       return (
         <span className="dary-badge dary-badge-pending">
-          {locale === 'ar' ? '⏳ قيد الانتظار' : 'Pending'}
+          {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
         </span>
       );
     }
     if (s === 'CONTACTED') {
       return (
         <span className="dary-badge dary-badge-contacted">
-          {locale === 'ar' ? '📞 تم التواصل' : 'Contacted'}
+          {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
         </span>
       );
     }
@@ -145,7 +146,7 @@ export default function RentalsPage() {
       return (
         <span
           className="dary-badge"
-          style={{ backgroundColor: '#E0E7FF', color: '#3730A3', border: '1px solid #C7D2FE', fontWeight: 700 }}
+          style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-700)', border: '1px solid var(--navy-100)', fontWeight: 700 }}
         >
           {locale === 'ar' ? '✓ مؤكد ومعتمد' : 'Confirmed'}
         </span>
@@ -154,7 +155,7 @@ export default function RentalsPage() {
     if (s === 'CLOSED') {
       return (
         <span className="dary-badge dary-badge-closed">
-          {locale === 'ar' ? '🏁 مكتمل نهائياً' : 'Closed'}
+          {locale === 'ar' ? 'مكتمل نهائياً' : 'Closed'}
         </span>
       );
     }
@@ -194,7 +195,7 @@ export default function RentalsPage() {
 
         {/* Status Filter Tabs */}
         {rentals.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid var(--navy-100)', paddingBottom: '0.75rem' }}>
             {[
               { id: 'ALL', labelAr: 'كافة الحجوزات', labelEn: 'All Rentals', count: rentals.length },
               { id: 'PENDING', labelAr: 'قيد الانتظار', labelEn: 'Pending', count: rentals.filter((r) => (r.status || '').toUpperCase() === 'PENDING').length },
@@ -216,9 +217,9 @@ export default function RentalsPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid',
-                    borderColor: isActive ? 'var(--dary-navy)' : '#CBD5E1',
+                    borderColor: isActive ? 'var(--dary-navy)' : 'var(--navy-100)',
                     backgroundColor: isActive ? 'var(--dary-navy)' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : '#475569',
+                    color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     fontSize: '0.825rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -234,8 +235,8 @@ export default function RentalsPage() {
                       fontSize: '0.72rem',
                       padding: '0.1rem 0.4rem',
                       borderRadius: '999px',
-                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
-                      color: isActive ? '#FFFFFF' : '#64748B',
+                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : 'var(--surface-alt)',
+                      color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     }}
                   >
                     {tab.count}
@@ -248,7 +249,7 @@ export default function RentalsPage() {
 
         {loading ? (
           <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل الإيجارات...' : 'Loading rentals...'}
             </p>
@@ -263,7 +264,7 @@ export default function RentalsPage() {
           </div>
         ) : filteredRentals.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">📋</div>
+            <div className="dary-empty-icon"><DIcon name="clipboard" /></div>
             <h4 className="dary-empty-title">
               {statusFilter === 'ALL'
                 ? (locale === 'ar' ? 'لا توجد حجوزات حتى الآن' : 'No Rentals Found')
@@ -345,7 +346,7 @@ export default function RentalsPage() {
                       gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
                       gap: '0.75rem',
                       padding: '0.85rem 1rem',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                       borderRadius: '10px',
                       fontSize: '0.825rem',
                     }}
@@ -353,7 +354,7 @@ export default function RentalsPage() {
                     <div>
                       <span style={{ color: 'var(--dary-muted)', display: 'block' }}>{locale === 'ar' ? 'تاريخ الطلب' : 'Request Date'}</span>
                       <strong style={{ color: 'var(--dary-navy)' }}>
-                        {rental.createdAt ? new Date(rental.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                        {rental.createdAt ? new Date(rental.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                       </strong>
                     </div>
                     {rental.room?.roomType && (
@@ -369,8 +370,8 @@ export default function RentalsPage() {
                     <div>
                       <span style={{ color: 'var(--dary-muted)', display: 'block' }}>{locale === 'ar' ? 'فترة الحجز' : 'Stay Period'}</span>
                       <strong style={{ color: 'var(--dary-navy)' }}>
-                        {rental.startDate ? new Date(rental.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
-                        {rental.endDate ? ` → ${new Date(rental.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}` : ''}
+                        {rental.startDate ? new Date(rental.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
+                        {rental.endDate ? ` → ${new Date(rental.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}` : ''}
                       </strong>
                     </div>
                     {rental.monthsCount && (
@@ -390,7 +391,7 @@ export default function RentalsPage() {
                   </div>
 
                   {rental.note && (
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--dary-muted)', backgroundColor: '#FFFBEB', padding: '0.5rem 0.75rem', borderRadius: '6px' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--dary-muted)', backgroundColor: 'var(--warning-bg)', padding: '0.5rem 0.75rem', borderRadius: '6px' }}>
                       <strong>{locale === 'ar' ? 'ملاحظة: ' : 'Note: '}</strong>
                       {rental.note}
                     </p>
@@ -405,8 +406,8 @@ export default function RentalsPage() {
                           style={{
                             padding: '0.45rem 0.85rem',
                             borderRadius: '8px',
-                            backgroundColor: '#DCFCE7',
-                            color: '#15803D',
+                            backgroundColor: 'var(--success-bg)',
+                            color: 'var(--success)',
                             fontSize: '0.82rem',
                             fontWeight: 700,
                             display: 'inline-flex',
@@ -443,7 +444,7 @@ export default function RentalsPage() {
                             boxShadow: '0 2px 6px rgba(245, 158, 11, 0.25)',
                           }}
                         >
-                          <span>⭐</span>
+                          <span><DIcon name="star" /></span>
                           <span>{locale === 'ar' ? 'تقييم السكن والمالك' : 'Review & Rate'}</span>
                         </button>
                       )
@@ -456,15 +457,15 @@ export default function RentalsPage() {
                       style={{
                         padding: '0.5rem 1rem',
                         borderRadius: '8px',
-                        border: '1px solid #2F6BFF',
-                        backgroundColor: '#EFF6FF',
-                        color: '#1D4ED8',
+                        border: '1px solid var(--navy-900)',
+                        backgroundColor: 'var(--navy-50)',
+                        color: 'var(--navy-700)',
                         fontSize: '0.85rem',
                         fontWeight: 700,
                         cursor: 'pointer',
                       }}
                     >
-                      📋 {locale === 'ar' ? 'تفاصيل الحجز' : 'Booking Details'}
+                      {locale === 'ar' ? 'تفاصيل الحجز' : 'Booking Details'}
                     </button>
 
                     {rental.property?.id && (
@@ -497,8 +498,8 @@ export default function RentalsPage() {
                         style={{
                           padding: '0.5rem 1rem',
                           borderRadius: '8px',
-                          backgroundColor: '#FEE2E2',
-                          color: '#DC2626',
+                          backgroundColor: 'var(--danger-bg)',
+                          color: 'var(--danger)',
                           border: 'none',
                           fontSize: '0.85rem',
                           fontWeight: 600,
@@ -573,10 +574,10 @@ export default function RentalsPage() {
               <div
                 style={{
                   padding: '0.65rem 0.9rem',
-                  backgroundColor: '#FEF2F2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FCA5A5',
                   borderRadius: '8px',
-                  color: '#991B1B',
+                  color: 'var(--danger)',
                   fontSize: '0.85rem',
                   marginBottom: '1rem',
                 }}
@@ -630,7 +631,7 @@ export default function RentalsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
@@ -677,12 +678,12 @@ export default function RentalsPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <h3 style={{ margin: 0, color: 'var(--dary-navy)', fontSize: '1.25rem', fontWeight: 800 }}>
-                {locale === 'ar' ? '⭐ تقييم إقامتك وسكنك' : '⭐ Rate & Review Your Stay'}
+                {locale === 'ar' ? 'تقييم إقامتك وسكنك' : 'Rate & Review Your Stay'}
               </h3>
               <button
                 type="button"
                 onClick={() => setReviewBooking(null)}
-                style={{ fontSize: '1.2rem', color: '#94A3B8', cursor: 'pointer', border: 'none', background: 'none' }}
+                style={{ fontSize: '1.2rem', color: 'var(--line-strong)', cursor: 'pointer', border: 'none', background: 'none' }}
               >
                 ✕
               </button>
@@ -690,13 +691,13 @@ export default function RentalsPage() {
 
             {reviewSuccessMsg ? (
               <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
-                <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🎉</div>
-                <h4 style={{ color: '#16A34A', fontWeight: 800, margin: '0 0 0.5rem' }}>{reviewSuccessMsg}</h4>
+                <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}><DIcon name="check" /></div>
+                <h4 style={{ color: 'var(--success)', fontWeight: 800, margin: '0 0 0.5rem' }}>{reviewSuccessMsg}</h4>
               </div>
             ) : (
               <form onSubmit={handleReviewSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {reviewErrorMsg && (
-                  <div style={{ padding: '0.65rem 0.9rem', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '8px', color: '#991B1B', fontSize: '0.85rem' }}>
+                  <div style={{ padding: '0.65rem 0.9rem', backgroundColor: 'var(--danger-bg)', border: '1px solid #FECACA', borderRadius: '8px', color: 'var(--danger)', fontSize: '0.85rem' }}>
                     {reviewErrorMsg}
                   </div>
                 )}
@@ -717,7 +718,7 @@ export default function RentalsPage() {
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: star <= propertyRating ? '#F59E0B' : '#CBD5E1',
+                          color: star <= propertyRating ? '#F59E0B' : 'var(--navy-100)',
                         }}
                       >
                         ★
@@ -745,7 +746,7 @@ export default function RentalsPage() {
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: star <= ownerRating ? '#F59E0B' : '#CBD5E1',
+                          color: star <= ownerRating ? '#F59E0B' : 'var(--navy-100)',
                         }}
                       >
                         ★
@@ -776,7 +777,7 @@ export default function RentalsPage() {
                       width: '100%',
                       padding: '0.75rem',
                       borderRadius: '10px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.85rem',
                       fontFamily: 'inherit',
                       boxSizing: 'border-box',
@@ -791,7 +792,7 @@ export default function RentalsPage() {
                     style={{
                       padding: '0.6rem 1.25rem',
                       borderRadius: '8px',
-                      backgroundColor: '#F1F5F9',
+                      backgroundColor: 'var(--surface-alt)',
                       border: 'none',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -814,7 +815,7 @@ export default function RentalsPage() {
                   >
                     {submittingReview
                       ? (locale === 'ar' ? 'جاري الإرسال...' : 'Submitting...')
-                      : (locale === 'ar' ? 'إرسال التقييم ⭐' : 'Submit Review ⭐')}
+                      : (locale === 'ar' ? 'إرسال التقييم ' : 'Submit Review ')}
                   </button>
                 </div>
               </form>

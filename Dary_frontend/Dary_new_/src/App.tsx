@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LocaleContext } from './utils/LocaleContext';
 import { translations, getDirection } from './utils/i18n';
@@ -7,63 +7,82 @@ import { AuthProvider } from './context/AuthContext';
 import { QueryClientProvider, defaultQueryClient } from './lib/queryClient';
 import TenantRoute from './components/auth/TenantRoute';
 import DashboardLayout from './components/dashboard/DashboardLayout';
-import DashboardOverviewPage from './pages/dashboard/DashboardOverviewPage';
-import RentalsPage from './pages/dashboard/RentalsPage';
-import FavoritesPage from './pages/dashboard/FavoritesPage';
-import RecentlyViewedPage from './pages/dashboard/RecentlyViewedPage';
-import SavedSearchesPage from './pages/dashboard/SavedSearchesPage';
-import NotificationsPage from './pages/dashboard/NotificationsPage';
-import SupportTicketsPage from './pages/dashboard/SupportTicketsPage';
-import ProfilePage from './pages/dashboard/ProfilePage';
-import DevDashboardPreview from './components/dashboard/DevDashboardPreview';
 import OwnerRoute from './components/auth/OwnerRoute';
 import OwnerDashboardLayout from './components/ownerDashboard/OwnerDashboardLayout';
-import OwnerOverviewPage from './pages/ownerDashboard/OwnerOverviewPage';
-import OwnerPropertiesPage from './pages/ownerDashboard/OwnerPropertiesPage';
-import OwnerBookingsPage from './pages/ownerDashboard/OwnerBookingsPage';
-import OwnerRevenuePage from './pages/ownerDashboard/OwnerRevenuePage';
-import OwnerCalendarPage from './pages/ownerDashboard/OwnerCalendarPage';
-import OwnerProfilePage from './pages/ownerDashboard/OwnerProfilePage';
-import AddPropertyPage from './pages/ownerDashboard/AddPropertyPage';
-import EditPropertyPage from './pages/ownerDashboard/EditPropertyPage';
-import OwnerExplorePropertiesPage from './pages/ownerDashboard/OwnerExplorePropertiesPage';
-import OwnerMyRentalsPage from './pages/ownerDashboard/OwnerMyRentalsPage';
-import DevOwnerDashboardPreview from './components/ownerDashboard/DevOwnerDashboardPreview';
 import AdminRoute from './components/auth/AdminRoute';
 import AdminModuleGuard from './components/auth/AdminModuleGuard';
 import AdminDashboardLayout from './components/adminDashboard/AdminDashboardLayout';
-import AdminOverviewPage from './pages/adminDashboard/AdminOverviewPage';
-import AdminUsersPage from './pages/adminDashboard/AdminUsersPage';
-import AdminPropertiesPage from './pages/adminDashboard/AdminPropertiesPage';
-import AdminBookingsPage from './pages/adminDashboard/AdminBookingsPage';
-import AdminReportsPage from './pages/adminDashboard/AdminReportsPage';
-import AdminSupportTicketsPage from './pages/adminDashboard/AdminSupportTicketsPage';
-import AdminAnalyticsPage from './pages/adminDashboard/AdminAnalyticsPage';
-import AdminCalendarPage from './pages/adminDashboard/AdminCalendarPage';
-import AdminReviewsPage from './pages/adminDashboard/AdminReviewsPage';
-import AdminProfilePage from './pages/adminDashboard/AdminProfilePage';
-import AdminRolesPermissionsPage from './pages/adminDashboard/AdminRolesPermissionsPage';
 import SuperAdminGuard from './components/auth/SuperAdminGuard';
-import DevAdminDashboardPreview from './components/adminDashboard/DevAdminDashboardPreview';
 import Layout from './components/Layout/Layout';
 import HomePage from './pages/HomePage';
 import PropertiesPage from './pages/PropertiesPage';
-import PropertyDetailsPage from './pages/PropertyDetailsPage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import VerifyOtpPage from './pages/VerifyOtpPage';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+// Heavy pages are loaded on demand so the public site does not ship every dashboard upfront
+const DashboardOverviewPage = lazy(() => import('./pages/dashboard/DashboardOverviewPage'));
+const RentalsPage = lazy(() => import('./pages/dashboard/RentalsPage'));
+const FavoritesPage = lazy(() => import('./pages/dashboard/FavoritesPage'));
+const RecentlyViewedPage = lazy(() => import('./pages/dashboard/RecentlyViewedPage'));
+const SavedSearchesPage = lazy(() => import('./pages/dashboard/SavedSearchesPage'));
+const NotificationsPage = lazy(() => import('./pages/dashboard/NotificationsPage'));
+const SupportTicketsPage = lazy(() => import('./pages/dashboard/SupportTicketsPage'));
+const ProfilePage = lazy(() => import('./pages/dashboard/ProfilePage'));
+const DevDashboardPreview = lazy(() => import('./components/dashboard/DevDashboardPreview'));
+const OwnerOverviewPage = lazy(() => import('./pages/ownerDashboard/OwnerOverviewPage'));
+const OwnerPropertiesPage = lazy(() => import('./pages/ownerDashboard/OwnerPropertiesPage'));
+const OwnerBookingsPage = lazy(() => import('./pages/ownerDashboard/OwnerBookingsPage'));
+const OwnerRevenuePage = lazy(() => import('./pages/ownerDashboard/OwnerRevenuePage'));
+const OwnerCalendarPage = lazy(() => import('./pages/ownerDashboard/OwnerCalendarPage'));
+const OwnerProfilePage = lazy(() => import('./pages/ownerDashboard/OwnerProfilePage'));
+const AddPropertyPage = lazy(() => import('./pages/ownerDashboard/AddPropertyPage'));
+const EditPropertyPage = lazy(() => import('./pages/ownerDashboard/EditPropertyPage'));
+const OwnerExplorePropertiesPage = lazy(() => import('./pages/ownerDashboard/OwnerExplorePropertiesPage'));
+const OwnerMyRentalsPage = lazy(() => import('./pages/ownerDashboard/OwnerMyRentalsPage'));
+const DevOwnerDashboardPreview = lazy(() => import('./components/ownerDashboard/DevOwnerDashboardPreview'));
+const AdminOverviewPage = lazy(() => import('./pages/adminDashboard/AdminOverviewPage'));
+const AdminUsersPage = lazy(() => import('./pages/adminDashboard/AdminUsersPage'));
+const AdminPropertiesPage = lazy(() => import('./pages/adminDashboard/AdminPropertiesPage'));
+const AdminBookingsPage = lazy(() => import('./pages/adminDashboard/AdminBookingsPage'));
+const AdminReportsPage = lazy(() => import('./pages/adminDashboard/AdminReportsPage'));
+const AdminSupportTicketsPage = lazy(() => import('./pages/adminDashboard/AdminSupportTicketsPage'));
+const AdminAnalyticsPage = lazy(() => import('./pages/adminDashboard/AdminAnalyticsPage'));
+const AdminCalendarPage = lazy(() => import('./pages/adminDashboard/AdminCalendarPage'));
+const AdminReviewsPage = lazy(() => import('./pages/adminDashboard/AdminReviewsPage'));
+const AdminProfilePage = lazy(() => import('./pages/adminDashboard/AdminProfilePage'));
+const AdminRolesPermissionsPage = lazy(() => import('./pages/adminDashboard/AdminRolesPermissionsPage'));
+const DevAdminDashboardPreview = lazy(() => import('./components/adminDashboard/DevAdminDashboardPreview'));
+const PropertyDetailsPage = lazy(() => import('./pages/PropertyDetailsPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const VerifyOtpPage = lazy(() => import('./pages/VerifyOtpPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 
 export default function App() {
-  const [locale, setLocale] = useState<Locale>('ar');
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    try {
+      const saved = localStorage.getItem('dary-locale');
+      return saved === 'en' || saved === 'ar' ? saved : 'ar';
+    } catch {
+      return 'ar';
+    }
+  });
+  const setLocale = (next: Locale) => {
+    setLocaleState(next);
+    try {
+      localStorage.setItem('dary-locale', next);
+    } catch {
+      // storage unavailable (private mode) — language just won't persist
+    }
+  };
   const direction = getDirection(locale);
   const t = translations[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = direction;
+    document.title = locale === 'ar' ? 'داري — سكن طلابي' : 'Dary — Student Housing';
   }, [locale, direction]);
 
   return (
@@ -71,6 +90,7 @@ export default function App() {
       <LocaleContext.Provider value={{ locale, setLocale, t, direction }}>
         <AuthProvider>
         <BrowserRouter>
+          <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
           <Routes>
             {/* Standalone full-viewport Authentication routes */}
             <Route path="/login" element={<LoginPage />} />
@@ -207,8 +227,10 @@ export default function App() {
               <Route path="/properties" element={<PropertiesPage />} />
               <Route path="/properties/:id" element={<PropertyDetailsPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          </Suspense>
         </BrowserRouter>
         </AuthProvider>
       </LocaleContext.Provider>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    DARY AUTHENTICATION UI — PREMIUM CENTERED SHELL
-   Brand Identity: Navy (#0B2A4A) | Blue (#2F6BFF) | Gold (#B69F77) | Neutral (#F7F8FA)
+   Brand Identity: Navy (var(--navy-900)) | Blue (var(--navy-900)) | Gold (var(--sand-500)) | Neutral (var(--surface-alt))
    Motion System: Subtle, Cinematic, Hardware-Accelerated (180–450ms)
    ========================================================================== */
 
@@ -11,11 +11,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #0B2A4A;
+  background-color: var(--navy-900);
   padding: 3rem 1.25rem;
   box-sizing: border-box;
   font-family: inherit;
-  color: #0B2A4A;
+  color: var(--navy-900);
   overflow-x: hidden;
   position: relative;
   animation: authBgFadeIn 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -32,7 +32,7 @@
       rgba(11, 42, 74, 0.30) 50%,
       rgba(11, 42, 74, 0.52) 100%
     ),
-    url('../assets/hero/auth-bg.jpg');
+    url('../assets/hero/hero-apartment.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -174,7 +174,7 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #0B2A4A;
+  color: var(--navy-900);
   opacity: 0.82;
   text-decoration: none;
   padding: 0.45rem 0.85rem;
@@ -190,8 +190,8 @@
 
 .auth-back-link:hover {
   opacity: 1;
-  color: #2F6BFF;
-  background-color: #F1F5F9;
+  color: var(--navy-900);
+  background-color: var(--surface-alt);
 }
 
 /* Arabic RTL arrow moves left (natural direction) */
@@ -211,10 +211,10 @@
   gap: 0.4rem;
   height: 36px;
   padding: 0 0.9rem;
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--navy-100);
   border-radius: 9999px;
-  color: #0B2A4A;
+  color: var(--navy-900);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -222,8 +222,8 @@
 }
 
 .auth-locale-btn:hover {
-  border-color: #B69F77;
-  color: #0B2A4A;
+  border-color: var(--sand-500);
+  color: var(--navy-900);
   background-color: #FFFFFF;
   box-shadow: 0 2px 8px rgba(182, 159, 119, 0.18);
   transform: translateY(-1px);
@@ -264,7 +264,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #B69F77;
+  background-color: var(--sand-500);
 }
 
 .auth-eyebrow {
@@ -277,7 +277,7 @@
 .auth-title {
   font-size: 1.875rem;
   font-weight: 800;
-  color: #0B2A4A;
+  color: var(--navy-900);
   margin: 0 0 0.5rem;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -285,7 +285,7 @@
 
 .auth-subtitle {
   font-size: 0.95rem;
-  color: #64748B;
+  color: var(--ink-muted);
   margin: 0 auto;
   max-width: 480px;
   line-height: 1.55;
@@ -297,9 +297,9 @@
 .auth-alert-error {
   padding: 0.85rem 1.15rem;
   border-radius: 12px;
-  background-color: #FEF2F2;
+  background-color: var(--danger-bg);
   border: 1px solid #FCA5A5;
-  color: #991B1B;
+  color: var(--danger);
   font-size: 0.875rem;
   margin-bottom: 1.5rem;
   line-height: 1.5;
@@ -313,9 +313,9 @@
 .auth-alert-success {
   padding: 0.85rem 1.15rem;
   border-radius: 12px;
-  background-color: #ECFDF5;
+  background-color: var(--success-bg);
   border: 1px solid #6EE7B7;
-  color: #065F46;
+  color: var(--success);
   font-size: 0.875rem;
   margin-bottom: 1.5rem;
   line-height: 1.5;
@@ -345,12 +345,12 @@
 .auth-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #0B2A4A;
+  color: var(--navy-900);
   transition: color 200ms ease;
 }
 
 .auth-field-group:focus-within .auth-label {
-  color: #0B2A4A;
+  color: var(--navy-900);
 }
 
 .auth-input-wrapper {
@@ -366,7 +366,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94A3B8;
+  color: var(--line-strong);
   pointer-events: none;
   z-index: 2;
   transition: color 200ms ease, transform 200ms ease;
@@ -378,9 +378,9 @@
   padding-inline-start: 2.75rem;
   padding-inline-end: 1rem;
   background-color: #FAFBFC;
-  border: 1.5px solid #E2E8F0;
+  border: 1.5px solid var(--navy-100);
   border-radius: 14px;
-  color: #0B2A4A;
+  color: var(--navy-900);
   font-size: 0.9375rem;
   font-family: inherit;
   box-sizing: border-box;
@@ -393,24 +393,24 @@
 
 .auth-input:focus {
   background-color: #FFFFFF;
-  border-color: #2F6BFF;
-  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.12);
+  border-color: var(--navy-900);
+  box-shadow: 0 0 0 4px rgba(11, 42, 74, 0.12);
 }
 
 .auth-input:disabled {
-  background-color: #F1F5F9;
-  color: #94A3B8;
+  background-color: var(--surface-alt);
+  color: var(--line-strong);
   cursor: not-allowed;
 }
 
 .auth-input-wrapper:focus-within .auth-input-icon {
-  color: #2F6BFF;
+  color: var(--navy-900);
   transform: scale(1.05);
 }
 
 /* Invalid Input State */
 .auth-input--error {
-  border-color: #EF4444 !important;
+  border-color: var(--danger) !important;
   background-color: #FFFBFB !important;
   animation: authInputNudge 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
@@ -434,9 +434,9 @@
   width: 54px;
   height: 60px;
   border-radius: 14px;
-  border: 2px solid #E2E8F0;
+  border: 2px solid var(--navy-100);
   background-color: #FAFBFC;
-  color: #0B2A4A;
+  color: var(--navy-900);
   font-size: 1.5rem;
   font-weight: 800;
   text-align: center;
@@ -456,14 +456,14 @@
 .auth-otp-digit-input:nth-child(6) { animation-delay: 350ms; }
 
 .auth-otp-digit-input:focus {
-  border-color: #2F6BFF;
+  border-color: var(--navy-900);
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.14);
+  box-shadow: 0 0 0 4px rgba(11, 42, 74, 0.14);
   transform: translateY(-2px);
 }
 
 .auth-otp-digit-input--filled {
-  border-color: #0B2A4A;
+  border-color: var(--navy-900);
   background-color: #FFFFFF;
   transform: scale(1.02);
 }
@@ -491,7 +491,7 @@
   height: 34px;
   border: none;
   background: transparent;
-  color: #94A3B8;
+  color: var(--line-strong);
   border-radius: 8px;
   cursor: pointer;
   padding: 0;
@@ -499,8 +499,8 @@
 }
 
 .auth-password-toggle:hover {
-  color: #0B2A4A;
-  background-color: #F1F5F9;
+  color: var(--navy-900);
+  background-color: var(--surface-alt);
   transform: scale(1.06);
 }
 
@@ -514,14 +514,14 @@
 
 .auth-field-error {
   font-size: 0.78rem;
-  color: #DC2626;
+  color: var(--danger);
   margin-top: 0.15rem;
   animation: authAlertSlideDown 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .auth-field-hint {
   font-size: 0.78rem;
-  color: #64748B;
+  color: var(--ink-muted);
   margin-top: 0.15rem;
 }
 
@@ -550,9 +550,9 @@
   height: 52px;
   padding: 0 1rem;
   border-radius: 14px;
-  border: 1.5px solid #E2E8F0;
+  border: 1.5px solid var(--navy-100);
   background-color: #FAFBFC;
-  color: #64748B;
+  color: var(--ink-muted);
   font-size: 0.9375rem;
   font-weight: 700;
   cursor: pointer;
@@ -565,17 +565,17 @@
 }
 
 .auth-role-card:hover {
-  border-color: #CBD5E1;
-  background-color: #F1F5F9;
-  color: #0B2A4A;
+  border-color: var(--navy-100);
+  background-color: var(--surface-alt);
+  color: var(--navy-900);
   transform: translateY(-1px);
 }
 
 .auth-role-card--active {
-  border-color: #2F6BFF;
+  border-color: var(--navy-900);
   background-color: #FFFFFF;
-  color: #0B2A4A;
-  box-shadow: 0 4px 14px rgba(47, 107, 255, 0.12);
+  color: var(--navy-900);
+  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.12);
   transform: translateY(-1px);
 }
 
@@ -596,9 +596,9 @@
   flex-wrap: wrap;
   gap: 0.4rem 0.85rem;
   padding: 0.65rem 0.85rem;
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   border-radius: 10px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--navy-100);
   margin-top: 0.25rem;
 }
 
@@ -607,13 +607,13 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.75rem;
-  color: #94A3B8;
+  color: var(--line-strong);
   font-weight: 600;
   transition: color 200ms ease;
 }
 
 .auth-rule-item--valid {
-  color: #16A34A;
+  color: var(--success);
 }
 
 .auth-rule-icon {
@@ -642,20 +642,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #475569;
+  color: var(--ink-muted);
   cursor: pointer;
   user-select: none;
   transition: color 180ms ease;
 }
 
 .auth-checkbox-label:hover {
-  color: #0B2A4A;
+  color: var(--navy-900);
 }
 
 .auth-checkbox {
   width: 17px;
   height: 17px;
-  accent-color: #2F6BFF;
+  accent-color: var(--navy-900);
   cursor: pointer;
   border-radius: 4px;
   transition: transform 180ms ease;
@@ -666,7 +666,7 @@
 }
 
 .auth-forgot-link {
-  color: #2F6BFF;
+  color: var(--navy-900);
   text-decoration: none;
   font-weight: 600;
   transition: color 180ms ease, transform 180ms ease;
@@ -678,13 +678,13 @@
 }
 
 /* ==========================================================================
-   PRIMARY ACTION CTA (DARY Blue #2F6BFF)
+   PRIMARY ACTION CTA (DARY Blue var(--navy-900))
    Micro-interactions: Hover elevation, press scale (0.985), stable loading
    ========================================================================== */
 .auth-submit-btn {
   width: 100%;
   height: 54px;
-  background-color: #2F6BFF;
+  background-color: var(--navy-900);
   color: #FFFFFF;
   border: none;
   border-radius: 14px;
@@ -695,7 +695,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 14px rgba(47, 107, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.28);
   transition: 
     background-color 220ms ease,
     box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -705,13 +705,13 @@
 
 .auth-submit-btn:hover:not(:disabled) {
   background-color: #225CE6;
-  box-shadow: 0 6px 20px rgba(47, 107, 255, 0.38);
+  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.38);
   transform: translateY(-1.5px);
 }
 
 .auth-submit-btn:active:not(:disabled) {
   transform: scale(0.985);
-  box-shadow: 0 2px 8px rgba(47, 107, 255, 0.24);
+  box-shadow: 0 2px 8px rgba(11, 42, 74, 0.24);
 }
 
 .auth-submit-btn:disabled {
@@ -735,7 +735,7 @@
   text-align: center;
   margin-top: 1.75rem;
   font-size: 0.9rem;
-  color: #64748B;
+  color: var(--ink-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -743,7 +743,7 @@
 }
 
 .auth-switch-link {
-  color: #2F6BFF;
+  color: var(--navy-900);
   font-weight: 700;
   text-decoration: none;
   transition: color 180ms ease;

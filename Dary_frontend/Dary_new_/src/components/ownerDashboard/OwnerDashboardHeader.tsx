@@ -35,11 +35,11 @@ export default function OwnerDashboardHeader({
           onClick={onOpenMobile}
           aria-label="Open menu"
         >
-          ☰
+          
         </button>
         <div className="dary-header-greeting">
           <h2>
-            {locale === 'ar' ? `مرحبًا بك، ${firstName} 🏢` : `Welcome, ${firstName} 🏢`}
+            {locale === 'ar' ? `مرحبًا بك، ${firstName} ` : `Welcome, ${firstName} `}
           </h2>
           <p>
             {locale === 'ar'
@@ -71,9 +71,9 @@ export default function OwnerDashboardHeader({
           className="dary-icon-btn"
           aria-label={locale === 'ar' ? `الإشعارات (${unreadCount} غير مقروء)` : `Notifications (${unreadCount} unread)`}
           title={locale === 'ar' ? (unreadCount > 0 ? `لديك ${unreadCount} إشعار غير مقروء` : 'الإشعارات') : (unreadCount > 0 ? `${unreadCount} unread notifications` : 'Notifications')}
-          style={unreadCount > 0 ? { borderColor: '#BFDBFE', backgroundColor: '#F8FAFF' } : undefined}
+          style={unreadCount > 0 ? { borderColor: 'var(--navy-100)', backgroundColor: '#F8FAFF' } : undefined}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill={unreadCount > 0 ? 'rgba(217, 119, 6, 0.15)' : 'none'} stroke={unreadCount > 0 ? '#D97706' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill={unreadCount > 0 ? 'rgba(217, 119, 6, 0.15)' : 'none'} stroke={unreadCount > 0 ? 'var(--warning)' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>

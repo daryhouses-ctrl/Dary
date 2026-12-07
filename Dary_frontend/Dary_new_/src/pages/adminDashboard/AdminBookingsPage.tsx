@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { AdminService } from '../../services/adminService';
@@ -261,10 +262,10 @@ export default function AdminBookingsPage() {
 
   const statusDisplayLabel = (st: string) => {
     const upper = (st || '').toUpperCase();
-    if (upper === 'PENDING') return locale === 'ar' ? '⏳ قيد الانتظار (PENDING)' : '⏳ Pending';
-    if (upper === 'CONTACTED') return locale === 'ar' ? '📞 تم التواصل (CONTACTED)' : '📞 Contacted';
+    if (upper === 'PENDING') return locale === 'ar' ? 'قيد الانتظار (PENDING)' : 'Pending';
+    if (upper === 'CONTACTED') return locale === 'ar' ? 'تم التواصل (CONTACTED)' : 'Contacted';
     if (upper === 'CONFIRMED') return locale === 'ar' ? '✓ مؤكد - مبلغ معلق (CONFIRMED)' : '✓ Confirmed (Pending Revenue)';
-    if (upper === 'CLOSED') return locale === 'ar' ? '🏁 مكتمل نهائياً (CLOSED)' : '🏁 Closed (Completed)';
+    if (upper === 'CLOSED') return locale === 'ar' ? 'مكتمل نهائياً (CLOSED)' : 'Closed (Completed)';
     if (upper === 'CANCELLED') return locale === 'ar' ? '✕ ملغي (CANCELLED)' : '✕ Cancelled';
     return st;
   };
@@ -343,9 +344,9 @@ export default function AdminBookingsPage() {
       }
 
       const statusLabels: Record<string, string> = {
-        CONTACTED: locale === 'ar' ? '📞 تم التواصل' : 'Contacted',
+        CONTACTED: locale === 'ar' ? 'تم التواصل' : 'Contacted',
         CONFIRMED: locale === 'ar' ? '✓ مؤكد ومعتمد (المبلغ معلق)' : 'Confirmed (Pending Revenue)',
-        CLOSED: locale === 'ar' ? '🏁 تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)',
+        CLOSED: locale === 'ar' ? 'تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)',
         CANCELLED: locale === 'ar' ? '✕ ملغي' : 'Cancelled',
       };
       setActionMessage({
@@ -413,8 +414,8 @@ export default function AdminBookingsPage() {
             marginBottom: '1rem',
             padding: '0.85rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -444,8 +445,8 @@ export default function AdminBookingsPage() {
       {/* Header */}
       <div className="dary-page-header">
         <div>
-          <h1 className="dary-page-title" style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>📅</span>
+          <h1 className="dary-page-title" style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span><DIcon name="calendar" /></span>
             <span>{locale === 'ar' ? 'إدارة ومتابعة الحجوزات' : 'Bookings Management'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -460,8 +461,8 @@ export default function AdminBookingsPage() {
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {/* Final Revenue Card (CLOSED only) */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
-            💰
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+            <DIcon name="money" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -478,8 +479,8 @@ export default function AdminBookingsPage() {
 
         {/* Pending Revenue Card (PENDING, CONTACTED, CONFIRMED) */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF3C7', color: '#D97706' }}>
-            ⏳
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="clock" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -497,8 +498,8 @@ export default function AdminBookingsPage() {
         {/* Status Badges */}
         {statusMetrics.map((item, idx) => (
           <div key={idx} className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
-              📋
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+              <DIcon name="clipboard" />
             </div>
             <div>
               <h3 className="dary-metric-number">
@@ -522,17 +523,17 @@ export default function AdminBookingsPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={
                   locale === 'ar'
-                    ? '🔍 بحث باسم الطالب، الهاتف، العقار، أو المالك...'
-                    : '🔍 Search student, phone, property, or owner...'
+                    ? 'بحث باسم الطالب، الهاتف، العقار، أو المالك...'
+                    : 'Search student, phone, property, or owner...'
                 }
                 style={{
                   width: '100%',
                   padding: '0.6rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
                   fontSize: '0.875rem',
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   outline: 'none',
                 }}
               />
@@ -544,9 +545,9 @@ export default function AdminBookingsPage() {
                 style={{
                   padding: '0.55rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
-                  backgroundColor: '#F1F5F9',
-                  color: '#475569',
+                  border: '1px solid var(--navy-100)',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -558,16 +559,16 @@ export default function AdminBookingsPage() {
           </div>
 
           {/* Row 2: Status Filter Tabs */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', borderTop: '1px solid #F1F5F9', paddingTop: '0.75rem' }}>
-            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.85rem', marginInlineEnd: '0.25rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', borderTop: '1px solid var(--surface-alt)', paddingTop: '0.75rem' }}>
+            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.85rem', marginInlineEnd: '0.25rem' }}>
               {locale === 'ar' ? 'تصفية الحالة:' : 'Filter Status:'}
             </span>
             {[
               { id: '', labelAr: 'الكل', labelEn: 'All' },
-              { id: 'PENDING', labelAr: '⏳ قيد الانتظار', labelEn: '⏳ Pending' },
-              { id: 'CONTACTED', labelAr: '📞 تم التواصل', labelEn: '📞 Contacted' },
+              { id: 'PENDING', labelAr: 'قيد الانتظار', labelEn: 'Pending' },
+              { id: 'CONTACTED', labelAr: 'تم التواصل', labelEn: 'Contacted' },
               { id: 'CONFIRMED', labelAr: '✓ مؤكد - مبلغ معلق', labelEn: '✓ Confirmed (Pending Revenue)' },
-              { id: 'CLOSED', labelAr: '🏁 مكتمل نهائياً', labelEn: '🏁 Closed (Completed)' },
+              { id: 'CLOSED', labelAr: 'مكتمل نهائياً', labelEn: 'Closed (Completed)' },
               { id: 'CANCELLED', labelAr: '✕ ملغي', labelEn: '✕ Cancelled' },
             ].map((tab) => (
               <button
@@ -581,9 +582,9 @@ export default function AdminBookingsPage() {
                   padding: '0.4rem 0.85rem',
                   borderRadius: '6px',
                   border: '1px solid',
-                  borderColor: statusFilter === tab.id ? '#2F6BFF' : '#CBD5E1',
-                  backgroundColor: statusFilter === tab.id ? '#2F6BFF' : '#FFFFFF',
-                  color: statusFilter === tab.id ? '#FFFFFF' : '#475569',
+                  borderColor: statusFilter === tab.id ? 'var(--navy-900)' : 'var(--navy-100)',
+                  backgroundColor: statusFilter === tab.id ? 'var(--navy-900)' : '#FFFFFF',
+                  color: statusFilter === tab.id ? '#FFFFFF' : 'var(--ink-muted)',
                   fontWeight: statusFilter === tab.id ? 700 : 500,
                   fontSize: '0.8rem',
                   cursor: 'pointer',
@@ -599,11 +600,11 @@ export default function AdminBookingsPage() {
       {/* Main Table Card */}
       <div className="dary-card" style={{ padding: 0, overflow: 'hidden' }}>
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             {locale === 'ar' ? 'جاري تحميل الحجوزات...' : 'Loading bookings...'}
           </div>
         ) : error ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#EF4444' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--danger)' }}>
             <p>{error}</p>
             <button
               type="button"
@@ -615,7 +616,7 @@ export default function AdminBookingsPage() {
                 marginTop: '1rem',
                 padding: '0.5rem 1rem',
                 borderRadius: '6px',
-                backgroundColor: '#2F6BFF',
+                backgroundColor: 'var(--navy-900)',
                 color: '#fff',
                 border: 'none',
                 cursor: 'pointer',
@@ -625,7 +626,7 @@ export default function AdminBookingsPage() {
             </button>
           </div>
         ) : filteredBookings.length === 0 ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             {locale === 'ar' ? 'لا توجد حجوزات مسجلة تطابق هذا الفلتر.' : 'No bookings found matching filter.'}
           </div>
         ) : (
@@ -633,7 +634,7 @@ export default function AdminBookingsPage() {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: locale === 'ar' ? 'right' : 'left' }}>
                 <thead>
-                  <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #E2E8F0', color: '#475569', fontSize: '0.85rem' }}>
+                  <tr style={{ backgroundColor: 'var(--surface-alt)', borderBottom: '1px solid var(--navy-100)', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                     <th style={{ padding: '0.85rem 1rem' }}>{locale === 'ar' ? 'معرف الحجز' : 'Booking ID'}</th>
                     <th style={{ padding: '0.85rem 1rem' }}>{locale === 'ar' ? 'المستأجر (الطالب)' : 'Tenant (Student)'}</th>
                     <th style={{ padding: '0.85rem 1rem' }}>{locale === 'ar' ? 'العقار والمالك' : 'Property & Owner'}</th>
@@ -718,17 +719,17 @@ export default function AdminBookingsPage() {
                     );
 
                     return (
-                      <tr key={b.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                        <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontWeight: 600, color: '#0B2A4A' }}>
+                      <tr key={b.id} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
+                        <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontWeight: 600, color: 'var(--navy-900)' }}>
                           {b.id ? b.id.substring(0, 8) : '—'}...
                         </td>
 
                         {/* Tenant Column */}
                         <td style={{ padding: '0.85rem 1rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0B2A4A' }}>
-                            👤 {tenantName}
+                          <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>
+                            {tenantName}
                           </div>
-                          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.15rem' }}>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
                             {b.tenant?.email || '—'}
                           </div>
                           {cleanTenantPhone && (
@@ -744,15 +745,15 @@ export default function AdminBookingsPage() {
                                   gap: '0.2rem',
                                   padding: '0.2rem 0.5rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#DCFCE7',
-                                  color: '#15803D',
+                                  backgroundColor: 'var(--success-bg)',
+                                  color: 'var(--success)',
                                   fontSize: '0.72rem',
                                   fontWeight: 700,
                                   textDecoration: 'none',
                                   border: '1px solid #BBF7D0',
                                 }}
                               >
-                                💬 {locale === 'ar' ? 'واتساب الطالب' : 'WhatsApp'}
+                                {locale === 'ar' ? 'واتساب الطالب' : 'WhatsApp'}
                               </a>
                               <a
                                 href={`tel:${cleanTenantPhone}`}
@@ -762,15 +763,15 @@ export default function AdminBookingsPage() {
                                   gap: '0.2rem',
                                   padding: '0.2rem 0.5rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#EFF6FF',
-                                  color: '#1D4ED8',
+                                  backgroundColor: 'var(--navy-50)',
+                                  color: 'var(--navy-700)',
                                   fontSize: '0.72rem',
                                   fontWeight: 600,
                                   textDecoration: 'none',
-                                  border: '1px solid #DBEAFE',
+                                  border: '1px solid var(--navy-50)',
                                 }}
                               >
-                                📞 {tenantPhone}
+                                {tenantPhone}
                               </a>
                             </div>
                           )}
@@ -778,10 +779,10 @@ export default function AdminBookingsPage() {
 
                         {/* Property & Owner Column */}
                         <td style={{ padding: '0.85rem 1rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0B2A4A' }}>
-                            🏢 {propertyTitle}
+                          <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>
+                            {propertyTitle}
                           </div>
-                          <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
                             {roomInfo} {propertyCity ? `• ${propertyCity}` : ''}
                           </div>
                           {/* Owner Details */}
@@ -789,12 +790,12 @@ export default function AdminBookingsPage() {
                             style={{
                               marginTop: '0.45rem',
                               paddingTop: '0.35rem',
-                              borderTop: '1px dashed #E2E8F0',
+                              borderTop: '1px dashed var(--navy-100)',
                               fontSize: '0.75rem',
                             }}
                           >
-                            <span style={{ fontWeight: 700, color: '#475569' }}>
-                              🔑 {locale === 'ar' ? 'المالك:' : 'Owner:'} {ownerName}
+                            <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>
+                              {locale === 'ar' ? 'المالك:' : 'Owner:'} {ownerName}
                             </span>
                             {cleanOwnerPhone && (
                               <div style={{ marginTop: '0.25rem', display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
@@ -809,15 +810,15 @@ export default function AdminBookingsPage() {
                                     gap: '0.2rem',
                                     padding: '0.18rem 0.45rem',
                                     borderRadius: '5px',
-                                    backgroundColor: '#EFF6FF',
-                                    color: '#2563EB',
+                                    backgroundColor: 'var(--navy-50)',
+                                    color: 'var(--navy-900)',
                                     fontSize: '0.7rem',
                                     fontWeight: 700,
                                     textDecoration: 'none',
-                                    border: '1px solid #BFDBFE',
+                                    border: '1px solid var(--navy-100)',
                                   }}
                                 >
-                                  💬 {locale === 'ar' ? 'واتساب المالك' : 'WhatsApp Owner'}
+                                  {locale === 'ar' ? 'واتساب المالك' : 'WhatsApp Owner'}
                                 </a>
                               </div>
                             )}
@@ -825,14 +826,14 @@ export default function AdminBookingsPage() {
                         </td>
 
                         {/* Stay Duration Column */}
-                        <td style={{ padding: '0.85rem 1rem', color: '#475569', fontSize: '0.8rem' }}>
-                          <div>{b.startDate || b.moveInDate ? new Date(b.startDate || b.moveInDate!).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}</div>
-                          <div style={{ color: '#94A3B8' }}>↓</div>
-                          <div>{b.endDate || b.moveOutDate ? new Date(b.endDate || b.moveOutDate!).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}</div>
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.8rem' }}>
+                          <div>{b.startDate || b.moveInDate ? new Date(b.startDate || b.moveInDate!).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}</div>
+                          <div style={{ color: 'var(--line-strong)' }}>↓</div>
+                          <div>{b.endDate || b.moveOutDate ? new Date(b.endDate || b.moveOutDate!).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}</div>
                         </td>
 
                         {/* Price Column */}
-                        <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: '#0B2A4A' }}>
+                        <td style={{ padding: '0.85rem 1rem', fontWeight: 700, color: 'var(--navy-900)' }}>
                           {b.totalPrice !== undefined
                             ? `${b.totalPrice.toLocaleString()} ${revenueCurrency}`
                             : (b.room?.pricePerBed || b.room?.monthlyRent)
@@ -845,12 +846,12 @@ export default function AdminBookingsPage() {
                         {/* Assigned Admin Column */}
                         <td style={{ padding: '0.85rem 1rem' }}>
                           {b.assignedAdmin?.firstName ? (
-                            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.8rem' }}>
-                              🛡️ {b.assignedAdmin.firstName} {b.assignedAdmin.lastName || ''}
+                            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.8rem' }}>
+                              {b.assignedAdmin.firstName} {b.assignedAdmin.lastName || ''}
                             </span>
                           ) : b.assignedAdminId ? (
-                            <span style={{ fontSize: '0.75rem', color: '#64748B' }}>
-                              🛡️ #{b.assignedAdminId.slice(0, 6)}
+                            <span style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+                              #{b.assignedAdminId.slice(0, 6)}
                             </span>
                           ) : (
                             <button
@@ -861,15 +862,15 @@ export default function AdminBookingsPage() {
                               style={{
                                 padding: '0.25rem 0.55rem',
                                 borderRadius: '6px',
-                                border: '1px solid #2F6BFF',
-                                backgroundColor: '#EFF6FF',
-                                color: '#1D4ED8',
+                                border: '1px solid var(--navy-900)',
+                                backgroundColor: 'var(--navy-50)',
+                                color: 'var(--navy-700)',
                                 fontSize: '0.72rem',
                                 fontWeight: 700,
                                 cursor: actionLoading ? 'not-allowed' : 'pointer',
                               }}
                             >
-                              🙋‍♂️ {locale === 'ar' ? 'تعيين لي' : 'Assign to Me'}
+                              ‍{locale === 'ar' ? 'تعيين لي' : 'Assign to Me'}
                             </button>
                           )}
                         </td>
@@ -889,29 +890,29 @@ export default function AdminBookingsPage() {
                                     fontWeight: 700,
                                     backgroundColor:
                                       rowStatus === 'CLOSED'
-                                        ? '#DCFCE7'
+                                        ? 'var(--success-bg)'
                                         : rowStatus === 'CONFIRMED'
-                                        ? '#E0E7FF'
+                                        ? 'var(--navy-50)'
                                         : rowStatus === 'CONTACTED'
                                         ? '#E0F2FE'
                                         : rowStatus === 'PENDING'
-                                        ? '#FEF9C3'
-                                        : '#FEE2E2',
+                                        ? 'var(--warning-bg)'
+                                        : 'var(--danger-bg)',
                                     color:
                                       rowStatus === 'CLOSED'
-                                        ? '#15803D'
+                                        ? 'var(--success)'
                                         : rowStatus === 'CONFIRMED'
-                                        ? '#3730A3'
+                                        ? 'var(--navy-700)'
                                         : rowStatus === 'CONTACTED'
                                         ? '#0369A1'
                                         : rowStatus === 'PENDING'
-                                        ? '#A16207'
-                                        : '#B91C1C',
+                                        ? 'var(--warning)'
+                                        : 'var(--danger)',
                                     border: `1px solid ${
                                       rowStatus === 'CLOSED'
                                         ? '#86EFAC'
                                         : rowStatus === 'CONFIRMED'
-                                        ? '#C7D2FE'
+                                        ? 'var(--navy-100)'
                                         : rowStatus === 'CONTACTED'
                                         ? '#BAE6FD'
                                         : rowStatus === 'PENDING'
@@ -921,18 +922,18 @@ export default function AdminBookingsPage() {
                                   }}
                                 >
                                   {rowStatus === 'CLOSED'
-                                    ? (locale === 'ar' ? '🏁 تم الانتهاء (تم تحصيل المبلغ)' : '🏁 Closed (Revenue Collected)')
+                                    ? (locale === 'ar' ? 'تم الانتهاء (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)')
                                     : rowStatus === 'CONFIRMED'
                                     ? (locale === 'ar' ? '✓ مؤكد ومعتمد' : '✓ Confirmed & Approved')
                                     : rowStatus === 'CONTACTED'
-                                    ? (locale === 'ar' ? '📞 تم التواصل' : '📞 Contacted')
+                                    ? (locale === 'ar' ? 'تم التواصل' : 'Contacted')
                                     : rowStatus === 'PENDING'
-                                    ? (locale === 'ar' ? '⏳ قيد الانتظار' : '⏳ Pending')
+                                    ? (locale === 'ar' ? 'قيد الانتظار' : 'Pending')
                                     : (locale === 'ar' ? '✕ ملغي' : '✕ Cancelled')}
                                 </span>
                                 {rowStatus === 'CONFIRMED' && (
-                                  <span style={{ fontSize: '0.7rem', color: '#B45309', fontWeight: 700, paddingInlineStart: '0.35rem' }}>
-                                    ⏳ {locale === 'ar' ? 'المبلغ معلق' : 'Pending Revenue'}
+                                  <span style={{ fontSize: '0.7rem', color: 'var(--warning)', fontWeight: 700, paddingInlineStart: '0.35rem' }}>
+                                    {locale === 'ar' ? 'المبلغ معلق' : 'Pending Revenue'}
                                   </span>
                                 )}
                               </div>
@@ -954,15 +955,15 @@ export default function AdminBookingsPage() {
                                   style={{
                                     padding: '0.35rem 0.65rem',
                                     borderRadius: '6px',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--navy-100)',
                                     backgroundColor: '#FFFFFF',
-                                    color: '#0B2A4A',
+                                    color: 'var(--navy-900)',
                                     fontSize: '0.75rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
                                   }}
                                 >
-                                  👁️ {locale === 'ar' ? 'التفاصيل' : 'Details'}
+                                  {locale === 'ar' ? 'التفاصيل' : 'Details'}
                                 </button>
 
                                 {rowStatus === 'PENDING' && (
@@ -981,7 +982,7 @@ export default function AdminBookingsPage() {
                                       cursor: actionLoading ? 'not-allowed' : 'pointer',
                                     }}
                                   >
-                                    📞 {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
+                                    {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
                                   </button>
                                 )}
 
@@ -993,9 +994,9 @@ export default function AdminBookingsPage() {
                                     style={{
                                       padding: '0.35rem 0.65rem',
                                       borderRadius: '6px',
-                                      border: '1px solid #16A34A',
-                                      backgroundColor: '#DCFCE7',
-                                      color: '#15803D',
+                                      border: '1px solid var(--success)',
+                                      backgroundColor: 'var(--success-bg)',
+                                      color: 'var(--success)',
                                       fontSize: '0.75rem',
                                       fontWeight: 700,
                                       cursor: actionLoading ? 'not-allowed' : 'pointer',
@@ -1013,8 +1014,8 @@ export default function AdminBookingsPage() {
                                     style={{
                                       padding: '0.35rem 0.65rem',
                                       borderRadius: '6px',
-                                      border: '1px solid #15803D',
-                                      backgroundColor: '#16A34A',
+                                      border: '1px solid var(--success)',
+                                      backgroundColor: 'var(--success)',
                                       color: '#FFFFFF',
                                       fontSize: '0.75rem',
                                       fontWeight: 700,
@@ -1022,7 +1023,7 @@ export default function AdminBookingsPage() {
                                       boxShadow: '0 2px 5px rgba(22, 163, 74, 0.25)',
                                     }}
                                   >
-                                    {locale === 'ar' ? '🏁 إتمام الحجز نهائياً / تفعيل العقد' : '🏁 Finalize Booking / Activate Contract'}
+                                    {locale === 'ar' ? 'إتمام الحجز نهائياً / تفعيل العقد' : 'Finalize Booking / Activate Contract'}
                                   </button>
                                 )}
 
@@ -1037,9 +1038,9 @@ export default function AdminBookingsPage() {
                                     style={{
                                       padding: '0.35rem 0.65rem',
                                       borderRadius: '6px',
-                                      border: '1px solid #EF4444',
-                                      backgroundColor: '#FEE2E2',
-                                      color: '#B91C1C',
+                                      border: '1px solid var(--danger)',
+                                      backgroundColor: 'var(--danger-bg)',
+                                      color: 'var(--danger)',
                                       fontSize: '0.75rem',
                                       fontWeight: 700,
                                       cursor: actionLoading ? 'not-allowed' : 'pointer',
@@ -1104,10 +1105,10 @@ export default function AdminBookingsPage() {
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
             }}
           >
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.75rem' }}>
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.75rem' }}>
               {locale === 'ar' ? 'إلغاء حجز الطالب' : 'Cancel Booking'}
             </h3>
-            <p style={{ fontSize: '0.875rem', color: '#64748B', marginBottom: '1rem' }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', marginBottom: '1rem' }}>
               {locale === 'ar'
                 ? 'يرجى كتابة سبب الإلغاء ليتم إرساله للمستأجر وصاحب العقار في الإشعارات:'
                 : 'Please specify the cancellation reason to notify tenant and property owner:'}
@@ -1122,7 +1123,7 @@ export default function AdminBookingsPage() {
                 width: '100%',
                 padding: '0.75rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 marginBottom: '1.25rem',
                 fontFamily: 'inherit',
@@ -1141,9 +1142,9 @@ export default function AdminBookingsPage() {
                 style={{
                   padding: '0.55rem 1.1rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -1158,7 +1159,7 @@ export default function AdminBookingsPage() {
                   padding: '0.55rem 1.1rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: '#EF4444',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   fontWeight: 600,
                   cursor: actionLoading ? 'not-allowed' : 'pointer',

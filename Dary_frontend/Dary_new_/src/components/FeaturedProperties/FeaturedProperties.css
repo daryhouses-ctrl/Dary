@@ -45,7 +45,7 @@
 .featured-carousel-btn:hover:not(:disabled) {
   border-color: var(--color-blue);
   color: var(--color-blue);
-  box-shadow: 0 4px 12px rgba(47, 107, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(11, 42, 74, 0.15);
   transform: translateY(-1px);
 }
 

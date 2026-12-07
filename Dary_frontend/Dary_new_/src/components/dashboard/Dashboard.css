@@ -1,37 +1,31 @@
-/* DARY Tenant Dashboard Styles */
+/* ==========================================================================
+   DARY DASHBOARDS — tenant, owner and admin share this shell.
+   Direction: a calm working tool. Navy sidebar (the brand), white work surface,
+   flat cards with hairline borders, numbers first, no gradients, no glows,
+   no coloured icon tiles. Every colour comes from the tokens in index.css.
+   ========================================================================== */
 
 :root {
-  --dary-navy: #0B2A4A;
-  --dary-navy-hover: #071D33;
-  --dary-navy-light: #163E66;
-  --dary-blue: #2F6BFF;
-  --dary-blue-hover: #1A55E3;
-  --dary-blue-light: #EEF3FF;
-  --dary-gold: #B69F77;
-  --dary-gold-light: #F7F4EE;
-  --dary-bg: #F7F8FA;
-  --dary-card: #FFFFFF;
-  --dary-text: #1E293B;
-  --dary-muted: #64748B;
-  --dary-border: #E2E8F0;
-  --dary-sidebar-width: 256px;
-  --dary-header-height: 70px;
+  --dary-sidebar-width: 248px;
+  --dary-header-height: 64px;
+  --dash-radius: 12px;
+  --dash-hair: 1px solid var(--navy-100);
 }
 
-/* Base Shell */
+/* ── Shell ─────────────────────────────────────────────────────────────── */
 .dary-dashboard-shell {
   display: flex;
   min-height: 100vh;
-  background-color: var(--dary-bg);
-  color: var(--dary-text);
+  background-color: var(--surface-alt);
+  color: var(--ink);
   font-family: inherit;
 }
 
-/* Sidebar */
+/* ── Sidebar (navy) ────────────────────────────────────────────────────── */
 .dary-sidebar {
   width: var(--dary-sidebar-width);
-  background-color: #FFFFFF;
-  border-inline-end: 1px solid var(--dary-border);
+  background-color: var(--navy-900);
+  color: rgba(255, 255, 255, 0.72);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -39,20 +33,20 @@
   top: 0;
   height: 100vh;
   z-index: 40;
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .dary-sidebar-header {
   height: var(--dary-header-height);
-  padding: 0 1.5rem;
+  padding: 0 var(--space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--dary-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .dary-sidebar-logo {
-  height: 38px;
+  height: 34px;
   width: auto;
   object-fit: contain;
 }
@@ -61,136 +55,169 @@
   display: none;
   background: none;
   border: none;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   cursor: pointer;
-  color: var(--dary-muted);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Role label under the logo (admin) — plain text, no chip */
+.dary-sidebar-role-badge {
+  margin: var(--space-4) var(--space-6) 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  color: var(--sand-500) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
 }
 
 .dary-sidebar-nav {
   flex: 1;
-  padding: 1.25rem 0.75rem;
+  padding: var(--space-4) var(--space-3);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 2px;
 }
 
 .dary-nav-item {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem 1rem;
-  border-radius: 10px;
-  color: var(--dary-muted);
-  font-weight: 500;
-  font-size: 0.925rem;
+  gap: var(--space-3);
+  padding: 0.6rem var(--space-3);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  font-size: 0.9rem;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dary-nav-item svg {
+  stroke: currentColor;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .dary-nav-item:hover {
-  background-color: #F8FAFC;
-  color: var(--dary-navy);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
 }
 
 .dary-nav-item.active {
-  background-color: var(--dary-blue-light);
-  color: var(--dary-blue);
-  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
 }
 
 .dary-nav-item.active svg {
-  stroke: var(--dary-blue);
+  stroke: var(--sand-500);
+  opacity: 1;
+}
+
+.dary-nav-label {
+  flex: 1;
+  min-width: 0;
 }
 
 .dary-nav-badge {
   margin-inline-start: auto;
-  padding: 0.15rem 0.55rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  line-height: 20px;
   font-weight: 700;
-  background-color: var(--dary-blue);
-  color: #FFFFFF;
+  text-align: center;
+  background-color: var(--sand-500);
+  color: var(--navy-900);
 }
 
 .dary-sidebar-divider {
   height: 1px;
-  background-color: var(--dary-border);
-  margin: 0.75rem 0.5rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  margin: var(--space-3) var(--space-2);
 }
 
 .dary-sidebar-footer {
-  padding: 1rem 1.25rem;
-  border-top: 1px solid var(--dary-border);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
-.dary-sidebar-user-pill {
+.dary-sidebar-user-pill,
+.dary-user-profile-summary {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
-.dary-user-avatar {
-  width: 40px;
-  height: 40px;
+.dary-user-avatar,
+.dary-avatar {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: var(--dary-navy);
-  color: #FFFFFF;
+  background-color: var(--sand-500);
+  color: var(--navy-900);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 0.9rem;
   object-fit: cover;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
 }
 
 .dary-user-info {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-width: 0;
 }
 
 .dary-user-name {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--dary-navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.dary-user-email,
 .dary-user-role-badge {
-  font-size: 0.72rem;
-  color: var(--dary-gold);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.6);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dary-logout-btn {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   background: none;
   border: none;
-  padding: 0.5rem 0.25rem;
-  color: #EF4444;
-  font-size: 0.85rem;
+  padding: var(--space-1) 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: inherit;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
 .dary-logout-btn:hover {
-  opacity: 0.8;
+  color: #FFFFFF;
 }
 
-/* Main Area */
+/* ── Main area & header ────────────────────────────────────────────────── */
 .dary-main-wrapper {
   flex: 1;
   display: flex;
@@ -198,15 +225,14 @@
   min-width: 0;
 }
 
-/* Header */
 .dary-header {
   height: var(--dary-header-height);
-  background-color: #FFFFFF;
-  border-bottom: 1px solid var(--dary-border);
+  background-color: var(--surface);
+  border-bottom: var(--dash-hair);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.75rem;
+  padding: 0 var(--space-8);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -215,418 +241,527 @@
 .dary-header-start {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
+  min-width: 0;
 }
 
 .dary-mobile-menu-btn {
   display: none;
   background: none;
   border: none;
-  font-size: 1.4rem;
-  color: var(--dary-navy);
+  font-size: 1.3rem;
+  color: var(--navy-900);
   cursor: pointer;
-  padding: 0.25rem;
+  padding: var(--space-1);
+}
+
+.dary-header-greeting {
+  min-width: 0;
 }
 
 .dary-header-greeting h2 {
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--dary-navy);
+  color: var(--navy-900);
   margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dary-header-greeting p {
   margin: 0;
-  font-size: 0.8rem;
-  color: var(--dary-muted);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dary-header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .dary-icon-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--dary-border);
-  background: #FFFFFF;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: var(--dash-hair);
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dary-navy);
+  color: var(--navy-900);
   cursor: pointer;
   position: relative;
-  transition: all 0.2s;
   text-decoration: none;
 }
 
 .dary-icon-btn:hover {
-  background-color: #F8FAFC;
-  border-color: #CBD5E1;
+  background-color: var(--surface-alt);
 }
 
+/* Unread markers: a quiet dot / count, no pulsing glow */
 .dary-notif-dot {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 9px;
-  height: 9px;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background-color: #EF4444;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
-  animation: dary-pulse-glow 2s infinite ease-in-out;
+  background-color: var(--danger);
+  border: 2px solid var(--surface);
 }
 
 .dary-notif-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 19px;
-  height: 19px;
+  top: -5px;
+  inset-inline-end: -5px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 4px;
-  border-radius: 9999px;
-  background-color: #EF4444;
+  border-radius: 6px;
+  background-color: var(--danger);
   color: #FFFFFF;
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 5px rgba(239, 68, 68, 0.4);
-  animation: dary-pulse-glow 2.5s infinite ease-in-out;
+  border: 2px solid var(--surface);
   line-height: 1;
 }
 
-@keyframes dary-pulse-glow {
-  0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-  }
-}
-
 .dary-lang-toggle-btn {
-  padding: 0.45rem 0.85rem;
+  height: 38px;
+  padding: 0 var(--space-3);
   border-radius: 8px;
-  border: 1px solid var(--dary-border);
-  background: #FFFFFF;
-  font-size: 0.825rem;
-  font-weight: 600;
-  color: var(--dary-navy);
+  border: var(--dash-hair);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-900);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 6px;
 }
 
-/* Page Content */
+/* ── Page content ──────────────────────────────────────────────────────── */
 .dary-content-outlet {
   flex: 1;
-  padding: 2rem;
-  max-width: 1200px;
+  padding: var(--space-8);
+  max-width: 1240px;
   width: 100%;
   margin: 0 auto;
 }
 
-/* Overview Welcome Banner */
-.dary-welcome-card {
-  background: linear-gradient(135deg, var(--dary-navy) 0%, #163E66 100%);
-  border-radius: 18px;
-  padding: 2rem;
-  color: #FFFFFF;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  box-shadow: 0 10px 25px rgba(11, 42, 74, 0.12);
-  position: relative;
-  overflow: hidden;
+.dary-page-container {
+  width: 100%;
 }
 
+.dary-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.dary-page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.dary-page-subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin: var(--space-1) 0 0;
+}
+
+/* Overview intro: a plain page heading with its actions — no banner, no gradient */
+.dary-welcome-card {
+  background: none !important;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 var(--space-6) !important;
+  margin-bottom: var(--space-6);
+  border-bottom: var(--dash-hair);
+  color: var(--navy-900) !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  box-shadow: none !important;
+  position: static;
+  overflow: visible;
+}
+
+.dary-welcome-card::before,
 .dary-welcome-card::after {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(182, 159, 119, 0.25) 0%, transparent 70%);
-  pointer-events: none;
+  display: none !important;
+}
+
+.dary-welcome-content {
+  min-width: 0;
 }
 
 .dary-welcome-title {
   font-size: 1.6rem;
   font-weight: 800;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-1);
   line-height: 1.3;
+  color: var(--navy-900) !important;
 }
 
 .dary-welcome-subtitle {
-  color: #CBD5E1;
+  color: var(--ink-muted) !important;
   margin: 0;
-  font-size: 0.95rem;
-  max-width: 580px;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+/* Any label/pill a page puts inside the intro becomes plain muted text */
+.dary-welcome-card span[style] {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--ink-muted) !important;
+  padding-inline: 0 !important;
 }
 
 .dary-welcome-actions {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   flex-shrink: 0;
 }
 
+.dary-welcome-actions > * {
+  box-shadow: none !important;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
 .dary-primary-btn {
-  background-color: var(--dary-blue);
+  background-color: var(--navy-900);
   color: #FFFFFF;
-  padding: 0.75rem 1.35rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border: none;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--navy-900);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 .dary-primary-btn:hover {
-  background-color: var(--dary-blue-hover);
+  background-color: var(--navy-700);
+}
+
+.dary-primary-btn:disabled {
+  background-color: var(--navy-100);
+  border-color: var(--navy-100);
+  color: var(--ink-muted);
+  cursor: not-allowed;
 }
 
 .dary-secondary-btn {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  padding: 0.75rem 1.25rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  background-color: var(--surface) !important;
+  color: var(--navy-900) !important;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--navy-100) !important;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 .dary-secondary-btn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--navy-50) !important;
 }
 
-/* Metrics Grid */
+/* ── Metrics: one row of numbers, separated by hairlines ───────────────── */
 .dary-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0;
+  margin-bottom: var(--space-8);
+  background: var(--surface);
+  border: var(--dash-hair);
+  border-radius: var(--dash-radius);
+  overflow: hidden;
 }
 
-.dary-metric-card {
-  background: #FFFFFF;
-  border: 1px solid var(--dary-border);
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
+.dary-metric-card,
+.dary-rbac-metric-card {
+  background: var(--surface) !important;
+  border: none !important;
+  border-inline-end: var(--dash-hair) !important;
+  border-bottom: var(--dash-hair) !important;
+  margin: 0 -1px -1px 0;
+  border-radius: 0 !important;
+  padding: var(--space-4) var(--space-6) !important;
   display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  box-shadow: none !important;
+  min-width: 0;
 }
 
+/* Icon tiles were coloured squares; keep the icon as a small quiet mark */
 .dary-metric-icon-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  display: none !important;
 }
 
 .dary-metric-number {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  color: var(--dary-navy);
-  line-height: 1.1;
-  margin: 0 0 0.2rem;
+  color: var(--navy-900) !important;
+  line-height: 1.15;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .dary-metric-label {
-  font-size: 0.85rem;
-  color: var(--dary-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted) !important;
   margin: 0;
 }
 
-/* Sections */
-.dary-section-card {
-  background: #FFFFFF;
-  border: 1px solid var(--dary-border);
-  border-radius: 16px;
-  padding: 1.75rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+/* ── Cards & sections ──────────────────────────────────────────────────── */
+.dary-section-card,
+.dary-card {
+  background: var(--surface);
+  border: var(--dash-hair);
+  border-radius: var(--dash-radius);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: none;
 }
 
-.dary-section-header {
+.dary-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--space-6);
+}
+
+.dary-section-header,
+.dary-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-.dary-section-header h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--dary-navy);
+.dary-section-header h3,
+.dary-card-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--navy-900);
   margin: 0;
 }
 
 .dary-view-all-link {
-  color: var(--dary-blue);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
+  color: var(--navy-900);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--navy-100);
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--space-1);
 }
 
-/* Status Badges */
+.dary-view-all-link:hover {
+  text-decoration-color: var(--navy-900);
+}
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+.dary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.dary-table th {
+  text-align: start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--dash-hair);
+  white-space: nowrap;
+}
+
+.dary-table td {
+  padding: var(--space-3);
+  border-bottom: var(--dash-hair);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.dary-table tbody tr:hover td {
+  background-color: var(--surface-alt);
+}
+
+.dary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Inputs ────────────────────────────────────────────────────────────── */
+.dary-input {
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.dary-input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* ── Status badges: small, square-ish, text first ──────────────────────── */
 .dary-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.65rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
+  padding: 2px var(--space-2);
+  border-radius: 6px;
+  font-size: 0.74rem;
   font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
-.dary-badge-pending {
-  background-color: #FEF3C7;
-  color: #92400E;
-}
+.dary-badge-pending { background-color: var(--warning-bg); color: var(--warning); }
+.dary-badge-contacted,
+.dary-badge-open { background-color: var(--navy-50); color: var(--navy-700); }
+.dary-badge-closed,
+.dary-badge-resolved { background-color: var(--success-bg); color: var(--success); }
+.dary-badge-cancelled { background-color: var(--surface-alt); color: var(--ink-muted); }
 
-.dary-badge-contacted {
-  background-color: #DBEAFE;
-  color: #1E40AF;
-}
-
-.dary-badge-closed {
-  background-color: #D1FAE5;
-  color: #065F46;
-}
-
-.dary-badge-cancelled {
-  background-color: #F1F5F9;
-  color: #64748B;
-}
-
-.dary-badge-open {
-  background-color: #EFF6FF;
-  color: #1D4ED8;
-}
-
-.dary-badge-resolved {
-  background-color: #ECFDF5;
-  color: #047857;
-}
-
-/* Empty State */
+/* ── Empty / error states ──────────────────────────────────────────────── */
 .dary-empty-state {
   text-align: center;
-  padding: 3rem 1.5rem;
-  background: #FAFAFC;
-  border-radius: 12px;
-  border: 1px dashed var(--dary-border);
+  padding: var(--space-12) var(--space-6);
+  background: var(--surface);
+  border-radius: var(--dash-radius);
+  border: var(--dash-hair);
 }
 
+/* Large emoji illustrations are dropped: the title says enough */
 .dary-empty-icon {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
+  display: none;
 }
 
 .dary-empty-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--dary-navy);
-  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin: 0 0 var(--space-1);
 }
 
 .dary-empty-desc {
-  font-size: 0.875rem;
-  color: var(--dary-muted);
-  max-width: 400px;
-  margin: 0 auto 1.25rem;
-  line-height: 1.5;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  max-width: 420px;
+  margin: 0 auto var(--space-4);
+  line-height: 1.6;
 }
 
-/* Error State with Retry */
+.dary-error-state,
+.dary-error-alert {
+  text-align: start;
+  padding: var(--space-4) var(--space-6);
+  background: var(--danger-bg);
+  border-radius: var(--dash-radius);
+  border: none;
+  color: var(--danger);
+  margin-bottom: var(--space-4);
+}
+
 .dary-error-state {
   text-align: center;
-  padding: 2.5rem 1.5rem;
-  background: #FEF2F2;
-  border-radius: 12px;
-  border: 1px solid #FCA5A5;
-  color: #991B1B;
+  padding: var(--space-8) var(--space-6);
 }
 
 .dary-error-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin: 0 0 var(--space-1);
 }
 
 .dary-error-desc {
   font-size: 0.85rem;
-  margin: 0 0 1rem;
-  color: #7F1D1D;
+  margin: 0 0 var(--space-4);
+  color: var(--danger);
 }
 
 .dary-retry-btn {
-  background-color: #991B1B;
-  color: #FFFFFF;
-  border: none;
-  padding: 0.55rem 1.15rem;
+  background-color: var(--surface);
+  color: var(--danger);
+  border: 1px solid currentColor;
+  min-height: 36px;
+  padding: 0 var(--space-4);
   border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-/* Backdrop for Mobile Drawer */
+/* ── Mobile drawer ─────────────────────────────────────────────────────── */
 .dary-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(11, 42, 74, 0.4);
-  backdrop-filter: blur(3px);
+  background-color: rgba(11, 42, 74, 0.45);
   z-index: 35;
 }
 
-/* Responsive adjustments */
 @media (max-width: 900px) {
   .dary-sidebar {
     position: fixed;
     top: 0;
     bottom: 0;
     transform: translateX(100%);
-    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
   }
 
   [dir="ltr"] .dary-sidebar {
     transform: translateX(-100%);
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
   }
 
   .dary-sidebar.mobile-open {
@@ -645,58 +780,60 @@
     display: block;
   }
 
-  .dary-welcome-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .dary-header {
+    padding: 0 var(--space-4);
   }
 
   .dary-content-outlet {
-    padding: 1.25rem 1rem;
+    padding: var(--space-6) var(--space-4);
   }
 }
 
 @media (max-width: 640px) {
   .dary-header {
-    padding: 0 1rem;
-    height: 60px;
+    height: 56px;
   }
 
   .dary-content-outlet {
-    padding: 1rem 0.75rem;
+    padding: var(--space-4) var(--space-3);
   }
 
-  .dary-welcome-card {
-    padding: 1.25rem 1rem;
-    border-radius: 14px;
-    gap: 1rem;
+  .dary-page-title,
+  .dary-welcome-title {
+    font-size: 1.3rem;
   }
 
   .dary-welcome-actions {
-    flex-direction: column;
     width: 100%;
   }
 
-  .dary-welcome-actions .dary-primary-btn,
-  .dary-welcome-actions .dary-secondary-btn {
-    width: 100%;
-    justify-content: center;
+  .dary-welcome-actions > * {
+    flex: 1 1 auto;
   }
 
   .dary-metrics-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .dary-metric-card {
-    padding: 1rem 1.15rem;
+    padding: var(--space-3) var(--space-4) !important;
   }
 
-  .dary-section-card {
-    padding: 1.15rem 0.85rem;
-    border-radius: 14px;
+  .dary-metric-number {
+    font-size: 1.3rem;
+  }
+
+  .dary-section-card,
+  .dary-card {
+    padding: var(--space-4);
   }
 
   .dary-table {
     min-width: 580px;
   }
+}
+
+/* Roles & permissions metrics follow the same number-first strip */
+.dary-rbac-metric-card .metric-icon {
+  display: none !important;
 }

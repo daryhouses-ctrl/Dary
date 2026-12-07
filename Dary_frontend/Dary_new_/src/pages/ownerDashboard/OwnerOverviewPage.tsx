@@ -1,3 +1,5 @@
+import DIcon from '../../components/common/DIcon';
+import { formatCount } from '../../utils/i18n';
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -221,7 +223,7 @@ export default function OwnerOverviewPage() {
       <div className="dary-welcome-card" style={{ marginBottom: '1.5rem' }}>
         <div>
           <h1 className="dary-welcome-title">
-            {locale === 'ar' ? `مرحبًا بك، ${firstName} 🏢` : `Welcome, ${firstName} 🏢`}
+            {locale === 'ar' ? `مرحبًا بك، ${firstName} ` : `Welcome, ${firstName} `}
           </h1>
           <p className="dary-welcome-subtitle">
             {locale === 'ar'
@@ -234,15 +236,15 @@ export default function OwnerOverviewPage() {
           <Link
             to={`${basePath}/explore`}
             className="dary-primary-btn"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', backgroundColor: '#2F6BFF', textDecoration: 'none' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', backgroundColor: 'var(--navy-900)', textDecoration: 'none' }}
           >
-            <span>🧭</span>
+            <span><DIcon name="compass" /></span>
             <span>{locale === 'ar' ? 'تصفح وحجز عقار' : 'Browse & Book'}</span>
           </Link>
           <Link
             to={`${basePath}/properties/new`}
             className="dary-primary-btn"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', backgroundColor: '#16A34A', textDecoration: 'none' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}
           >
             <span>+</span>
             <span>{locale === 'ar' ? 'إضافة عقار جديد' : 'Add Property'}</span>
@@ -263,8 +265,8 @@ export default function OwnerOverviewPage() {
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {/* Final Revenue Card (CLOSED only) */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
-            💰
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+            <DIcon name="money" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -283,8 +285,8 @@ export default function OwnerOverviewPage() {
 
         {/* Pending Revenue Card */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF3C7', color: '#D97706' }}>
-            ⏳
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="clock" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -303,8 +305,8 @@ export default function OwnerOverviewPage() {
 
         {/* Properties Total */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#16A34A' }}>
-            🏠
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+            <DIcon name="home" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -322,8 +324,8 @@ export default function OwnerOverviewPage() {
 
         {/* Bookings Total (Incoming) */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EFF6FF', color: '#2F6BFF' }}>
-            📥
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+            <DIcon name="inbox" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -341,8 +343,8 @@ export default function OwnerOverviewPage() {
 
         {/* Personal Bookings Card */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#047857' }}>
-            🧳
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: '#047857' }}>
+            <DIcon name="briefcase" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -360,8 +362,8 @@ export default function OwnerOverviewPage() {
 
         {/* Occupied Beds */}
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF9C3', color: '#CA8A04' }}>
-            🛏️
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="bed" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -384,8 +386,8 @@ export default function OwnerOverviewPage() {
         <div className="dary-section-card" style={{ margin: 0 }}>
           <div className="dary-section-header">
             <div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0B2A4A', margin: 0 }}>
-                {locale === 'ar' ? '🏢 حالة العقارات المسجلة' : '🏢 Properties Status'}
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy-900)', margin: 0 }}>
+                {locale === 'ar' ? 'حالة العقارات المسجلة' : 'Properties Status'}
               </h3>
             </div>
             <Link to={`${basePath}/properties`} className="dary-view-all-link" style={{ fontSize: '0.85rem' }}>
@@ -395,11 +397,11 @@ export default function OwnerOverviewPage() {
           </div>
 
           {loadingProps ? (
-            <div style={{ padding: '2rem 0', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
               <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'جاري تحميل العقارات...' : 'Loading properties...'}</p>
             </div>
           ) : propStatusList.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
               <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'لا توجد عقارات مسجلة حتى الآن.' : 'No properties found.'}</p>
             </div>
           ) : (
@@ -408,21 +410,21 @@ export default function OwnerOverviewPage() {
                 const isApproved = item.status === 'APPROVED' || item.status === 'PUBLISHED';
                 const isPending = item.status === 'PENDING' || item.status === 'UNDERREVIEW';
                 const isRejected = item.status === 'REJECTED';
-                const bg = isApproved ? '#DCFCE7' : isPending ? '#FEF9C3' : isRejected ? '#FEE2E2' : '#F1F5F9';
-                const color = isApproved ? '#15803D' : isPending ? '#A16207' : isRejected ? '#B91C1C' : '#475569';
+                const bg = isApproved ? 'var(--success-bg)' : isPending ? 'var(--warning-bg)' : isRejected ? 'var(--danger-bg)' : 'var(--surface-alt)';
+                const color = isApproved ? 'var(--success)' : isPending ? 'var(--warning)' : isRejected ? 'var(--danger)' : 'var(--ink-muted)';
 
                 return (
                   <div
                     key={item.status}
                     style={{
                       padding: '1rem',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '12px',
                       backgroundColor: '#FFFFFF',
                       textAlign: 'center',
                     }}
                   >
-                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0B2A4A', marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
                       {item.count}
                     </div>
                     <span
@@ -449,8 +451,8 @@ export default function OwnerOverviewPage() {
         <div className="dary-section-card" style={{ margin: 0 }}>
           <div className="dary-section-header">
             <div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0B2A4A', margin: 0 }}>
-                {locale === 'ar' ? '📋 حالة طلبات الحجز' : '📋 Bookings Status'}
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy-900)', margin: 0 }}>
+                {locale === 'ar' ? 'حالة طلبات الحجز' : 'Bookings Status'}
               </h3>
             </div>
             <Link to={`${basePath}/bookings`} className="dary-view-all-link" style={{ fontSize: '0.85rem' }}>
@@ -460,11 +462,11 @@ export default function OwnerOverviewPage() {
           </div>
 
           {loadingBookings ? (
-            <div style={{ padding: '2rem 0', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
               <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'جاري تحميل الحجوزات...' : 'Loading bookings...'}</p>
             </div>
           ) : bookingStatusList.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
               <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'لا توجد طلبات حجز مسجلة.' : 'No bookings found.'}</p>
             </div>
           ) : (
@@ -475,17 +477,17 @@ export default function OwnerOverviewPage() {
                 const isConfirmed = st === 'CONFIRMED';
                 const isContacted = st === 'CONTACTED';
                 const isPending = st === 'PENDING';
-                const bg = isClosed ? '#DCFCE7' : isConfirmed ? '#E0E7FF' : isContacted ? '#E0F2FE' : isPending ? '#FEF9C3' : '#FEE2E2';
-                const color = isClosed ? '#15803D' : isConfirmed ? '#3730A3' : isContacted ? '#0369A1' : isPending ? '#A16207' : '#B91C1C';
+                const bg = isClosed ? 'var(--success-bg)' : isConfirmed ? 'var(--navy-50)' : isContacted ? '#E0F2FE' : isPending ? 'var(--warning-bg)' : 'var(--danger-bg)';
+                const color = isClosed ? 'var(--success)' : isConfirmed ? 'var(--navy-700)' : isContacted ? '#0369A1' : isPending ? 'var(--warning)' : 'var(--danger)';
                 const label =
                   isClosed
-                    ? (locale === 'ar' ? '🏁 مكتمل نهائياً' : '🏁 Closed')
+                    ? (locale === 'ar' ? 'مكتمل نهائياً' : 'Closed')
                     : isConfirmed
                     ? (locale === 'ar' ? '✓ مؤكد (مبلغ معلق)' : '✓ Confirmed (Pending)')
                     : isContacted
-                    ? (locale === 'ar' ? '📞 تم التواصل' : '📞 Contacted')
+                    ? (locale === 'ar' ? 'تم التواصل' : 'Contacted')
                     : isPending
-                    ? (locale === 'ar' ? '⏳ قيد الانتظار' : '⏳ Pending')
+                    ? (locale === 'ar' ? 'قيد الانتظار' : 'Pending')
                     : st === 'CANCELLED'
                     ? (locale === 'ar' ? '✕ ملغي' : '✕ Cancelled')
                     : item.status;
@@ -495,13 +497,13 @@ export default function OwnerOverviewPage() {
                     key={item.status}
                     style={{
                       padding: '1rem',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '12px',
                       backgroundColor: '#FFFFFF',
                       textAlign: 'center',
                     }}
                   >
-                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0B2A4A', marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
                       {item.count}
                     </div>
                     <span
@@ -529,10 +531,10 @@ export default function OwnerOverviewPage() {
       <div className="dary-section-card" style={{ marginBottom: '1.5rem' }}>
         <div className="dary-section-header">
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              {locale === 'ar' ? '🏢 عقاراتي المسجلة' : '🏢 My Registered Properties'}
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'عقاراتي المسجلة' : 'My Registered Properties'}
             </h3>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'نظرة سريعة على عقاراتك المضافة وحالة اعتمادها من قبل إدارة المنصة.'
                 : 'Quick overview of your registered properties and their verification status.'}
@@ -542,7 +544,7 @@ export default function OwnerOverviewPage() {
             <Link
               to={`${basePath}/properties/new`}
               className="dary-primary-btn"
-              style={{ padding: '0.45rem 0.85rem', fontSize: '0.825rem', backgroundColor: '#16A34A', textDecoration: 'none' }}
+              style={{ padding: '0.45rem 0.85rem', fontSize: '0.825rem', textDecoration: 'none' }}
             >
               <span>+</span> {locale === 'ar' ? 'إضافة عقار' : 'Add Property'}
             </Link>
@@ -558,13 +560,13 @@ export default function OwnerOverviewPage() {
         </div>
 
         {loadingMyProps ? (
-          <div style={{ padding: '2.5rem 0', textAlign: 'center', color: '#64748B' }}>
-            <div style={{ width: '30px', height: '30px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 0.75rem', animation: 'spin 0.8s linear infinite' }} />
+          <div style={{ padding: '2.5rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <div style={{ width: '30px', height: '30px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 0.75rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.85rem' }}>{locale === 'ar' ? 'جاري تحميل العقارات...' : 'Loading properties...'}</p>
           </div>
         ) : myPropertiesList.length === 0 ? (
           <div className="dary-empty-state" style={{ padding: '2rem' }}>
-            <div className="dary-empty-icon" style={{ fontSize: '2.5rem' }}>🏢</div>
+            <div className="dary-empty-icon" style={{ fontSize: '2.5rem' }}><DIcon name="building" /></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد عقارات مسجلة حتى الآن' : 'No Properties Yet'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -615,7 +617,7 @@ export default function OwnerOverviewPage() {
                 <div
                   key={prop.id}
                   style={{
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '12px',
                     overflow: 'hidden',
                     backgroundColor: '#FFFFFF',
@@ -623,7 +625,7 @@ export default function OwnerOverviewPage() {
                     flexDirection: 'column',
                   }}
                 >
-                  <div style={{ position: 'relative', height: '140px', backgroundColor: '#F1F5F9' }}>
+                  <div style={{ position: 'relative', height: '140px', backgroundColor: 'var(--surface-alt)' }}>
                     <img
                       src={image}
                       alt={prop.title}
@@ -639,33 +641,33 @@ export default function OwnerOverviewPage() {
                           borderRadius: '9999px',
                           fontSize: '0.725rem',
                           fontWeight: 700,
-                          backgroundColor: isApproved ? '#DCFCE7' : isPending ? '#FEF9C3' : '#FEE2E2',
-                          color: isApproved ? '#15803D' : isPending ? '#A16207' : '#B91C1C',
+                          backgroundColor: isApproved ? 'var(--success-bg)' : isPending ? 'var(--warning-bg)' : 'var(--danger-bg)',
+                          color: isApproved ? 'var(--success)' : isPending ? 'var(--warning)' : 'var(--danger)',
                         }}
                       >
-                        {isApproved ? (locale === 'ar' ? '✓ معتمد' : 'Approved') : isPending ? (locale === 'ar' ? '⏳ قيد المراجعة' : 'Pending') : prop.status}
+                        {isApproved ? (locale === 'ar' ? '✓ معتمد' : 'Approved') : isPending ? (locale === 'ar' ? 'قيد المراجعة' : 'Pending') : prop.status}
                       </span>
                     </div>
                   </div>
 
                   <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: '#0B2A4A' }}>
+                    <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', fontWeight: 700, color: 'var(--navy-900)' }}>
                       {prop.title}
                     </h4>
-                    <p style={{ margin: '0 0 0.5rem', fontSize: '0.775rem', color: '#64748B' }}>
-                      📍 {prop.city ? `${prop.city} • ` : ''}{prop.district || prop.address || ''}
+                    <p style={{ margin: '0 0 0.5rem', fontSize: '0.775rem', color: 'var(--ink-muted)' }}>
+                      {prop.city ? `${prop.city} • ` : ''}{prop.district || prop.address || ''}
                     </p>
 
-                    <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.75rem', fontSize: '0.75rem', color: '#64748B' }}>
-                      <span style={{ backgroundColor: '#F8FAFC', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
-                        🛏️ {roomCount} {locale === 'ar' ? 'غرف' : 'Rooms'}
+                    <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.75rem', fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+                      <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.15rem 0.45rem', borderRadius: '4px' }}>
+                        {formatCount(roomCount, 'room', locale)}
                       </span>
                     </div>
 
-                    <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1px solid #F1F5F9' }}>
-                      <span style={{ fontWeight: 800, color: '#2F6BFF', fontSize: '1rem' }}>
+                    <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.5rem', borderTop: '1px solid var(--surface-alt)' }}>
+                      <span style={{ fontWeight: 800, color: 'var(--navy-900)', fontSize: '1rem' }}>
                         {price && !isNaN(Number(price)) ? Number(price).toLocaleString() : '—'}{' '}
-                        <span style={{ fontSize: '0.7rem', fontWeight: 500, color: '#64748B' }}>{locale === 'ar' ? 'ج.م' : 'EGP'}</span>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 500, color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'ج.م' : 'EGP'}</span>
                       </span>
 
                       <Link
@@ -673,7 +675,7 @@ export default function OwnerOverviewPage() {
                         style={{
                           fontSize: '0.775rem',
                           fontWeight: 600,
-                          color: '#0B2A4A',
+                          color: 'var(--navy-900)',
                           textDecoration: 'none',
                         }}
                       >
@@ -692,10 +694,10 @@ export default function OwnerOverviewPage() {
       <div className="dary-section-card">
         <div className="dary-section-header">
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              {locale === 'ar' ? '🗓️ ملخص الإشغال وجداول التسكين' : '🗓️ Occupancy & Calendar Overview'}
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'ملخص الإشغال وجداول التسكين' : 'Occupancy & Calendar Overview'}
             </h3>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'متابعة مباشرة لمواعيد وصول الطلاب، فترات الحجز السارية، والعقود التي توشك على الانتهاء.'
                 : 'Real-time overview of active student stays, upcoming arrivals, and expiring leases.'}
@@ -712,7 +714,7 @@ export default function OwnerOverviewPage() {
         </div>
 
         {loadingCalendar ? (
-          <div style={{ padding: '2.5rem 0', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '2.5rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>{locale === 'ar' ? 'جاري تحميل ملخص التقويم...' : 'Loading calendar...'}</p>
           </div>
         ) : calendarError ? (
@@ -724,45 +726,45 @@ export default function OwnerOverviewPage() {
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-            <div style={{ padding: '1.25rem', backgroundColor: '#F0FDF4', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#166534', display: 'block', marginBottom: '0.4rem' }}>
-                🟢 {locale === 'ar' ? 'الحجوزات السارية الآن' : 'Active Bookings'}
+            <div style={{ padding: '1.25rem', backgroundColor: 'var(--success-bg)', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--success)', display: 'block', marginBottom: '0.4rem' }}>
+                {locale === 'ar' ? 'الحجوزات السارية الآن' : 'Active Bookings'}
               </span>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#14532D' }}>
                 {activeBookings}
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#15803D' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--success)' }}>
                 {locale === 'ar' ? 'طلاب مقيمون حاليًا بالسكن' : 'Students currently staying'}
               </span>
             </div>
 
-            <div style={{ padding: '1.25rem', backgroundColor: '#EFF6FF', borderRadius: '12px', border: '1px solid #BFDBFE' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#1E40AF', display: 'block', marginBottom: '0.4rem' }}>
-                🟡 {locale === 'ar' ? 'الحجوزات القادمة' : 'Upcoming Bookings'}
+            <div style={{ padding: '1.25rem', backgroundColor: 'var(--navy-50)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--navy-700)', display: 'block', marginBottom: '0.4rem' }}>
+                {locale === 'ar' ? 'الحجوزات القادمة' : 'Upcoming Bookings'}
               </span>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#1E3A8A' }}>
                 {upcomingBookings}
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#2563EB' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--navy-900)' }}>
                 {locale === 'ar' ? 'مواعيد وصول وتسكين قادمة' : 'Upcoming check-in dates'}
               </span>
             </div>
 
-            <div style={{ padding: '1.25rem', backgroundColor: '#FFFBEB', borderRadius: '12px', border: '1px solid #FDE68A' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#92400E', display: 'block', marginBottom: '0.4rem' }}>
-                ⏰ {locale === 'ar' ? 'تنتهي خلال 30 يوماً' : 'Expiring Soon'}
+            <div style={{ padding: '1.25rem', backgroundColor: 'var(--warning-bg)', borderRadius: '12px', border: '1px solid #FDE68A' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--warning)', display: 'block', marginBottom: '0.4rem' }}>
+                {locale === 'ar' ? 'تنتهي خلال 30 يوماً' : 'Expiring Soon'}
               </span>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#78350F' }}>
                 {expiringSoon}
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#D97706' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--warning)' }}>
                 {locale === 'ar' ? 'عقود وحجوزات توشك على الانتهاء' : 'Contracts expiring within 30 days'}
               </span>
             </div>
 
             <div style={{ padding: '1.25rem', backgroundColor: '#FAF5FF', borderRadius: '12px', border: '1px solid #E9D5FF' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#6B21A8', display: 'block', marginBottom: '0.4rem' }}>
-                🛏️ {locale === 'ar' ? 'الأسرّة المشغولة' : 'Occupied Beds'}
+                {locale === 'ar' ? 'الأسرّة المشغولة' : 'Occupied Beds'}
               </span>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#581C87' }}>
                 {occupiedBeds}
@@ -779,10 +781,10 @@ export default function OwnerOverviewPage() {
       <div className="dary-section-card">
         <div className="dary-section-header">
           <div>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              ⭐ {locale === 'ar' ? 'أحدث تقييمات الطلاب والمستأجرين' : 'Recent Tenant Reviews'}
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'أحدث تقييمات الطلاب والمستأجرين' : 'Recent Tenant Reviews'}
             </h3>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'التقييمات والمراجعات المعتمدة التي كتبها الطلاب بعد إتمام إقامتهم في عقاراتك.'
                 : 'Approved reviews submitted by tenants upon completing their stay.'}
@@ -791,12 +793,12 @@ export default function OwnerOverviewPage() {
         </div>
 
         {loadingOwnerReviews ? (
-          <div style={{ padding: '2rem 0', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <p style={{ margin: 0, fontSize: '0.85rem' }}>{locale === 'ar' ? 'جاري تحميل التقييمات...' : 'Loading reviews...'}</p>
           </div>
         ) : ownerReviews.length === 0 ? (
           <div className="dary-empty-state" style={{ padding: '2rem' }}>
-            <div className="dary-empty-icon" style={{ fontSize: '2.2rem' }}>⭐</div>
+            <div className="dary-empty-icon" style={{ fontSize: '2.2rem' }}><DIcon name="star" /></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد تقييمات حتى الآن' : 'No Reviews Yet'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -818,9 +820,9 @@ export default function OwnerOverviewPage() {
                   key={rev.id}
                   style={{
                     padding: '1rem 1.25rem',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '10px',
-                    backgroundColor: '#F8FAFC',
+                    backgroundColor: 'var(--surface-alt)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '0.5rem',
@@ -833,7 +835,7 @@ export default function OwnerOverviewPage() {
                           width: '36px',
                           height: '36px',
                           borderRadius: '50%',
-                          backgroundColor: '#0B2A4A',
+                          backgroundColor: 'var(--navy-900)',
                           color: '#FFFFFF',
                           display: 'flex',
                           alignItems: 'center',
@@ -845,23 +847,23 @@ export default function OwnerOverviewPage() {
                         {tenantName[0] || 'T'}
                       </div>
                       <div>
-                        <strong style={{ fontSize: '0.9rem', color: '#0B2A4A', display: 'block' }}>{tenantName}</strong>
-                        <span style={{ fontSize: '0.78rem', color: '#64748B' }}>🏢 {propTitle}</span>
+                        <strong style={{ fontSize: '0.9rem', color: 'var(--navy-900)', display: 'block' }}>{tenantName}</strong>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>{propTitle}</span>
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', backgroundColor: '#FEF3C7', color: '#B45309', fontWeight: 700 }}>
-                        🏠 {locale === 'ar' ? 'السكن' : 'Property'}: {rev.propertyRating}/5 ★
+                      <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)', fontWeight: 700 }}>
+                        {locale === 'ar' ? 'السكن' : 'Property'}: {rev.propertyRating}/5 ★
                       </span>
-                      <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', backgroundColor: '#DCFCE7', color: '#15803D', fontWeight: 700 }}>
-                        👤 {locale === 'ar' ? 'المالك' : 'Owner'}: {rev.ownerRating}/5 ★
+                      <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '6px', backgroundColor: 'var(--success-bg)', color: 'var(--success)', fontWeight: 700 }}>
+                        {locale === 'ar' ? 'المالك' : 'Owner'}: {rev.ownerRating}/5 ★
                       </span>
                     </div>
                   </div>
 
                   {rev.comment && (
-                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#475569', lineHeight: 1.5 }}>
+                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)', lineHeight: 1.5 }}>
                       "{rev.comment}"
                     </p>
                   )}

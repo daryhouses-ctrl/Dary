@@ -528,7 +528,7 @@ export const translations: Record<Locale, TranslationStrings> = {
     footer_copyright: '© 2026 DARY — All rights reserved.',
 
     per_month: '/mo',
-    bedrooms_label: 'Beds',
+    bedrooms_label: 'Rooms',
     bathrooms_label: 'Baths',
 
     // Properties Page
@@ -652,4 +652,25 @@ export const translations: Record<Locale, TranslationStrings> = {
 
 export function getDirection(locale: Locale): Direction {
   return locale === 'ar' ? 'rtl' : 'ltr';
+}
+
+/**
+ * Formats a count with a correctly pluralised noun in Arabic or English.
+ * e.g. formatCount(1, 'room', 'ar') -> "غرفة واحدة", formatCount(3, 'room', 'en') -> "3 Rooms"
+ */
+export function formatCount(n: number, noun: 'room' | 'bath' | 'bed', locale: Locale): string {
+  const count = Number.isFinite(n) ? Math.max(0, Math.round(n)) : 0;
+  if (locale === 'ar') {
+    const forms = {
+      room: { one: 'غرفة واحدة', two: 'غرفتان', few: 'غرف', many: 'غرفة' },
+      bath: { one: 'حمام واحد', two: 'حمامان', few: 'حمامات', many: 'حمام' },
+      bed: { one: 'سرير واحد', two: 'سريران', few: 'أسرّة', many: 'سريرًا' },
+    }[noun];
+    if (count === 1) return forms.one;
+    if (count === 2) return forms.two;
+    if (count >= 3 && count <= 10) return `${count} ${forms.few}`;
+    return `${count} ${forms.many}`;
+  }
+  const en = { room: ['Room', 'Rooms'], bath: ['Bath', 'Baths'], bed: ['Bed', 'Beds'] }[noun];
+  return `${count} ${count === 1 ? en[0] : en[1]}`;
 }

@@ -1,9 +1,10 @@
+import DIcon from '../../components/common/DIcon';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLocale } from '../../utils/LocaleContext';
 import { hasAdminModuleAccess, getAdminAssignedModules, ADMIN_ROLE_PRESETS } from '../../utils/adminPermissions';
 import type { AdminModule } from '../../utils/adminPermissions';
-import logo from '../../assets/branding/FINAL-LOGO1.png';
+import logo from '../../assets/branding/dary-logo-gold.png';
 
 interface AdminDashboardSidebarProps {
   basePath?: string;
@@ -193,7 +194,7 @@ export default function AdminDashboardSidebar({
   // Dynamic role title
   let roleLabel = locale === 'ar' ? 'مدير النظام' : 'System Admin';
   if (isSuperAdmin) {
-    roleLabel = locale === 'ar' ? '👑 المدير العام (Super Admin)' : '👑 Super Admin';
+    roleLabel = locale === 'ar' ? 'المدير العام (Super Admin)' : 'Super Admin';
   } else {
     const assigned = getAdminAssignedModules(user);
     const matchingPreset = ADMIN_ROLE_PRESETS.find(
@@ -224,8 +225,8 @@ export default function AdminDashboardSidebar({
         </button>
       </div>
 
-      <div className="dary-sidebar-role-badge" style={{ margin: '0 1rem 1rem', padding: '0.35rem 0.75rem', borderRadius: '6px', background: 'rgba(182, 159, 119, 0.15)', border: '1px solid rgba(182, 159, 119, 0.3)', color: '#B69F77', fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-        <span>🛡️</span>
+      <div className="dary-sidebar-role-badge" style={{ margin: '0 1rem 1rem', padding: '0.35rem 0.75rem', borderRadius: '6px', background: 'rgba(182, 159, 119, 0.15)', border: '1px solid rgba(182, 159, 119, 0.3)', color: 'var(--sand-500)', fontSize: '0.8rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <span><DIcon name="shield" /></span>
         <span>{role === 'super_admin' ? (locale === 'ar' ? 'المدير العام — Super Admin' : 'Super Admin') : (locale === 'ar' ? 'إدارة المنصة — Admin' : 'Platform Administration')}</span>
       </div>
 
@@ -249,12 +250,12 @@ export default function AdminDashboardSidebar({
 
       <div className="dary-sidebar-footer">
         <div className="dary-user-profile-summary">
-          <div className="dary-avatar" style={{ backgroundColor: '#0B2A4A', color: '#B69F77', border: '1px solid #B69F77' }}>
+          <div className="dary-avatar" style={{ backgroundColor: 'var(--navy-900)', color: 'var(--sand-500)', border: '1px solid var(--sand-500)' }}>
             {avatarLetter}
           </div>
           <div className="dary-user-info">
             <span className="dary-user-name">{displayName}</span>
-            <span className="dary-user-email" style={{ color: '#B69F77' }}>
+            <span className="dary-user-email" style={{ color: 'var(--sand-500)' }}>
               {roleLabel}
             </span>
           </div>

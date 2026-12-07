@@ -48,14 +48,14 @@ export default function DevAdminDashboardPreview() {
       {/* Dev Mode Sticky Badge */}
       <div
         style={{
-          backgroundColor: '#0B2A4A',
+          backgroundColor: 'var(--navy-900)',
           color: '#FFFFFF',
           padding: '0.45rem 1rem',
           fontSize: '0.78rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderBottom: '1px solid #B69F77',
+          borderBottom: '1px solid var(--sand-500)',
           zIndex: 100,
           position: 'relative',
         }}
@@ -63,8 +63,8 @@ export default function DevAdminDashboardPreview() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span
             style={{
-              backgroundColor: '#B69F77',
-              color: '#0B2A4A',
+              backgroundColor: 'var(--sand-500)',
+              color: 'var(--navy-900)',
               fontWeight: 800,
               fontSize: '0.68rem',
               padding: '0.15rem 0.45rem',

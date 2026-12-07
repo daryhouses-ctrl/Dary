@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import DIcon from '../../components/common/DIcon';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { RbacService, type RoleItem, type Permission } from '../../services/rbacService';
 import './AdminRolesPermissions.css';
@@ -8,7 +9,7 @@ interface PermissionCategoryGroup {
   id: string;
   titleAr: string;
   titleEn: string;
-  icon: string;
+  icon: React.ReactNode;
   color: string;
   permissions: Permission[];
 }
@@ -118,7 +119,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'property',
         titleAr: 'إدارة العقارات والوحدات',
         titleEn: 'Properties & Rooms',
-        icon: '🏠',
+        icon: <DIcon name="home" />,
         color: '#0284C7',
         permissions: [],
       },
@@ -126,7 +127,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'booking',
         titleAr: 'الحجوزات والتسكين',
         titleEn: 'Bookings & Occupancy',
-        icon: '📋',
+        icon: <DIcon name="clipboard" />,
         color: '#16A34A',
         permissions: [],
       },
@@ -134,7 +135,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'contract',
         titleAr: 'العقود الرقمية والتواقيع',
         titleEn: 'Digital Contracts',
-        icon: '📝',
+        icon: <DIcon name="pencil" />,
         color: '#8B5CF6',
         permissions: [],
       },
@@ -142,7 +143,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'user',
         titleAr: 'إدارة المستخدمين والحسابات',
         titleEn: 'Users & Accounts',
-        icon: '👥',
+        icon: <DIcon name="users" />,
         color: '#0B2A4A',
         permissions: [],
       },
@@ -150,7 +151,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'report',
         titleAr: 'البلاغات والشكاوى',
         titleEn: 'Reports & Violations',
-        icon: '⚠️',
+        icon: <DIcon name="alert" />,
         color: '#EA580C',
         permissions: [],
       },
@@ -158,7 +159,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'support_ticket',
         titleAr: 'الدعم الفني وتذاكر المساعدة',
         titleEn: 'Support Tickets',
-        icon: '💬',
+        icon: <DIcon name="message" />,
         color: '#2563EB',
         permissions: [],
       },
@@ -166,7 +167,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'review',
         titleAr: 'التقييمات والمراجعات',
         titleEn: 'Reviews Moderation',
-        icon: '⭐',
+        icon: <DIcon name="star" />,
         color: '#EAB308',
         permissions: [],
       },
@@ -174,7 +175,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'dashboard',
         titleAr: 'لوحات القيادة والتحليلات',
         titleEn: 'Dashboard & Analytics',
-        icon: '📊',
+        icon: <DIcon name="chart" />,
         color: '#0D9488',
         permissions: [],
       },
@@ -182,7 +183,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'notification',
         titleAr: 'الإشعارات والتنبيهات',
         titleEn: 'Notifications System',
-        icon: '🔔',
+        icon: <DIcon name="bell" />,
         color: '#4F46E5',
         permissions: [],
       },
@@ -190,7 +191,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'role_permission',
         titleAr: 'إدارة الأدوار والصلاحيات (RBAC)',
         titleEn: 'Roles & Permissions Control',
-        icon: '🛡️',
+        icon: <DIcon name="shield" />,
         color: '#B69F77',
         permissions: [],
       },
@@ -198,7 +199,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'auth_profile',
         titleAr: 'المصادقة والملف الشخصي',
         titleEn: 'Auth & User Profiles',
-        icon: '👤',
+        icon: <DIcon name="user" />,
         color: '#64748B',
         permissions: [],
       },
@@ -206,7 +207,7 @@ export default function AdminRolesPermissionsPage() {
         id: 'other',
         titleAr: 'الميزات العامة والمفضلة',
         titleEn: 'Favorites & Other Features',
-        icon: '✨',
+        icon: <DIcon name="star" />,
         color: '#94A3B8',
         permissions: [],
       },
@@ -406,7 +407,7 @@ export default function AdminRolesPermissionsPage() {
       <div className="dary-rbac-header">
         <div className="dary-rbac-title-box">
           <div className="dary-rbac-badge">
-            <span>🛡️</span>
+            <span><DIcon name="shield" /></span>
             <span>{locale === 'ar' ? 'نظام التحكم بالوصول (RBAC)' : 'Role-Based Access Control'}</span>
           </div>
           <h1>{locale === 'ar' ? 'الأدوار والصلاحيات' : 'Roles & Permissions'}</h1>
@@ -426,7 +427,7 @@ export default function AdminRolesPermissionsPage() {
               setAssignModalMsg(null);
             }}
           >
-            <span>👤</span>
+            <span><DIcon name="user" /></span>
             <span>{locale === 'ar' ? 'إسناد دور لمستخدم' : 'Assign User Role'}</span>
           </button>
 
@@ -438,7 +439,7 @@ export default function AdminRolesPermissionsPage() {
               setCreateRoleError(null);
             }}
           >
-            <span>➕</span>
+            <span><DIcon name="plus" /></span>
             <span>{locale === 'ar' ? 'إنشاء دور جديد' : 'New System Role'}</span>
           </button>
         </div>
@@ -455,7 +456,7 @@ export default function AdminRolesPermissionsPage() {
 
       {error && (
         <div className="dary-rbac-alert dary-alert-error">
-          <span>⚠️</span>
+          <span><DIcon name="alert" /></span>
           <span>{error}</span>
           <button type="button" onClick={() => setError(null)}>✕</button>
         </div>
@@ -464,7 +465,7 @@ export default function AdminRolesPermissionsPage() {
       {/* Metrics Summary Strip */}
       <div className="dary-rbac-metrics-strip">
         <div className="dary-rbac-metric-card">
-          <div className="metric-icon" style={{ backgroundColor: 'rgba(11, 42, 74, 0.08)', color: '#0B2A4A' }}>🛡️</div>
+          <div className="metric-icon" style={{ backgroundColor: 'rgba(11, 42, 74, 0.08)', color: 'var(--navy-900)' }}><DIcon name="shield" /></div>
           <div className="metric-info">
             <span className="metric-label">{locale === 'ar' ? 'إجمالي الأدوار' : 'Total Roles'}</span>
             <span className="metric-value">{roles.length}</span>
@@ -472,7 +473,7 @@ export default function AdminRolesPermissionsPage() {
         </div>
 
         <div className="dary-rbac-metric-card">
-          <div className="metric-icon" style={{ backgroundColor: 'rgba(182, 159, 119, 0.12)', color: '#B69F77' }}>🔑</div>
+          <div className="metric-icon" style={{ backgroundColor: 'rgba(182, 159, 119, 0.12)', color: 'var(--sand-500)' }}><DIcon name="key" /></div>
           <div className="metric-info">
             <span className="metric-label">{locale === 'ar' ? 'الصلاحيات المسجلة' : 'Registered Permissions'}</span>
             <span className="metric-value">{allPermissions.length}</span>
@@ -480,20 +481,20 @@ export default function AdminRolesPermissionsPage() {
         </div>
 
         <div className="dary-rbac-metric-card">
-          <div className="metric-icon" style={{ backgroundColor: 'rgba(22, 163, 74, 0.1)', color: '#16A34A' }}>👑</div>
+          <div className="metric-icon" style={{ backgroundColor: 'rgba(22, 163, 74, 0.1)', color: 'var(--success)' }}><DIcon name="crown" /></div>
           <div className="metric-info">
             <span className="metric-label">{locale === 'ar' ? 'دور السوبر أدمن' : 'Super Admin Mode'}</span>
-            <span className="metric-value" style={{ fontSize: '1rem', color: '#16A34A' }}>
+            <span className="metric-value" style={{ fontSize: '1rem', color: 'var(--success)' }}>
               {locale === 'ar' ? 'نجمة (*) وصول شامل' : 'Wildcard (*) Full Access'}
             </span>
           </div>
         </div>
 
         <div className="dary-rbac-metric-card">
-          <div className="metric-icon" style={{ backgroundColor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}>⚡</div>
+          <div className="metric-icon" style={{ backgroundColor: 'rgba(2, 132, 199, 0.1)', color: '#0284C7' }}><DIcon name="zap" /></div>
           <div className="metric-info">
             <span className="metric-label">{locale === 'ar' ? 'الدور المختار حالياً' : 'Active Role Matrix'}</span>
-            <span className="metric-value" style={{ fontSize: '1.1rem', color: '#0B2A4A' }}>
+            <span className="metric-value" style={{ fontSize: '1.1rem', color: 'var(--navy-900)' }}>
               {selectedRole?.name || '---'}
             </span>
           </div>
@@ -526,7 +527,7 @@ export default function AdminRolesPermissionsPage() {
                   <div className="role-card-top">
                     <div className="role-title-row">
                       <span className="role-icon">
-                        {isSuper ? '👑' : r.name === 'admin' ? '🛡️' : r.name === 'owner' ? '🏠' : '🎓'}
+                        {isSuper ? '' : r.name === 'admin' ? '' : r.name === 'owner' ? '' : ''}
                       </span>
                       <strong className="role-name">{r.name}</strong>
                     </div>
@@ -568,7 +569,7 @@ export default function AdminRolesPermissionsPage() {
             {hasUnsavedChanges && (
               <div className="dary-rbac-unsaved-bar">
                 <span className="unsaved-text">
-                  ⚠️ {locale === 'ar' ? 'لديك تغييرات غير محفوظة' : 'Unsaved changes pending'}
+                  {locale === 'ar' ? 'لديك تغييرات غير محفوظة' : 'Unsaved changes pending'}
                 </span>
                 <div className="unsaved-actions">
                   <button
@@ -588,7 +589,7 @@ export default function AdminRolesPermissionsPage() {
                     {isSavingPermissions ? (
                       <span className="spinner-inline" />
                     ) : (
-                      <span>💾</span>
+                      <span></span>
                     )}
                     <span>{locale === 'ar' ? 'حفظ الصلاحيات' : 'Save Changes'}</span>
                   </button>
@@ -600,7 +601,7 @@ export default function AdminRolesPermissionsPage() {
           {/* Filters Bar: Search & Category Filter */}
           <div className="dary-rbac-filters-bar">
             <div className="search-input-wrap">
-              <span className="search-icon">🔍</span>
+              <span className="search-icon"><DIcon name="search" /></span>
               <input
                 type="text"
                 placeholder={
@@ -630,7 +631,7 @@ export default function AdminRolesPermissionsPage() {
                 <option value="all">{locale === 'ar' ? 'جميع الأقسام' : 'All Categories'}</option>
                 {categorizedPermissions.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.icon} {locale === 'ar' ? c.titleAr : c.titleEn} ({c.permissions.length})
+                    {locale === 'ar' ? c.titleAr : c.titleEn} ({c.permissions.length})
                   </option>
                 ))}
               </select>
@@ -640,7 +641,7 @@ export default function AdminRolesPermissionsPage() {
           {/* Super Admin Notice Banner */}
           {selectedRole?.name === 'super_admin' && (
             <div className="dary-rbac-super-notice">
-              <div className="notice-icon">👑</div>
+              <div className="notice-icon"><DIcon name="crown" /></div>
               <div className="notice-content">
                 <h4>{locale === 'ar' ? 'صلاحيات المدير العام كاملة وغير مقيدة' : 'Unrestricted Super Admin Privileges'}</h4>
                 <p>
@@ -660,7 +661,7 @@ export default function AdminRolesPermissionsPage() {
             </div>
           ) : filteredCategoryGroups.length === 0 ? (
             <div className="dary-rbac-empty-state">
-              <span className="empty-icon">🔍</span>
+              <span className="empty-icon"><DIcon name="search" /></span>
               <h3>{locale === 'ar' ? 'لا توجد صلاحيات مطابقة' : 'No matching permissions found'}</h3>
               <p>{locale === 'ar' ? 'جرب البحث بكلمة مختلفة أو مسح حقول الفلترة.' : 'Try another query or reset filters.'}</p>
             </div>
@@ -756,7 +757,7 @@ export default function AdminRolesPermissionsPage() {
             <form onSubmit={handleCreateRole}>
               <div className="modal-body">
                 {createRoleError && (
-                  <div className="modal-error-banner">⚠️ {createRoleError}</div>
+                  <div className="modal-error-banner">{createRoleError}</div>
                 )}
 
                 <div className="form-group">
@@ -834,7 +835,7 @@ export default function AdminRolesPermissionsPage() {
               <div className="modal-body">
                 {assignModalMsg && (
                   <div className={`modal-banner ${assignModalMsg.type === 'success' ? 'success' : 'error'}`}>
-                    {assignModalMsg.type === 'success' ? '✓' : '⚠️'} {assignModalMsg.text}
+                    {assignModalMsg.type === 'success' ? '✓' : ''} {assignModalMsg.text}
                   </div>
                 )}
 
@@ -870,7 +871,7 @@ export default function AdminRolesPermissionsPage() {
 
                 {assignRoleName === 'owner' && (
                   <div className="wallet-notice-card">
-                    <span>💡</span>
+                    <span><DIcon name="bulb" /></span>
                     <span>
                       {locale === 'ar'
                         ? 'ملاحظة: عند تعيين دور (owner) سيقوم النظام تلقائياً بإنشاء محفظة مالية للمستخدم إذا لم تكن موجودة.'

@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { ReviewService } from '../../services/reviewService';
@@ -181,21 +182,21 @@ export default function AdminReviewsPage() {
     const s = (status || '').toUpperCase();
     if (s === 'APPROVED') {
       return (
-        <span className="dary-badge dary-badge-closed" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
+        <span className="dary-badge dary-badge-closed" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
           ✓ {locale === 'ar' ? 'معتمد' : 'Approved'}
         </span>
       );
     }
     if (s === 'PENDING') {
       return (
-        <span className="dary-badge dary-badge-pending" style={{ backgroundColor: '#FEF9C3', color: '#A16207' }}>
-          ⏳ {locale === 'ar' ? 'قيد المراجعة' : 'Pending'}
+        <span className="dary-badge dary-badge-pending" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+          {locale === 'ar' ? 'قيد المراجعة' : 'Pending'}
         </span>
       );
     }
     if (s === 'REJECTED') {
       return (
-        <span className="dary-badge dary-badge-cancelled" style={{ backgroundColor: '#FEE2E2', color: '#DC2626' }}>
+        <span className="dary-badge dary-badge-cancelled" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}>
           ✕ {locale === 'ar' ? 'مرفوض' : 'Rejected'}
         </span>
       );
@@ -209,7 +210,7 @@ export default function AdminReviewsPage() {
       <div className="dary-welcome-card" style={{ marginBottom: '1.5rem' }}>
         <div>
           <h1 className="dary-welcome-title">
-            {locale === 'ar' ? 'إدارة التقييمات والمراجعات ⭐' : 'Reviews & Ratings Moderation ⭐'}
+            {locale === 'ar' ? 'إدارة التقييمات والمراجعات ' : 'Reviews & Ratings Moderation '}
           </h1>
           <p className="dary-welcome-subtitle">
             {locale === 'ar'
@@ -226,9 +227,9 @@ export default function AdminReviewsPage() {
             padding: '1rem 1.25rem',
             borderRadius: '12px',
             marginBottom: '1.25rem',
-            backgroundColor: actionMessage.type === 'success' ? '#F0FDF4' : '#FEF2F2',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
             border: `1px solid ${actionMessage.type === 'success' ? '#BBF7D0' : '#FECACA'}`,
-            color: actionMessage.type === 'success' ? '#166534' : '#991B1B',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             fontWeight: 700,
             fontSize: '0.9rem',
             display: 'flex',
@@ -236,7 +237,7 @@ export default function AdminReviewsPage() {
             gap: '0.5rem',
           }}
         >
-          <span>{actionMessage.type === 'success' ? '✓' : '⚠️'}</span>
+          <span>{actionMessage.type === 'success' ? '✓' : ''}</span>
           <span>{actionMessage.text}</span>
         </div>
       )}
@@ -262,7 +263,7 @@ export default function AdminReviewsPage() {
               transition: 'all 0.2s ease',
             }}
           >
-            ⏳ {locale === 'ar' ? 'المراجعات المعلقة بانتظار الاعتماد' : 'Pending Reviews'}
+            {locale === 'ar' ? 'المراجعات المعلقة بانتظار الاعتماد' : 'Pending Reviews'}
           </button>
 
           <button
@@ -283,7 +284,7 @@ export default function AdminReviewsPage() {
               transition: 'all 0.2s ease',
             }}
           >
-            📋 {locale === 'ar' ? 'كافة المراجعات' : 'All Reviews'}
+            {locale === 'ar' ? 'كافة المراجعات' : 'All Reviews'}
           </button>
         </div>
       </div>
@@ -296,8 +297,8 @@ export default function AdminReviewsPage() {
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 margin: '0 auto 1rem',
                 animation: 'spin 0.8s linear infinite',
@@ -310,12 +311,12 @@ export default function AdminReviewsPage() {
         ) : error ? (
           <div className="dary-error-state" style={{ maxWidth: '650px', margin: '2rem auto', padding: '2rem' }}>
             <p className="dary-error-title" style={{ fontSize: '1.15rem' }}>{locale === 'ar' ? 'خطأ في جلب التقييمات من الخادم' : 'Error Fetching Reviews'}</p>
-            <p className="dary-error-desc" style={{ direction: 'ltr', fontFamily: 'monospace', backgroundColor: '#FEF2F2', padding: '0.6rem 1rem', borderRadius: '6px', border: '1px solid #FCA5A5' }}>
+            <p className="dary-error-desc" style={{ direction: 'ltr', fontFamily: 'monospace', backgroundColor: 'var(--danger-bg)', padding: '0.6rem 1rem', borderRadius: '6px', border: '1px solid #FCA5A5' }}>
               {error}
             </p>
             {error.includes('Cannot set property query') && (
-              <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '8px', textAlign: locale === 'ar' ? 'right' : 'left', fontSize: '0.88rem', color: '#1E40AF', lineHeight: '1.6' }}>
-                <strong>💡 {locale === 'ar' ? 'حل المشكلة في الباك إند (Backend):' : 'Fix in Backend:'}</strong>
+              <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: 'var(--navy-50)', border: '1px solid var(--navy-100)', borderRadius: '8px', textAlign: locale === 'ar' ? 'right' : 'left', fontSize: '0.88rem', color: 'var(--navy-700)', lineHeight: '1.6' }}>
+                <strong>{locale === 'ar' ? 'حل المشكلة في الباك إند (Backend):' : 'Fix in Backend:'}</strong>
                 <p style={{ margin: '0.5rem 0' }}>
                   {locale === 'ar'
                     ? 'في ملف ValidateMiddleware.js استبدل req[source] = data بسطر Object.defineProperty للسماح بتعيين query في Express.'
@@ -329,7 +330,7 @@ export default function AdminReviewsPage() {
           </div>
         ) : reviews.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">⭐</div>
+            <div className="dary-empty-icon"><DIcon name="star" /></div>
             <h4 className="dary-empty-title">
               {activeTab === 'PENDING'
                 ? locale === 'ar'
@@ -385,7 +386,7 @@ export default function AdminReviewsPage() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
                         <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--dary-navy)', fontWeight: 700 }}>
-                          🏢 {propertyTitle}
+                          {propertyTitle}
                         </h3>
                         {getStatusBadge(rev.status)}
                       </div>
@@ -397,7 +398,7 @@ export default function AdminReviewsPage() {
                     </div>
 
                     <div style={{ fontSize: '0.8rem', color: 'var(--dary-muted)' }}>
-                      {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : ''}
+                      {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : ''}
                     </div>
                   </div>
 
@@ -408,7 +409,7 @@ export default function AdminReviewsPage() {
                       flexWrap: 'wrap',
                       gap: '1.5rem',
                       padding: '0.75rem 1rem',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                       borderRadius: '10px',
                     }}
                   >
@@ -439,7 +440,7 @@ export default function AdminReviewsPage() {
                       style={{
                         padding: '0.85rem 1rem',
                         backgroundColor: '#FFFFFF',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--navy-100)',
                         borderRadius: '10px',
                         fontSize: '0.9rem',
                         lineHeight: 1.6,
@@ -481,8 +482,8 @@ export default function AdminReviewsPage() {
                             padding: '0.5rem 1.15rem',
                             borderRadius: '8px',
                             border: 'none',
-                            backgroundColor: '#FEE2E2',
-                            color: '#DC2626',
+                            backgroundColor: 'var(--danger-bg)',
+                            color: 'var(--danger)',
                             fontWeight: 700,
                             fontSize: '0.85rem',
                             cursor: actionLoadingId === rev.id ? 'not-allowed' : 'pointer',
@@ -499,7 +500,7 @@ export default function AdminReviewsPage() {
                             padding: '0.5rem 1.25rem',
                             borderRadius: '8px',
                             border: 'none',
-                            backgroundColor: '#16A34A',
+                            backgroundColor: 'var(--success)',
                             color: '#FFFFFF',
                             fontWeight: 700,
                             fontSize: '0.85rem',
@@ -523,8 +524,8 @@ export default function AdminReviewsPage() {
                             padding: '0.5rem 1.15rem',
                             borderRadius: '8px',
                             border: '1px solid #FECACA',
-                            backgroundColor: '#FEF2F2',
-                            color: '#DC2626',
+                            backgroundColor: 'var(--danger-bg)',
+                            color: 'var(--danger)',
                             fontWeight: 700,
                             fontSize: '0.85rem',
                             cursor: actionLoadingId === rev.id ? 'not-allowed' : 'pointer',
@@ -545,8 +546,8 @@ export default function AdminReviewsPage() {
                             padding: '0.5rem 1.25rem',
                             borderRadius: '8px',
                             border: '1px solid #F59E0B',
-                            backgroundColor: '#FFFBEB',
-                            color: '#B45309',
+                            backgroundColor: 'var(--warning-bg)',
+                            color: 'var(--warning)',
                             fontWeight: 700,
                             fontSize: '0.85rem',
                             cursor: actionLoadingId === rev.id ? 'not-allowed' : 'pointer',
@@ -572,9 +573,9 @@ export default function AdminReviewsPage() {
                           style={{
                             padding: '0.5rem 1.15rem',
                             borderRadius: '8px',
-                            border: '1px solid #E2E8F0',
-                            backgroundColor: '#F8FAFC',
-                            color: '#475569',
+                            border: '1px solid var(--navy-100)',
+                            backgroundColor: 'var(--surface-alt)',
+                            color: 'var(--ink-muted)',
                             fontWeight: 700,
                             fontSize: '0.85rem',
                             cursor: actionLoadingId === rev.id ? 'not-allowed' : 'pointer',
@@ -594,7 +595,7 @@ export default function AdminReviewsPage() {
                             padding: '0.5rem 1.25rem',
                             borderRadius: '8px',
                             border: 'none',
-                            backgroundColor: '#16A34A',
+                            backgroundColor: 'var(--success)',
                             color: '#FFFFFF',
                             fontWeight: 700,
                             fontSize: '0.85rem',
@@ -626,7 +627,7 @@ export default function AdminReviewsPage() {
               hasNextPage={hasNextPage}
               hasPrevPage={hasPrevPage}
               loading={loading}
-              style={{ marginTop: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}
+              style={{ marginTop: '1.5rem', borderRadius: '12px', border: '1px solid var(--navy-100)' }}
             />
           </div>
         )}

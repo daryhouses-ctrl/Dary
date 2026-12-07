@@ -90,7 +90,7 @@ export default function FeaturedProperties() {
           <div className="featured-carousel" aria-busy="true">
             {[1, 2, 3].map((n) => (
               <div key={n} className="featured-carousel-item">
-                <div style={{ height: '340px', borderRadius: '16px', background: 'linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%)', backgroundSize: '200% 100%', animation: 'shimmer 1.4s infinite' }} />
+                <div style={{ height: '340px', borderRadius: '16px', background: 'linear-gradient(90deg, var(--surface-alt) 25%, var(--navy-100) 50%, var(--surface-alt) 75%)', backgroundSize: '200% 100%', animation: 'shimmer 1.4s infinite' }} />
               </div>
             ))}
           </div>

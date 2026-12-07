@@ -4,25 +4,25 @@
    ========================================================================== */
 
 :root {
-  --dary-navy: #0B2A4A;
-  --dary-navy-light: #163B5C;
+  --dary-navy: var(--navy-900);
+  --dary-navy-light: var(--navy-700);
   --dary-navy-hover: #123352;
-  --dary-navy-subtle: #EEF3F8;
-  --dary-gold: #B69F77;
+  --dary-navy-subtle: var(--navy-50);
+  --dary-gold: var(--sand-500);
   --dary-gold-subtle: #FDF9F2;
   --dary-white: #FFFFFF;
-  --dary-bg: #F7F8FA;
-  --dary-text: #263445;
-  --dary-muted: #718096;
-  --dary-border: #E2E8F0;
-  --dary-border-focus: #CBD5E1;
+  --dary-bg: var(--surface-alt);
+  --dary-text: var(--ink);
+  --dary-muted: var(--ink-muted);
+  --dary-border: var(--navy-100);
+  --dary-border-focus: var(--navy-100);
   --dary-card-bg: #FFFFFF;
 }
 
 /* Page Root Scoped Variables */
 .property-details-main {
-  --color-blue: #0B2A4A; /* Force legacy blue references to DARY Navy */
-  --color-navy: #0B2A4A;
+  --color-blue: var(--navy-900); /* Force legacy blue references to DARY Navy */
+  --color-navy: var(--navy-900);
   padding-top: 6.25rem;
   padding-bottom: 5rem;
   min-height: 85vh;
@@ -65,7 +65,7 @@
 }
 
 .property-breadcrumbs-sep {
-  color: #CBD5E1;
+  color: var(--navy-100);
   font-size: 0.75rem;
   user-select: none;
 }
@@ -106,30 +106,30 @@
 
 .property-badge--verified,
 .property-badge-verified {
-  background-color: #DCFCE7;
-  color: #15803D;
+  background-color: var(--success-bg);
+  color: var(--success);
   border: 1px solid #BBF7D0;
 }
 
 .property-badge--pending,
 .property-badge-pending {
-  background-color: #FEF3C7;
-  color: #D97706;
+  background-color: var(--warning-bg);
+  color: var(--warning);
   border: 1px solid #FDE68A;
 }
 
 .property-badge--luxury,
 .property-badge-luxury {
-  background-color: #FEF9C3;
+  background-color: var(--warning-bg);
   color: #854D0E;
   border: 1px solid #FEF08A;
 }
 
 .property-badge--standard,
 .property-badge-standard {
-  background-color: #F1F5F9;
+  background-color: var(--surface-alt);
   color: var(--dary-navy);
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--navy-100);
 }
 
 .property-badge--gender,
@@ -141,22 +141,22 @@
 
 .property-badge--student,
 .property-badge-student {
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   color: var(--dary-navy);
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--navy-100);
 }
 
 .property-badge--vacant,
 .property-badge-vacant {
-  background-color: #DCFCE7;
-  color: #15803D;
+  background-color: var(--success-bg);
+  color: var(--success);
   border: 1px solid #BBF7D0;
 }
 
 .property-badge--booked,
 .property-badge-booked {
-  background-color: #FEE2E2;
-  color: #991B1B;
+  background-color: var(--danger-bg);
+  color: var(--danger);
   border: 1px solid #FECACA;
 }
 
@@ -208,6 +208,8 @@
 
 .property-gallery-viewport {
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -232,7 +234,7 @@
 }
 
 .property-gallery-thumbs-strip::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
+  background-color: var(--navy-100);
   border-radius: 4px;
 }
 
@@ -311,7 +313,7 @@
   color: var(--dary-muted);
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid var(--surface-alt);
 }
 
 /* ── Generic Section Card Style (Clean, Minimal, Professional) ──────────── */
@@ -344,7 +346,7 @@
 .property-spec-tile {
   padding: 0.95rem 1rem;
   border-radius: 12px;
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   border: 1px solid var(--dary-border);
   display: flex;
   flex-direction: column;
@@ -418,7 +420,7 @@
   gap: 0.55rem;
   padding: 0.7rem 0.85rem;
   border-radius: 10px;
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   border: 1px solid var(--dary-border);
   font-size: 0.88rem;
   font-weight: 600;
@@ -447,7 +449,7 @@
 
 /* ── 10. Approximate Location & Map (Section 10) ─────────────────────────── */
 .property-location-box {
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   border: 1px solid var(--dary-border);
   border-radius: 16px;
   padding: 1.15rem 1.25rem;
@@ -494,7 +496,7 @@
 }
 
 .property-primary-btn:disabled {
-  background-color: #94A3B8;
+  background-color: var(--line-strong);
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -517,7 +519,7 @@
 }
 
 .property-secondary-btn:hover {
-  background-color: #F8FAFC;
+  background-color: var(--surface-alt);
   border-color: var(--dary-navy);
 }
 
@@ -617,7 +619,7 @@
   }
 
   .property-mobile-deposit-pill {
-    background: #F8FAFC;
+    background: var(--surface-alt);
     border: 1px solid var(--dary-border);
     border-radius: 999px;
     padding: 0.35rem 0.85rem;
@@ -628,6 +630,36 @@
 
   .property-specs-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Primary booking button in the mobile price card (brand: navy) */
+  .property-mobile-book-btn {
+    width: 100%;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background-color: var(--navy-900);
+    color: var(--surface);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .property-mobile-book-btn:hover {
+    background-color: var(--navy-700);
+  }
+
+  .property-mobile-booked-banner {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    text-align: center;
   }
 }
 
@@ -694,6 +726,26 @@
     gap: 1rem;
   }
 
+  /* The bar itself is the fixed container; the markup puts its content in an inner wrapper */
+  .property-mobile-bottom-bar {
+    display: block;
+  }
+
+  .property-mobile-bottom-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .property-mobile-bottom-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .property-mobile-bottom-val,
   .property-mobile-bottom-price-val {
     font-size: 1.35rem;
     font-weight: 900;
@@ -701,12 +753,27 @@
     line-height: 1;
   }
 
+  .property-mobile-bottom-period,
   .property-mobile-bottom-price-sub {
     font-size: 0.75rem;
     color: var(--dary-muted);
     font-weight: 600;
   }
 
+  .property-mobile-bottom-booked {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 10px;
+    background-color: var(--danger-bg);
+    color: var(--danger);
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .property-mobile-bottom-cta,
   .property-mobile-bottom-btn {
     min-height: 44px;
     padding: 0 1.5rem;
@@ -798,4 +865,28 @@
   .property-mobile-price-value {
     font-size: 1.55rem;
   }
+}
+
+/* Class names used by the page markup (aliases of the rules above) */
+.property-breadcrumb-link { color: var(--dary-muted); text-decoration: none; font-weight: 500; }
+.property-breadcrumb-link:hover { color: var(--dary-navy); }
+.property-breadcrumb-sep { color: var(--line-strong); font-size: 0.75rem; user-select: none; }
+.property-breadcrumb-current { color: var(--dary-navy); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+
+.property-spec-item {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--dary-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-sizing: border-box;
+}
+.property-spec-val { font-size: 0.95rem; font-weight: 800; color: var(--dary-navy); }
+
+.property-pricing-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
 }

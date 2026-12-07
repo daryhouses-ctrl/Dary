@@ -280,7 +280,7 @@ export default function VerifyOtpPage() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#2F6BFF',
+                      color: 'var(--navy-900)',
                       fontSize: '0.8rem',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -374,11 +374,11 @@ export default function VerifyOtpPage() {
                 padding: '1rem',
                 borderRadius: '14px',
                 backgroundColor: '#FAFBFC',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--navy-100)',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '0.45rem' }}>
+              <div style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', marginBottom: '0.45rem' }}>
                 {locale === 'ar' ? 'لم تستلم رمز التحقق؟' : "Didn't receive the code?"}
               </div>
 
@@ -389,7 +389,7 @@ export default function VerifyOtpPage() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: resendCooldown > 0 ? '#94A3B8' : '#2F6BFF',
+                  color: resendCooldown > 0 ? 'var(--line-strong)' : 'var(--navy-900)',
                   fontWeight: 700,
                   fontSize: '0.9rem',
                   cursor: resendCooldown > 0 || isResending ? 'not-allowed' : 'pointer',

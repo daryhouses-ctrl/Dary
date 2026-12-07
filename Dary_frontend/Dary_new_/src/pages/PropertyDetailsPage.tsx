@@ -1,3 +1,4 @@
+import { formatCount } from '../utils/i18n';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useLocale } from '../utils/LocaleContext';
@@ -82,7 +83,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const year = parseInt(mmYyyy[2], 10);
       if (month >= 1 && month <= 12) {
         const d = new Date(year, month - 1, 1);
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'long',
         });
@@ -96,7 +97,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const month = parseInt(yyyyMm[2], 10);
       if (month >= 1 && month <= 12) {
         const d = new Date(year, month - 1, 1);
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'long',
         });
@@ -111,7 +112,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const year = parseInt(ddMmYyyy[3], 10);
       const d = new Date(year, month - 1, day);
       if (!isNaN(d.getTime())) {
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -121,7 +122,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
 
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return String(dateStr);
-    return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+    return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -144,47 +145,47 @@ export function getBookingStatusBadge(status?: string, loc: 'ar' | 'en' = 'ar') 
   if (s === 'CLOSED' || s === 'APPROVED' || s === 'ACTIVE') {
     return {
       text: loc === 'ar' ? '🏁 تم الانتهاء والتعاقد' : '🏁 Completed & Contracted',
-      bg: '#DCFCE7',
-      color: '#15803D',
+      bg: 'var(--success-bg)',
+      color: 'var(--success)',
       icon: '🏁',
     };
   }
   if (s === 'PENDING') {
     return {
       text: loc === 'ar' ? 'قيد الانتظار' : 'Pending Review',
-      bg: '#FEF3C7',
-      color: '#B45309',
+      bg: 'var(--warning-bg)',
+      color: 'var(--warning)',
       icon: '⏳',
     };
   }
   if (s === 'CONTACTED') {
     return {
       text: loc === 'ar' ? '📞 تم التواصل' : '📞 Contacted',
-      bg: '#DBEAFE',
-      color: '#1D4ED8',
+      bg: 'var(--navy-50)',
+      color: 'var(--navy-700)',
       icon: '📞',
     };
   }
   if (s === 'CANCELLED' || s === 'REJECTED') {
     return {
       text: loc === 'ar' ? 'ملغي' : 'Cancelled',
-      bg: '#FEE2E2',
-      color: '#B91C1C',
+      bg: 'var(--danger-bg)',
+      color: 'var(--danger)',
       icon: '✕',
     };
   }
   if (s === 'EXPIRED') {
     return {
       text: loc === 'ar' ? 'منتهي' : 'Expired',
-      bg: '#F1F5F9',
-      color: '#64748B',
+      bg: 'var(--surface-alt)',
+      color: 'var(--ink-muted)',
       icon: '📁',
     };
   }
   return {
     text: status || (loc === 'ar' ? 'مسجل' : 'Registered'),
-    bg: '#F1F5F9',
-    color: '#475569',
+    bg: 'var(--surface-alt)',
+    color: 'var(--ink-muted)',
     icon: '📋',
   };
 }
@@ -334,7 +335,7 @@ export function getRoomOccupancyInfo(
         rangeDisplay,
         vacatingDate: formattedUntil,
         badgeType: 'occupied',
-        badgeText: loc === 'ar' ? `🔒 محجوزة حتى ${formattedUntil}` : `🔒 Booked until ${formattedUntil}`,
+        badgeText: loc === 'ar' ? `محجوزة حتى ${formattedUntil}` : `Booked until ${formattedUntil}`,
         subNote:
           loc === 'ar'
             ? `ستكون الغرفة متاحة للشغور والحجز بدءاً من ${formattedUntil}`
@@ -361,7 +362,7 @@ export function getRoomOccupancyInfo(
       isPartiallyBooked: false,
       isAvailable: false,
       badgeType: 'occupied',
-      badgeText: loc === 'ar' ? '🔒 ممتلئة بالكامل حالياً' : '🔒 Currently Fully Booked',
+      badgeText: loc === 'ar' ? 'ممتلئة بالكامل حالياً' : 'Currently Fully Booked',
       subNote:
         loc === 'ar'
           ? `متوقع الشغور مع ${estimatedAcademicEnd}`
@@ -396,8 +397,8 @@ export function getRoomOccupancyInfo(
         badgeType: 'partial',
         badgeText:
           loc === 'ar'
-            ? `⚠️ متاح ${availableBeds} من ${totalBeds} أسرّة`
-            : `⚠️ ${availableBeds} of ${totalBeds} beds available`,
+            ? `${availableBeds} من ${totalBeds} أسرّة متاحة`
+            : `${availableBeds} of ${totalBeds} beds available`,
         subNote:
           loc === 'ar'
             ? `السرير الآخر محجوز حتى ${formattedUntil}`
@@ -425,8 +426,8 @@ export function getRoomOccupancyInfo(
       badgeType: 'partial',
       badgeText:
         loc === 'ar'
-          ? `⚠️ متاح ${availableBeds} من ${totalBeds} أسرّة`
-          : `⚠️ ${availableBeds} of ${totalBeds} beds available`,
+          ? `${availableBeds} من ${totalBeds} أسرّة متاحة`
+          : `${availableBeds} of ${totalBeds} beds available`,
       subNote:
         loc === 'ar'
           ? `السرير المحجوز سيفضى مع ${estimatedAcademicEnd}`
@@ -449,7 +450,7 @@ export function getRoomOccupancyInfo(
       isAvailable: true,
       availableFrom: fromDate,
       badgeType: 'upcoming',
-      badgeText: loc === 'ar' ? `📅 متاحة بدءاً من ${formattedFrom}` : `📅 Available from ${formattedFrom}`,
+      badgeText: loc === 'ar' ? `متاحة بدءاً من ${formattedFrom}` : `Available from ${formattedFrom}`,
       subNote:
         loc === 'ar'
           ? `يمكنك تقديم طلب حجز للفترة التي تبدأ من ${formattedFrom}`
@@ -472,8 +473,8 @@ export function getRoomOccupancyInfo(
     badgeType: 'available',
     badgeText:
       loc === 'ar'
-        ? `✓ شاغرة (${availableBeds} من ${totalBeds} متاح)`
-        : `✓ Vacant (${availableBeds} of ${totalBeds} available)`,
+        ? `متاحة (${availableBeds} من ${totalBeds} أسرّة)`
+        : `Available (${availableBeds} of ${totalBeds} beds)`,
     subNote:
       loc === 'ar'
         ? 'شاغرة وجاهزة للحجز الفوري'
@@ -521,7 +522,7 @@ export default function PropertyDetailsPage() {
   // Gallery state
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [imageFitMode, setImageFitMode] = useState<'contain' | 'cover'>('contain');
+  const [imageFitMode] = useState<'contain' | 'cover'>('contain');
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
 
@@ -1124,16 +1125,16 @@ export default function PropertyDetailsPage() {
     return (
       <main className="page" style={{ paddingTop: '7rem', minHeight: '80vh' }}>
         <div className="container" style={{ maxWidth: '860px' }}>
-          <div style={{ height: '380px', borderRadius: '20px', background: '#F1F5F9', marginBottom: '2rem', animation: 'shimmer 1.4s infinite' }} />
-          <div style={{ height: '28px', width: '60%', borderRadius: '8px', background: '#F1F5F9', marginBottom: '1rem', animation: 'shimmer 1.4s infinite' }} />
-          <div style={{ height: '18px', width: '40%', borderRadius: '8px', background: '#F1F5F9', marginBottom: '0.5rem', animation: 'shimmer 1.4s infinite' }} />
-          <div style={{ height: '18px', width: '30%', borderRadius: '8px', background: '#F1F5F9', marginBottom: '2rem', animation: 'shimmer 1.4s infinite' }} />
+          <div style={{ height: '380px', borderRadius: '20px', background: 'var(--surface-alt)', marginBottom: '2rem', animation: 'shimmer 1.4s infinite' }} />
+          <div style={{ height: '28px', width: '60%', borderRadius: '8px', background: 'var(--surface-alt)', marginBottom: '1rem', animation: 'shimmer 1.4s infinite' }} />
+          <div style={{ height: '18px', width: '40%', borderRadius: '8px', background: 'var(--surface-alt)', marginBottom: '0.5rem', animation: 'shimmer 1.4s infinite' }} />
+          <div style={{ height: '18px', width: '30%', borderRadius: '8px', background: 'var(--surface-alt)', marginBottom: '2rem', animation: 'shimmer 1.4s infinite' }} />
 
           {isSlowLoading && (
             <div
               style={{
-                backgroundColor: '#EFF6FF',
-                border: '1px solid #BFDBFE',
+                backgroundColor: 'var(--navy-50)',
+                border: '1px solid var(--navy-100)',
                 borderRadius: '16px',
                 padding: '1.25rem',
                 textAlign: 'center',
@@ -1167,7 +1168,7 @@ export default function PropertyDetailsPage() {
                   style={{
                     padding: '0.5rem 1.25rem',
                     borderRadius: '999px',
-                    background: '#F1F5F9',
+                    background: 'var(--surface-alt)',
                     color: 'var(--color-navy)',
                     fontWeight: 600,
                     fontSize: '0.85rem',
@@ -1210,7 +1211,7 @@ export default function PropertyDetailsPage() {
             </button>
             <Link
               to="/properties"
-              style={{ padding: '0.65rem 1.4rem', borderRadius: '999px', background: '#F1F5F9', color: 'var(--color-navy)', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'none' }}
+              style={{ padding: '0.65rem 1.4rem', borderRadius: '999px', background: 'var(--surface-alt)', color: 'var(--color-navy)', fontWeight: 600, fontSize: '0.9rem', textDecoration: 'none' }}
             >
               {locale === 'ar' ? 'تصفح العقارات' : 'Browse Properties'}
             </Link>
@@ -1223,6 +1224,7 @@ export default function PropertyDetailsPage() {
   // Safety guard for TypeScript
   if (!property) return null;
 
+  const currencyLabel = (property?.currency || 'EGP') === 'EGP' ? (locale === 'ar' ? 'ج.م' : 'EGP') : property?.currency;
   const displayTitle =
     typeof property.title === 'string'
       ? property.title
@@ -1296,42 +1298,36 @@ export default function PropertyDetailsPage() {
         {/* ── Section 2: Property Header (Badges, Title, Location) ───────── */}
         <div className="property-header-block">
           <div className="property-badges-row">
-            {property.status && (
-              <span className={`property-badge ${property.status === 'APPROVED' ? 'property-badge-verified' : 'property-badge-pending'}`}>
-                {property.status === 'APPROVED'
-                  ? (locale === 'ar' ? '✓ معتمد وموثق من داري' : '✓ Verified Listing')
-                  : property.status === 'PENDING'
-                  ? (locale === 'ar' ? 'قيد مراجعة الإدارة' : 'Pending Review')
-                  : property.status}
+            {property.status === 'APPROVED' ? (
+              <span className="property-badge property-badge-verified">
+                {locale === 'ar' ? '✓ موثّق من داري' : '✓ Verified by Dary'}
               </span>
-            )}
-
-            <span className={`property-badge ${property.propertyClass === 'LUXURY' ? 'property-badge-luxury' : 'property-badge-standard'}`}>
-              {property.propertyClass === 'LUXURY'
-                ? (locale === 'ar' ? '★ فئة فاخرة (Luxury)' : '★ Luxury Class')
-                : (locale === 'ar' ? 'فئة اقتصادية قياسية' : 'Standard Class')}
-            </span>
+            ) : property.status === 'PENDING' ? (
+              <span className="property-badge property-badge-pending">
+                {locale === 'ar' ? 'قيد المراجعة' : 'Pending review'}
+              </span>
+            ) : null}
 
             <span className="property-badge property-badge-gender">
               {property.genderAllowed === 'female_only'
-                ? (locale === 'ar' ? 'سكن طالبات (إناث فقط)' : 'Female Only')
+                ? (locale === 'ar' ? 'طالبات فقط' : 'Female only')
                 : property.genderAllowed === 'male_only'
-                ? (locale === 'ar' ? 'سكن طلاب (شباب فقط)' : 'Male Only')
-                : (locale === 'ar' ? 'متاح للجميع' : 'Open to All')}
+                ? (locale === 'ar' ? 'طلاب فقط' : 'Male only')
+                : (locale === 'ar' ? 'للجميع' : 'Open to all')}
             </span>
 
-            {property.targetTenantType === 'STUDENT' && (
-              <span className="property-badge property-badge-student">
-                {locale === 'ar' ? 'مخصص للطلاب والدارسين' : 'Students Only'}
+            {property.propertyClass === 'LUXURY' && (
+              <span className="property-badge property-badge-luxury">
+                {locale === 'ar' ? '★ فاخر' : '★ Luxury'}
               </span>
             )}
 
             <span className={`property-badge ${isFullyBooked ? 'property-badge-booked' : 'property-badge-vacant'}`}>
               {isFullyBooked
                 ? (locale === 'ar'
-                    ? (earliestVacancyDate ? `ممتلئ بالكامل (شاغر ${formatOccupancyDate(earliestVacancyDate, locale)})` : 'ممتلئ بالكامل حالياً')
-                    : (earliestVacancyDate ? `Fully Booked (${formatOccupancyDate(earliestVacancyDate, locale)})` : 'Fully Booked'))
-                : (locale === 'ar' ? '✓ تتوفر أسرّة شاغرة للحجز الفوري' : '✓ Vacant Beds Available Now')}
+                    ? (earliestVacancyDate ? `محجوز حتى ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'محجوز بالكامل')
+                    : (earliestVacancyDate ? `Booked until ${formatOccupancyDate(earliestVacancyDate, locale)}` : 'Fully booked'))
+                : (locale === 'ar' ? 'متاح' : 'Available')}
             </span>
           </div>
 
@@ -1460,22 +1456,6 @@ export default function PropertyDetailsPage() {
                 <span>{activeImageIndex + 1} / {allImages.length}</span>
               </span>
 
-              {getCategoryLabel(currentImage.category) && (
-                <span
-                  style={{
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    backdropFilter: 'blur(8px)',
-                    color: 'var(--color-navy)',
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '999px',
-                    fontSize: '0.8rem',
-                    fontWeight: 800,
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                  }}
-                >
-                  {getCategoryLabel(currentImage.category)}
-                </span>
-              )}
             </div>
 
             {/* Top-end: Fit Mode Toggle, Zoom, Favorite Buttons */}
@@ -1491,40 +1471,6 @@ export default function PropertyDetailsPage() {
                 pointerEvents: 'auto',
               }}
             >
-              {/* Fit Mode Toggle Button */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setImageFitMode((prev) => (prev === 'contain' ? 'cover' : 'contain'));
-                }}
-                title={
-                  imageFitMode === 'contain'
-                    ? (locale === 'ar' ? 'تكبير لملء الإطار بالكامل' : 'Cover frame')
-                    : (locale === 'ar' ? 'إظهار الصورة كاملة بدون قص' : 'Fit full uncropped image')
-                }
-                style={{
-                  minHeight: '44px',
-                  padding: '0 0.85rem',
-                  borderRadius: '999px',
-                  background: 'rgba(255, 255, 255, 0.92)',
-                  backdropFilter: 'blur(8px)',
-                  border: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  cursor: 'pointer',
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  color: 'var(--color-navy)',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.2)',
-                  transition: 'transform 0.15s ease',
-                }}
-              >
-                <span>{imageFitMode === 'contain' ? '⤢' : '⤡'}</span>
-                <span>{imageFitMode === 'contain' ? (locale === 'ar' ? 'الصورة كاملة' : 'Full') : (locale === 'ar' ? 'ملء الإطار' : 'Cover')}</span>
-              </button>
-
               {/* Fullscreen Lightbox Button */}
               <button
                 type="button"
@@ -1586,7 +1532,7 @@ export default function PropertyDetailsPage() {
                     opacity: favLoading ? 0.6 : 1,
                   }}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? '#EF4444' : 'none'} stroke={isFavorite ? '#EF4444' : '#0B2A4A'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? 'var(--danger)' : 'none'} stroke={isFavorite ? 'var(--danger)' : 'var(--navy-900)'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                 </button>
@@ -1728,7 +1674,7 @@ export default function PropertyDetailsPage() {
                         flexShrink: 0,
                         borderRadius: '14px',
                         overflow: 'hidden',
-                        border: isSelected ? '3px solid var(--dary-gold)' : '2px solid #E2E8F0',
+                        border: isSelected ? '3px solid var(--dary-gold)' : '2px solid var(--navy-100)',
                         opacity: isSelected ? 1 : 0.65,
                         transform: isSelected ? 'scale(1.04)' : 'scale(1)',
                         transition: 'all 0.2s ease',
@@ -1768,10 +1714,6 @@ export default function PropertyDetailsPage() {
                   );
                 })}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.4rem', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
-                <span>{locale === 'ar' ? 'يمكنك التمرير أو استخدام أسهم لوحة المفاتيح للتنقل بين الصور' : 'Swipe, click thumbnails, or use arrow keys to browse photos'}</span>
-                <span>{allImages.length} {locale === 'ar' ? 'صور متوفرة' : 'photos available'}</span>
-              </div>
             </div>
           )}
         </div>
@@ -1785,25 +1727,25 @@ export default function PropertyDetailsPage() {
               <div className="property-mobile-price-row">
                 <div>
                   <div className="property-mobile-price-label">
-                    {locale === 'ar' ? 'السعر الشهري' : 'Monthly Price'}
+                    {locale === 'ar' ? 'السعر' : 'Price'}
                   </div>
                   <div className="property-mobile-price-value">
-                    {Number(property.price || 0).toLocaleString()} <span className="property-mobile-price-cur">{property.currency} / {locale === 'ar' ? 'شهرياً' : 'mo'}</span>
+                    {Number(property.price || 0).toLocaleString('en-US')} <span className="property-mobile-price-cur">{currencyLabel} / {locale === 'ar' ? 'شهريًا' : 'mo'}</span>
                   </div>
                 </div>
                 {property.deposit !== undefined && property.deposit > 0 && (
                   <div className="property-mobile-deposit-pill">
-                    {locale === 'ar' ? `تأمين مسترد: ${Number(property.deposit).toLocaleString()} ${property.currency}` : `Deposit: ${Number(property.deposit).toLocaleString()} ${property.currency}`}
+                    {locale === 'ar' ? `تأمين مسترد: ${Number(property.deposit).toLocaleString('en-US')} ${currencyLabel}` : `Deposit: ${Number(property.deposit).toLocaleString('en-US')} ${currencyLabel}`}
                   </div>
                 )}
               </div>
 
               {isFullyBooked ? (
                 <div className="property-mobile-booked-banner">
-                  <div style={{ fontWeight: 800 }}>{locale === 'ar' ? 'السكن ممتلئ بالكامل حالياً' : 'Property Currently Fully Booked'}</div>
+                  <div style={{ fontWeight: 800 }}>{locale === 'ar' ? 'محجوز بالكامل' : 'Fully booked'}</div>
                   {earliestVacancyDate && (
                     <div style={{ fontSize: '0.8rem', marginTop: '4px' }}>
-                      {locale === 'ar' ? `أقرب موعد للشغور: ${formatOccupancyDate(earliestVacancyDate, locale)}` : `Next vacancy: ${formatOccupancyDate(earliestVacancyDate, locale)}`}
+                      {locale === 'ar' ? `متاح من ${formatOccupancyDate(earliestVacancyDate, locale)}` : `Available from ${formatOccupancyDate(earliestVacancyDate, locale)}`}
                     </div>
                   )}
                 </div>
@@ -1819,7 +1761,7 @@ export default function PropertyDetailsPage() {
                     <line x1="8" y1="2" x2="8" y2="6"/>
                     <line x1="3" y1="10" x2="21" y2="10"/>
                   </svg>
-                  <span>{locale === 'ar' ? 'طلب حجز سكن' : 'Request to Book'}</span>
+                  <span>{locale === 'ar' ? 'احجز الآن' : 'Book now'}</span>
                 </button>
               ) : null}
             </div>
@@ -1827,48 +1769,48 @@ export default function PropertyDetailsPage() {
             {/* ── Section 5: Key Specifications Grid (6 Tiles) ──────────────── */}
             <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
               <h3 className="property-section-title" style={{ margin: '0 0 0.95rem' }}>
-                {locale === 'ar' ? 'المواصفات الأساسية للسكن' : 'Key Property Specifications'}
+                {locale === 'ar' ? 'المواصفات' : 'Details'}
               </h3>
               <div className="property-specs-grid">
                 <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'نوع العقار' : 'Property Type'}</div>
+                  <div className="property-spec-label">{locale === 'ar' ? 'النوع' : 'Type'}</div>
                   <div className="property-spec-val">{displayType}</div>
                 </div>
 
                 <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'حالة الفرش' : 'Furnishing'}</div>
+                  <div className="property-spec-label">{locale === 'ar' ? 'الفرش' : 'Furnishing'}</div>
                   <div className="property-spec-val">
-                    {property.isFurnished ? (locale === 'ar' ? 'مفروش بالكامل' : 'Fully Furnished') : (locale === 'ar' ? 'غير مفروش' : 'Unfurnished')}
+                    {property.isFurnished ? (locale === 'ar' ? 'مفروش' : 'Furnished') : (locale === 'ar' ? 'غير مفروش' : 'Unfurnished')}
                   </div>
                 </div>
 
                 <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'عدد الغرف' : 'Bedrooms'}</div>
+                  <div className="property-spec-label">{locale === 'ar' ? 'الغرف' : 'Rooms'}</div>
                   <div className="property-spec-val">
-                    {property.rooms_?.length || property.bedrooms} {locale === 'ar' ? 'غرف' : 'Rooms'}
+                    {formatCount(property.rooms_?.length || property.bedrooms, 'room', locale)}
                   </div>
                 </div>
 
                 <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'دورات المياه' : 'Bathrooms'}</div>
+                  <div className="property-spec-label">{locale === 'ar' ? 'الحمامات' : 'Bathrooms'}</div>
                   <div className="property-spec-val">
-                    {property.bathrooms || 1} {locale === 'ar' ? 'حمامات' : 'Baths'}
+                    {formatCount(property.bathrooms || 1, 'bath', locale)}
                   </div>
                 </div>
 
-                <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'الطابق / الدور' : 'Floor'}</div>
-                  <div className="property-spec-val">
-                    {property.floor !== undefined && property.floor !== '' ? (locale === 'ar' ? `الدور ${property.floor}` : `Floor ${property.floor}`) : (locale === 'ar' ? 'طابق ملائم' : 'Standard')}
+                {property.floor !== undefined && property.floor !== null && property.floor !== '' && (
+                  <div className="property-spec-item">
+                    <div className="property-spec-label">{locale === 'ar' ? 'الدور' : 'Floor'}</div>
+                    <div className="property-spec-val">{property.floor}</div>
                   </div>
-                </div>
+                )}
 
-                <div className="property-spec-item">
-                  <div className="property-spec-label">{locale === 'ar' ? 'المساحة الإجمالية' : 'Total Area'}</div>
-                  <div className="property-spec-val">
-                    {property.area ? `${property.area} ${locale === 'ar' ? 'م²' : 'sqm'}` : (locale === 'ar' ? 'مساحة مناسبة' : 'Ample Space')}
+                {!!property.area && (
+                  <div className="property-spec-item">
+                    <div className="property-spec-label">{locale === 'ar' ? 'المساحة' : 'Area'}</div>
+                    <div className="property-spec-val">{`${property.area} ${locale === 'ar' ? 'م²' : 'sqm'}`}</div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
 
@@ -1893,7 +1835,7 @@ export default function PropertyDetailsPage() {
                 {isAuthenticated && existingUserBookings.length > 0 && (
                   <div
                     style={{
-                      backgroundColor: '#FFFBEB',
+                      backgroundColor: 'var(--warning-bg)',
                       border: '2px solid #F59E0B',
                       borderRadius: '14px',
                       padding: '1.1rem 1.25rem',
@@ -1902,21 +1844,21 @@ export default function PropertyDetailsPage() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}>
                         <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
                         <line x1="12" y1="9" x2="12" y2="13"/>
                         <line x1="12" y1="17" x2="12.01" y2="17"/>
                       </svg>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#92400E', marginBottom: '0.35rem' }}>
-                          {locale === 'ar' ? 'تنبيه: لديك حجز سابق مسجل في هذا السكن' : 'Notice: You have a registered booking in this property'}
+                        <div style={{ fontWeight: 800, fontSize: '0.98rem', color: 'var(--warning)', marginBottom: '0.35rem' }}>
+                          {locale === 'ar' ? 'عندك حجز في السكن ده' : 'You already have a booking here'}
                         </div>
-                        <p style={{ margin: '0 0 0.65rem', fontSize: '0.86rem', color: '#B45309', lineHeight: 1.6 }}>
+                        <p style={{ margin: '0 0 0.65rem', fontSize: '0.86rem', color: 'var(--warning)', lineHeight: 1.6 }}>
                           {locale === 'ar'
-                            ? 'لقد قمت بإتمام طلب حجز في هذا السكن مسبقاً (موضح في السجل أدناه). إمكانية الحجز لا تزال مفتوحة لك بالكامل في حال رغبتك بحجز غرفة أخرى أو سرير إضافي لزميلك أو تمديد إقامتك، وهذه الملاحظة للتنبيه فقط حتى تتأكد من عدم تكرار حجز نفس الغرفة أو السرير مرتين عن طريق السهو.'
-                            : 'You have previously booked in this property. You can still freely book another room or extend your stay; this alert is just to ensure you do not accidentally duplicate your booking.'}
+                            ? 'تقدر تحجز تاني — بس اتأكد إنك مش بتكرر نفس الحجز.'
+                            : 'You can book again — just make sure it is not a duplicate.'}
                         </p>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', backgroundColor: '#FEF3C7', padding: '8px 12px', borderRadius: '10px' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', backgroundColor: 'var(--warning-bg)', padding: '8px 12px', borderRadius: '10px' }}>
                           {existingUserBookings.map((bk, i) => {
                             const badge = getBookingStatusBadge(bk.status, locale);
                             return (
@@ -1939,11 +1881,8 @@ export default function PropertyDetailsPage() {
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--color-navy)', margin: 0 }}>
-                    {locale === 'ar' ? 'خيارات الغرف والأسرّة المتاحة ومواعيد الشغور' : 'Available Rooms, Beds & Vacancy Schedule'}
+                    {locale === 'ar' ? 'الغرف' : 'Rooms'}
                   </h3>
-                  <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>
-                    {locale === 'ar' ? 'توضح كل غرفة حالة إشغالها وموعد شغورها المتوقع' : 'Each room displays its occupancy and expected vacancy date'}
-                  </span>
                 </div>
 
                 <div className="property-pricing-breakdown-grid">
@@ -1964,15 +1903,15 @@ export default function PropertyDetailsPage() {
                           padding: '1rem',
                           borderRadius: '14px',
                           border: isUserBookedInThisRoom
-                            ? '2px solid #3B82F6'
+                            ? '2px solid var(--navy-700)'
                             : selectedRoomId === room.id
                             ? '2px solid var(--dary-navy)'
-                            : '1px solid #E2E8F0',
+                            : '1px solid var(--navy-100)',
                           backgroundColor: isUserBookedInThisRoom
                             ? '#F8FAFF'
                             : selectedRoomId === room.id
                             ? '#F0F4F8'
-                            : '#F8FAFC',
+                            : 'var(--surface-alt)',
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'space-between',
@@ -1995,20 +1934,20 @@ export default function PropertyDetailsPage() {
                               fontWeight: 700,
                               backgroundColor:
                                 occ.badgeType === 'occupied'
-                                  ? '#FEE2E2'
+                                  ? 'var(--danger-bg)'
                                   : occ.badgeType === 'partial'
-                                  ? '#FEF3C7'
+                                  ? 'var(--warning-bg)'
                                   : occ.badgeType === 'upcoming'
                                   ? '#E0F2FE'
-                                  : '#DCFCE7',
+                                  : 'var(--success-bg)',
                               color:
                                 occ.badgeType === 'occupied'
-                                  ? '#991B1B'
+                                  ? 'var(--danger)'
                                   : occ.badgeType === 'partial'
-                                  ? '#92400E'
+                                  ? 'var(--warning)'
                                   : occ.badgeType === 'upcoming'
                                   ? '#0369A1'
-                                  : '#15803D',
+                                  : 'var(--success)',
                               border:
                                 '1px solid ' +
                                 (occ.badgeType === 'occupied'
@@ -2027,14 +1966,14 @@ export default function PropertyDetailsPage() {
                           {isUserBookedInThisRoom && (
                             <div
                               style={{
-                                backgroundColor: '#EFF6FF',
-                                border: '1px solid #93C5FD',
+                                backgroundColor: 'var(--navy-50)',
+                                border: '1px solid var(--navy-100)',
                                 borderRadius: '8px',
                                 padding: '0.4rem 0.65rem',
                                 marginBottom: '0.65rem',
                                 fontSize: '0.76rem',
                                 fontWeight: 700,
-                                color: '#1D4ED8',
+                                color: 'var(--navy-700)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '6px',
@@ -2064,87 +2003,16 @@ export default function PropertyDetailsPage() {
                             {roomName}
                           </div>
                           <div style={{ color: 'var(--dary-navy)', fontWeight: 900, fontSize: '1.15rem', marginBottom: '0.55rem' }}>
-                            {room.pricePerBed} {property.currency} <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-text-muted)' }}>/ {locale === 'ar' ? 'سرير شهرياً' : 'bed/mo'}</span>
+                            {Number(room.pricePerBed || 0).toLocaleString('en-US')} {locale === 'ar' ? 'ج.م' : 'EGP'} <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-text-muted)' }}>/ {locale === 'ar' ? 'للسرير شهريًا' : 'bed / month'}</span>
                           </div>
 
-                          {/* Clear Vacancy & Occupancy Timing Box for the User */}
-                          <div
-                            style={{
-                              backgroundColor:
-                                occ.badgeType === 'occupied'
-                                  ? '#FEF2F2'
-                                  : occ.badgeType === 'partial'
-                                  ? '#FFFBEB'
-                                  : occ.badgeType === 'upcoming'
-                                  ? '#F0F9FF'
-                                  : '#F0FDF4',
-                              border:
-                                '1px solid ' +
-                                (occ.badgeType === 'occupied'
-                                  ? '#FECACA'
-                                  : occ.badgeType === 'partial'
-                                  ? '#FDE68A'
-                                  : occ.badgeType === 'upcoming'
-                                  ? '#BAE6FD'
-                                  : '#BBF7D0'),
-                              borderRadius: '10px',
-                              padding: '0.6rem 0.75rem',
-                              marginBottom: '0.75rem',
-                              fontSize: '0.79rem',
-                              lineHeight: 1.5,
-                              color:
-                                occ.badgeType === 'occupied'
-                                  ? '#991B1B'
-                                  : occ.badgeType === 'partial'
-                                  ? '#92400E'
-                                  : occ.badgeType === 'upcoming'
-                                  ? '#0369A1'
-                                  : '#166534',
-                            }}
-                          >
-                            <div style={{ fontWeight: 800, display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '3px' }}>
-                              <span>•</span>
-                              <span>
-                                {occ.badgeType === 'occupied'
-                                  ? (locale === 'ar' ? 'موعد الشغور وحالة الغرفة:' : 'Vacancy Schedule & Room Status:')
-                                  : occ.badgeType === 'partial'
-                                  ? (locale === 'ar' ? 'تفاصيل السرير المحجوز وموعد الشغور:' : 'Occupancy & Vacancy Details:')
-                                  : occ.badgeType === 'upcoming'
-                                  ? (locale === 'ar' ? 'موعد الإتاحة القادم:' : 'Upcoming Availability:')
-                                  : (locale === 'ar' ? 'حالة الإتاحة الحالية:' : 'Current Availability:')}
-                              </span>
+                          {(occ.badgeType === 'occupied' || occ.badgeType === 'partial') && (occ.endFormatted || occ.occupiedUntil) && (
+                            <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', fontWeight: 600, marginBottom: '0.85rem' }}>
+                              {locale === 'ar'
+                                ? `${occ.badgeType === 'partial' ? 'السرير المحجوز' : 'الغرفة'} بيفضى ${occ.endFormatted || formatOccupancyDate(occ.occupiedUntil as any, locale)}`
+                                : `${occ.badgeType === 'partial' ? 'Booked bed' : 'Room'} frees up ${occ.endFormatted || formatOccupancyDate(occ.occupiedUntil as any, locale)}`}
                             </div>
-                            <div style={{ fontWeight: 600 }}>{occ.vacancyNotice}</div>
-                            {occ.rangeDisplay && (
-                              <div
-                                style={{
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  gap: '6px',
-                                  marginTop: '0.45rem',
-                                  paddingTop: '0.4rem',
-                                  borderTop: '1px dashed rgba(0,0,0,0.12)',
-                                  fontSize: '0.76rem',
-                                  fontWeight: 800,
-                                }}
-                              >
-                                <span>{locale === 'ar' ? 'فترة الحجز الحالية:' : 'Stay Period:'}</span>
-                                <span style={{ color: '#0B2A4A', direction: 'ltr', unicodeBidi: 'embed' }}>
-                                  {occ.startFormatted}
-                                </span>
-                                <span style={{ color: '#2563EB', fontWeight: 900, fontSize: '0.9rem' }}>↓</span>
-                                <span style={{ color: '#0B2A4A', direction: 'ltr', unicodeBidi: 'embed' }}>
-                                  {occ.endFormatted}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-
-                          <div style={{ fontSize: '0.82rem', color: isAvailable ? '#15803D' : '#DC2626', fontWeight: 700, marginBottom: '0.85rem' }}>
-                            {isAvailable
-                              ? (locale === 'ar' ? `✓ المتاح: ${room.availableBeds} من أصل ${room.totalBeds} أسرّة` : `✓ ${room.availableBeds} of ${room.totalBeds} beds available`)
-                              : (locale === 'ar' ? (occ.occupiedUntil ? `✕ ممتلئة حتى ${formatOccupancyDate(occ.occupiedUntil, locale)}` : '✕ ممتلئة بالكامل') : (occ.occupiedUntil ? `✕ Booked until ${formatOccupancyDate(occ.occupiedUntil, locale)}` : '✕ Fully Booked'))}
-                          </div>
+                          )}
                         </div>
 
                         {!isAdmin && (!isOwner || !isThisOwnerProperty) && isAvailable && (
@@ -2161,14 +2029,14 @@ export default function PropertyDetailsPage() {
                               borderRadius: '8px',
                               backgroundColor: selectedRoomId === room.id ? 'var(--dary-navy)' : '#FFFFFF',
                               color: selectedRoomId === room.id ? '#FFFFFF' : 'var(--dary-navy)',
-                              border: '1px solid ' + (selectedRoomId === room.id ? 'var(--dary-navy)' : '#CBD5E1'),
+                              border: '1px solid ' + (selectedRoomId === room.id ? 'var(--dary-navy)' : 'var(--navy-100)'),
                               fontWeight: 700,
                               fontSize: '0.85rem',
                               cursor: 'pointer',
                               transition: 'all 0.15s ease',
                             }}
                           >
-                            {locale === 'ar' ? 'حجز هذه الغرفة ←' : 'Book this Room →'}
+                            {locale === 'ar' ? 'احجز الغرفة دي' : 'Book this room'}
                           </button>
                         )}
                       </div>
@@ -2182,7 +2050,7 @@ export default function PropertyDetailsPage() {
             {Array.isArray(property.amenities) && property.amenities.length > 0 && (
               <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
                 <h3 className="property-section-title" style={{ margin: '0 0 0.85rem' }}>
-                  {locale === 'ar' ? 'المرافق والخدمات المشمولة' : 'Amenities & Facilities'}
+                  {locale === 'ar' ? 'المرافق' : 'Amenities'}
                 </h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
                   {property.amenities.map((item: any, i: number) => {
@@ -2196,11 +2064,11 @@ export default function PropertyDetailsPage() {
                         style={{
                           padding: '0.45rem 0.95rem',
                           borderRadius: '10px',
-                          backgroundColor: '#F1F5F9',
+                          backgroundColor: 'var(--surface-alt)',
                           color: 'var(--dary-navy)',
                           fontSize: '0.88rem',
                           fontWeight: 700,
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid var(--navy-100)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '6px',
@@ -2219,9 +2087,9 @@ export default function PropertyDetailsPage() {
             {property.rules && (
               <div style={{ marginBottom: '1.75rem' }}>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.65rem' }}>
-                  {locale === 'ar' ? '📋 شروط وقواعد السكن' : '📋 House Rules & Policies'}
+                  {locale === 'ar' ? 'قواعد السكن' : 'House rules'}
                 </h3>
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.15rem' }}>
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '14px', padding: '1.15rem' }}>
                   {Array.isArray(property.rules) ? (
                     <ul style={{ margin: 0, paddingInlineStart: '1.25rem', color: 'var(--color-text-secondary)', lineHeight: 1.7, fontSize: '0.9rem' }}>
                       {property.rules.map((rule: any, rIdx: number) => {
@@ -2243,20 +2111,20 @@ export default function PropertyDetailsPage() {
             {/* ── Section 9: Bills & Included Utilities ─────────────────────── */}
             <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
               <h3 className="property-section-title" style={{ margin: '0 0 0.85rem' }}>
-                {locale === 'ar' ? 'الفواتير والخدمات المشمولة' : 'Bills & Included Utilities'}
+                {locale === 'ar' ? 'الفواتير' : 'Bills'}
               </h3>
               <div className="property-inclusions-grid">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.electricityIncluded ? '#15803D' : '#64748B' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.electricityIncluded ? 'var(--success)' : 'var(--ink-muted)' }}>
                   <span style={{ fontWeight: 800 }}>{property.electricityIncluded ? '✓' : '✕'}</span>
-                  <span>{property.electricityIncluded ? (locale === 'ar' ? 'الكهرباء مشمولة في الإيجار' : 'Electricity Included') : (locale === 'ar' ? 'الكهرباء غير مشمولة (على المستأجر)' : 'Electricity Not Included')}</span>
+                  <span>{property.electricityIncluded ? (locale === 'ar' ? 'الكهرباء مشمولة' : 'Electricity included') : (locale === 'ar' ? 'الكهرباء على الساكن' : 'Electricity not included')}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.waterIncluded ? '#15803D' : '#64748B' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.waterIncluded ? 'var(--success)' : 'var(--ink-muted)' }}>
                   <span style={{ fontWeight: 800 }}>{property.waterIncluded ? '✓' : '✕'}</span>
-                  <span>{property.waterIncluded ? (locale === 'ar' ? 'المياه مشمولة في الإيجار' : 'Water Included') : (locale === 'ar' ? 'المياه غير مشمولة (على المستأجر)' : 'Water Not Included')}</span>
+                  <span>{property.waterIncluded ? (locale === 'ar' ? 'المياه مشمولة' : 'Water included') : (locale === 'ar' ? 'المياه على الساكن' : 'Water not included')}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.internetIncluded ? '#15803D' : '#64748B' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: 600, color: property.internetIncluded ? 'var(--success)' : 'var(--ink-muted)' }}>
                   <span style={{ fontWeight: 800 }}>{property.internetIncluded ? '✓' : '✕'}</span>
-                  <span>{property.internetIncluded ? (locale === 'ar' ? 'إنترنت WiFi عالي السرعة مشمول' : 'High-speed WiFi Included') : (locale === 'ar' ? 'الإنترنت غير مشمول' : 'Internet Not Included')}</span>
+                  <span>{property.internetIncluded ? (locale === 'ar' ? 'الإنترنت مشمول' : 'Internet included') : (locale === 'ar' ? 'الإنترنت على الساكن' : 'Internet not included')}</span>
                 </div>
               </div>
             </div>
@@ -2265,11 +2133,8 @@ export default function PropertyDetailsPage() {
             <div className="property-section-card" style={{ marginBottom: '1.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <h3 className="property-section-title" style={{ margin: 0 }}>
-                  {locale === 'ar' ? 'الموقع التقريبي والخريطة' : 'Approximate Location & Map'}
+                  {locale === 'ar' ? 'الموقع' : 'Location'}
                 </h3>
-                <span style={{ fontSize: '0.8rem', color: 'var(--dary-muted)', fontWeight: 600 }}>
-                  {locale === 'ar' ? 'نطاق تقريبي 1 كم لحفظ الخصوصية' : 'Approximate 1 km radius for privacy'}
-                </span>
               </div>
 
               {/* Detailed Location & Proximity Box */}
@@ -2311,8 +2176,8 @@ export default function PropertyDetailsPage() {
                 return (
                   <div
                     style={{
-                      backgroundColor: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
+                      backgroundColor: 'var(--surface-alt)',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '14px',
                       padding: '1rem 1.15rem',
                       marginBottom: '1.25rem',
@@ -2328,8 +2193,8 @@ export default function PropertyDetailsPage() {
                       </svg>
                       <span style={{ fontWeight: 800 }}>
                         {(isThisOwnerProperty || isAdmin)
-                          ? (locale === 'ar' ? 'العنوان المسجل (خاص بالإدارة والمالك):' : 'Registered Address (Owner/Admin):')
-                          : (locale === 'ar' ? 'الموقع العام والمنطقة:' : 'General Location & District:')}
+                          ? (locale === 'ar' ? 'العنوان (يظهر لك وللإدارة بس):' : 'Address (visible to you and admins):')
+                          : (locale === 'ar' ? 'المنطقة:' : 'Area:')}
                       </span>
                       <span style={{ color: 'var(--dary-text)', fontWeight: 700 }}>
                         {(isThisOwnerProperty || isAdmin)
@@ -2339,29 +2204,10 @@ export default function PropertyDetailsPage() {
                     </div>
 
                     {!isThisOwnerProperty && !isAdmin && (
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          padding: '0.55rem 0.85rem',
-                          borderRadius: '10px',
-                          backgroundColor: '#FEF3C7',
-                          border: '1px solid #FDE68A',
-                          color: '#92400E',
-                          fontSize: '0.78rem',
-                          fontWeight: 600,
-                          lineHeight: 1.45,
-                        }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: '#B45309' }}>
-                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
-                        <span>
-                          {locale === 'ar'
-                            ? 'يُعرض موقع العقار بنطاق تقريبي (نصف قطر 1 كم) لحفظ خصوصية وأمان السكن. يتم تزويدك بالعنوان الدقيق ورقم المبنى فور تأكيد الحجز.'
-                            : 'Property location is displayed within an approximate 1 km radius to protect housing privacy. The exact building address is provided upon booking confirmation.'}
-                        </span>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
+                        {locale === 'ar'
+                          ? 'الموقع تقريبي — العنوان بالظبط بيوصلك بعد تأكيد الحجز.'
+                          : 'Approximate location — the exact address is shared once your booking is confirmed.'}
                       </div>
                     )}
 
@@ -2371,10 +2217,10 @@ export default function PropertyDetailsPage() {
                           <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                           <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                         </svg>
-                        <span style={{ fontWeight: 700 }}>{locale === 'ar' ? 'الجامعة الأقرب:' : 'Nearest University:'}</span>
+                        <span style={{ fontWeight: 700 }}>{locale === 'ar' ? 'أقرب جامعة:' : 'Nearest university:'}</span>
                         <span style={{ fontWeight: 800, color: 'var(--dary-navy)' }}>{effectiveUnivName}</span>
                         {effectiveUnivDist !== undefined && (
-                          <span style={{ backgroundColor: '#E2E8F0', color: 'var(--dary-navy)', padding: '2px 10px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 800 }}>
+                          <span style={{ backgroundColor: 'var(--navy-100)', color: 'var(--dary-navy)', padding: '2px 10px', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 800 }}>
                             {effectiveUnivDist} {locale === 'ar' ? 'كم' : 'km'}
                           </span>
                         )}
@@ -2401,7 +2247,7 @@ export default function PropertyDetailsPage() {
                 subtitle={(isThisOwnerProperty || isAdmin) ? (resolvedMapAddress || displayLocation) : ([property.district, property.city].filter(Boolean).join(', ') || displayLocation)}
                 height="360px"
                 editable={false}
-                showNearby={true}
+                showNearby={false}
                 initialRadiusKm={1}
                 hideRouteControls={true}
                 disableUserLocation={true}
@@ -2421,7 +2267,7 @@ export default function PropertyDetailsPage() {
             <div className="property-section-card" style={{ marginTop: '1rem', marginBottom: '2rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-navy)', margin: 0 }}>
-                  {locale === 'ar' ? 'تقييمات وتجارب الطلاب' : 'Student Reviews & Ratings'}
+                  {locale === 'ar' ? 'التقييمات' : 'Reviews'}
                 </h3>
                 {reviewsMeta && reviewsMeta.total > 0 && (
                   <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-text-secondary)' }}>
@@ -2435,8 +2281,8 @@ export default function PropertyDetailsPage() {
                 <div
                   className="property-reviews-summary-grid"
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: 'var(--surface-alt)',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '16px',
                     padding: '1.25rem 1.5rem',
                     marginBottom: '1.5rem',
@@ -2456,13 +2302,13 @@ export default function PropertyDetailsPage() {
                         ))}
                       </div>
                       <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-navy)' }}>
-                        {locale === 'ar' ? 'تقييم العقار والخدمات' : 'Property & Amenities Rating'}
+                        {locale === 'ar' ? 'السكن' : 'Property'}
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderInlineStart: '1px solid #E2E8F0', paddingInlineStart: '1.25rem' }}>
-                    <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#16A34A', lineHeight: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderInlineStart: '1px solid var(--navy-100)', paddingInlineStart: '1.25rem' }}>
+                    <div style={{ fontSize: '2.4rem', fontWeight: 900, color: 'var(--success)', lineHeight: 1 }}>
                       {reviewsMeta.avgOwnerRating.toFixed(1)}
                     </div>
                     <div>
@@ -2474,7 +2320,7 @@ export default function PropertyDetailsPage() {
                         ))}
                       </div>
                       <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-navy)' }}>
-                        {locale === 'ar' ? 'تقييم تعاون المالك' : 'Owner Cooperation Rating'}
+                        {locale === 'ar' ? 'المالك' : 'Owner'}
                       </div>
                     </div>
                   </div>
@@ -2483,32 +2329,27 @@ export default function PropertyDetailsPage() {
 
               {/* Reviews List */}
               {reviewsLoading ? (
-                <div style={{ textAlign: 'center', padding: '2rem', color: '#64748B', fontSize: '0.9rem' }}>
+                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
                   {locale === 'ar' ? 'جاري تحميل التقييمات...' : 'Loading reviews...'}
                 </div>
               ) : reviews.length === 0 ? (
                 <div
                   style={{
-                    backgroundColor: '#F8FAFC',
-                    border: '1px dashed #CBD5E1',
+                    backgroundColor: 'var(--surface-alt)',
+                    border: '1px dashed var(--navy-100)',
                     borderRadius: '16px',
                     padding: '2rem',
                     textAlign: 'center',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--line-strong)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                     </svg>
                   </div>
-                  <div style={{ fontWeight: 700, color: 'var(--color-navy)', fontSize: '0.95rem', marginBottom: '0.35rem' }}>
-                    {locale === 'ar' ? 'لا توجد تقييمات منشورة لهذا السكن بعد' : 'No student reviews published yet'}
+                  <div style={{ fontWeight: 700, color: 'var(--color-navy)', fontSize: '0.95rem' }}>
+                    {locale === 'ar' ? 'لسه مفيش تقييمات' : 'No reviews yet'}
                   </div>
-                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', margin: 0 }}>
-                    {locale === 'ar'
-                      ? 'يمكن للطلاب تقييم السكن والمالك بعد تأكيد وحضور الحجز.'
-                      : 'Students can rate and review this accommodation after completing their stay.'}
-                  </p>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -2524,7 +2365,7 @@ export default function PropertyDetailsPage() {
                         key={rev.id}
                         style={{
                           backgroundColor: '#FFFFFF',
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid var(--navy-100)',
                           borderRadius: '14px',
                           padding: '1.25rem',
                           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
@@ -2560,17 +2401,17 @@ export default function PropertyDetailsPage() {
                               <div style={{ fontWeight: 700, color: 'var(--color-navy)', fontSize: '0.92rem' }}>
                                 {tenantName}
                               </div>
-                              <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>
-                                {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : ''}
+                              <div style={{ fontSize: '0.75rem', color: 'var(--line-strong)' }}>
+                                {rev.createdAt ? new Date(rev.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : ''}
                               </div>
                             </div>
                           </div>
 
                           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', backgroundColor: '#FEF3C7', color: '#B45309', fontWeight: 700 }}>
+                            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', backgroundColor: 'var(--warning-bg)', color: 'var(--warning)', fontWeight: 700 }}>
                               {locale === 'ar' ? 'السكن' : 'Property'}: {rev.propertyRating}/5 ★
                             </span>
-                            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', backgroundColor: '#DCFCE7', color: '#15803D', fontWeight: 700 }}>
+                            <span style={{ fontSize: '0.75rem', padding: '0.25rem 0.6rem', borderRadius: '6px', backgroundColor: 'var(--success-bg)', color: 'var(--success)', fontWeight: 700 }}>
                               {locale === 'ar' ? 'المالك' : 'Owner'}: {rev.ownerRating}/5 ★
                             </span>
                           </div>
@@ -2592,32 +2433,32 @@ export default function PropertyDetailsPage() {
           {/* ── Sidebar: Price & Booking Actions Card ────────────────────────── */}
           <div className="property-details-sidebar">
             <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
-              {locale === 'ar' ? 'السعر الشهري' : 'Monthly Price'}
+              {locale === 'ar' ? 'السعر' : 'Price'}
             </div>
             <div style={{ fontSize: '2.15rem', fontWeight: 900, color: 'var(--dary-navy)', lineHeight: 1, marginBottom: '0.35rem' }}>
-              {Number(property.price || 0).toLocaleString()}
+              {Number(property.price || 0).toLocaleString('en-US')}
             </div>
             <div style={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)', marginBottom: '1.25rem' }}>
-              {property.currency} / {locale === 'ar' ? 'شهرياً' : 'month'}
+              {currencyLabel} / {locale === 'ar' ? 'شهريًا' : 'month'}
             </div>
 
             {/* Deposit Breakdown */}
             {property.deposit !== undefined && property.deposit > 0 && (
-              <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '10px', padding: '0.75rem', marginBottom: '1.25rem' }}>
+              <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '10px', padding: '0.75rem', marginBottom: '1.25rem' }}>
                 <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
-                  {locale === 'ar' ? 'مبلغ التأمين المسترد:' : 'Security Deposit (Refundable):'}
+                  {locale === 'ar' ? 'تأمين مسترد:' : 'Refundable deposit:'}
                 </div>
                 <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--color-navy)' }}>
-                  {Number(property.deposit || 0).toLocaleString()} {property.currency}
+                  {Number(property.deposit || 0).toLocaleString('en-US')} {currencyLabel}
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '2px' }}>
-                  {locale === 'ar' ? 'يُرد بالكامل عند انتهاء مدة الإقامة وتسليم الغرفة.' : 'Refunded upon checkout.'}
+                <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', marginTop: '2px' }}>
+                  {locale === 'ar' ? 'بيرجعلك كامل لما تسلّم الغرفة.' : 'Returned in full at checkout.'}
                 </div>
               </div>
             )}
 
             {isAdmin ? (
-              <div style={{ backgroundColor: '#EEF2FF', border: '1px solid #C7D2FE', borderRadius: '12px', padding: '1.25rem', textAlign: 'center', marginBottom: '0.75rem' }}>
+              <div style={{ backgroundColor: '#EEF2FF', border: '1px solid var(--navy-100)', borderRadius: '12px', padding: '1.25rem', textAlign: 'center', marginBottom: '0.75rem' }}>
                 <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#1E1B4B', marginBottom: '0.35rem' }}>
                   {locale === 'ar' ? 'وضع مدير النظام (Admin View)' : 'System Administrator View'}
                 </div>
@@ -2632,7 +2473,7 @@ export default function PropertyDetailsPage() {
                     display: 'block',
                     padding: '0.65rem 1rem',
                     borderRadius: '8px',
-                    backgroundColor: '#0B2A4A',
+                    backgroundColor: 'var(--navy-900)',
                     color: '#FFFFFF',
                     fontWeight: 700,
                     fontSize: '0.85rem',
@@ -2643,11 +2484,11 @@ export default function PropertyDetailsPage() {
                 </Link>
               </div>
             ) : isOwner && isThisOwnerProperty ? (
-              <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: '12px', padding: '1rem', textAlign: 'center', marginBottom: '0.75rem' }}>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#166534', marginBottom: '0.25rem' }}>
+              <div style={{ backgroundColor: 'var(--success-bg)', border: '1px solid #86EFAC', borderRadius: '12px', padding: '1rem', textAlign: 'center', marginBottom: '0.75rem' }}>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--success)', marginBottom: '0.25rem' }}>
                   {locale === 'ar' ? 'أنت مالك هذا السكن' : 'You own this property'}
                 </div>
-                <p style={{ fontSize: '0.78rem', color: '#15803D', margin: '0 0 0.75rem' }}>
+                <p style={{ fontSize: '0.78rem', color: 'var(--success)', margin: '0 0 0.75rem' }}>
                   {locale === 'ar' ? 'يمكنك متابعة حجوزات هذا العقار وتعديل بياناته عبر لوحة تحكم المالك.' : 'Manage this listing and track bookings in your owner dashboard.'}
                 </p>
                 <Link
@@ -2656,7 +2497,7 @@ export default function PropertyDetailsPage() {
                     display: 'block',
                     padding: '0.6rem',
                     borderRadius: '8px',
-                    backgroundColor: '#16A34A',
+                    backgroundColor: 'var(--success)',
                     color: '#FFFFFF',
                     fontWeight: 700,
                     fontSize: '0.85rem',
@@ -2671,13 +2512,13 @@ export default function PropertyDetailsPage() {
                 {isOwner && (
                   <div
                     style={{
-                      backgroundColor: '#EFF6FF',
-                      border: '1px solid #BFDBFE',
+                      backgroundColor: 'var(--navy-50)',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '10px',
                       padding: '0.65rem 0.85rem',
                       marginBottom: '0.75rem',
                       fontSize: '0.8rem',
-                      color: '#1E40AF',
+                      color: 'var(--navy-700)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '6px',
@@ -2695,7 +2536,7 @@ export default function PropertyDetailsPage() {
                 {isAuthenticated && existingUserBookings.length > 0 && (
                   <div
                     style={{
-                      backgroundColor: '#FFFBEB',
+                      backgroundColor: 'var(--warning-bg)',
                       border: '1.5px solid #FCD34D',
                       borderRadius: '12px',
                       padding: '0.85rem 1rem',
@@ -2705,15 +2546,10 @@ export default function PropertyDetailsPage() {
                   >
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 800, fontSize: '0.85rem', color: '#92400E', marginBottom: '0.25rem' }}>
-                          {locale === 'ar' ? 'ملاحظة: لديك حجز سابق مسجل في هذا السكن' : 'Notice: You have a prior booking in this property'}
+                        <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--warning)', marginBottom: '0.4rem' }}>
+                          {locale === 'ar' ? 'عندك حجز في السكن ده' : 'You already have a booking here'}
                         </div>
-                        <p style={{ margin: '0 0 0.55rem', fontSize: '0.78rem', color: '#B45309', lineHeight: 1.5 }}>
-                          {locale === 'ar'
-                            ? 'لقد قمت بإتمام حجز هنا مسبقاً. يمكنك بالطبع حجز غرفة أخرى أو سرير إضافي أو فترة جديدة بحرية تامة، وهذه الملاحظة للتنبيه فقط لضمان عدم حجز نفس السرير مرتين عن طريق الخطأ.'
-                            : 'You have previously booked here. You can still freely book another room or extend your stay; this reminder is just to ensure you do not accidentally duplicate your booking.'}
-                        </p>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', backgroundColor: '#FEF3C7', padding: '6px 8px', borderRadius: '8px', fontSize: '0.74rem' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', backgroundColor: 'var(--warning-bg)', padding: '6px 8px', borderRadius: '8px', fontSize: '0.74rem' }}>
                           {existingUserBookings.slice(0, 3).map((bk, i) => {
                             const badge = getBookingStatusBadge(bk.status, locale);
                             return (
@@ -2732,9 +2568,9 @@ export default function PropertyDetailsPage() {
                         <div style={{ marginTop: '0.5rem', textAlign: locale === 'ar' ? 'left' : 'right' }}>
                           <Link
                             to={isOwner ? '/owner-dashboard/my-rentals' : '/dashboard/rentals'}
-                            style={{ fontSize: '0.75rem', fontWeight: 700, color: '#2563EB', textDecoration: 'underline' }}
+                            style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--navy-900)', textDecoration: 'underline' }}
                           >
-                            {locale === 'ar' ? 'مراجعة تفاصيل حجوزاتي السابقة ←' : 'View your previous bookings →'}
+                            {locale === 'ar' ? 'حجوزاتي' : 'My bookings'}
                           </Link>
                         </div>
                       </div>
@@ -2748,24 +2584,24 @@ export default function PropertyDetailsPage() {
                       width: '100%',
                       padding: '1rem',
                       borderRadius: '12px',
-                      backgroundColor: '#FEE2E2',
+                      backgroundColor: 'var(--danger-bg)',
                       border: '1.5px solid #F87171',
-                      color: '#991B1B',
+                      color: 'var(--danger)',
                       marginBottom: '0.75rem',
                       textAlign: 'center',
                     }}
                   >
                     <div style={{ fontWeight: 800, fontSize: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '0.35rem' }}>
                       <span>✕</span>
-                      <span>{locale === 'ar' ? 'السكن ممتلئ بالكامل' : 'Property Fully Booked'}</span>
+                      <span>{locale === 'ar' ? 'محجوز بالكامل' : 'Fully booked'}</span>
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: '#B91C1C', lineHeight: 1.5 }}>
+                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--danger)', lineHeight: 1.5 }}>
                       {locale === 'ar'
                         ? 'نعتذر، جميع الغرف والأسرة في هذا السكن محجوزة بالكامل حالياً.'
                         : 'All rooms and beds in this property are currently occupied.'}
                     </p>
                     {earliestVacancyDate && (
-                      <div style={{ marginTop: '0.55rem', padding: '0.45rem', backgroundColor: '#FEF2F2', borderRadius: '8px', border: '1px dashed #F87171', fontSize: '0.76rem', color: '#7F1D1D', fontWeight: 700 }}>
+                      <div style={{ marginTop: '0.55rem', padding: '0.45rem', backgroundColor: 'var(--danger-bg)', borderRadius: '8px', border: '1px dashed #F87171', fontSize: '0.76rem', color: '#7F1D1D', fontWeight: 700 }}>
                         {locale === 'ar'
                           ? `أقرب موعد متوقع للشغور: ${formatOccupancyDate(earliestVacancyDate, locale)}`
                           : `Expected next vacancy: ${formatOccupancyDate(earliestVacancyDate, locale)}`}
@@ -2790,7 +2626,7 @@ export default function PropertyDetailsPage() {
                       >
                         <span>{locale === 'ar' ? 'فترة الحجز الحالية:' : 'Stay Period:'}</span>
                         <span style={{ direction: 'ltr', unicodeBidi: 'embed' }}>{propertyActiveBookingRange.startFormatted}</span>
-                        <span style={{ color: '#DC2626', fontWeight: 900, fontSize: '0.9rem' }}>↓</span>
+                        <span style={{ color: 'var(--danger)', fontWeight: 900, fontSize: '0.9rem' }}>↓</span>
                         <span style={{ direction: 'ltr', unicodeBidi: 'embed' }}>{propertyActiveBookingRange.endFormatted}</span>
                       </div>
                     )}
@@ -2824,7 +2660,7 @@ export default function PropertyDetailsPage() {
                       <line x1="8" y1="2" x2="8" y2="6"/>
                       <line x1="3" y1="10" x2="21" y2="10"/>
                     </svg>
-                    <span>{locale === 'ar' ? 'طلب حجز سكن' : 'Request to Book'}</span>
+                    <span>{locale === 'ar' ? 'احجز الآن' : 'Book now'}</span>
                   </button>
                 )}
 
@@ -2838,7 +2674,7 @@ export default function PropertyDetailsPage() {
                     padding: '0.75rem',
                     borderRadius: '10px',
                     background: 'transparent',
-                    color: isFavorite ? '#EF4444' : 'var(--dary-navy)',
+                    color: isFavorite ? 'var(--danger)' : 'var(--dary-navy)',
                     fontWeight: 700,
                     fontSize: '0.9rem',
                     border: '1px solid rgba(11,42,74,0.15)',
@@ -2850,7 +2686,7 @@ export default function PropertyDetailsPage() {
                     gap: '8px',
                   }}
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill={isFavorite ? '#EF4444' : 'none'} stroke={isFavorite ? '#EF4444' : '#0B2A4A'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill={isFavorite ? 'var(--danger)' : 'none'} stroke={isFavorite ? 'var(--danger)' : 'var(--navy-900)'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                   <span>
@@ -2868,8 +2704,8 @@ export default function PropertyDetailsPage() {
                     minHeight: '44px',
                     padding: '0.65rem',
                     borderRadius: '10px',
-                    background: '#FEF2F2',
-                    color: '#DC2626',
+                    background: 'var(--danger-bg)',
+                    color: 'var(--danger)',
                     fontWeight: 600,
                     fontSize: '0.85rem',
                     border: '1px solid #FECACA',
@@ -2886,35 +2722,21 @@ export default function PropertyDetailsPage() {
                     <line x1="12" y1="8" x2="12" y2="12" />
                     <line x1="12" y1="16" x2="12.01" y2="16" />
                   </svg>
-                  <span>{locale === 'ar' ? 'إبلاغ عن هذا العقار' : 'Report this property'}</span>
+                  <span>{locale === 'ar' ? 'إبلاغ عن مشكلة' : 'Report a problem'}</span>
                 </button>
 
-                {/* Safe Booking Guarantee Card */}
-                <div style={{ marginTop: '1.25rem', padding: '0.85rem', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B69F77" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    <path d="m9 12 2 2 4-4"/>
-                  </svg>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--dary-muted)', lineHeight: 1.45 }}>
-                    <strong style={{ color: 'var(--dary-navy)', display: 'block', marginBottom: '2px' }}>
-                      {locale === 'ar' ? 'ضمان حجز داري الموثوق' : 'DARY Verified Booking'}
-                    </strong>
-                    {locale === 'ar' ? 'معاينة معتمدة، حماية المدفوعات، ودعم مباشر طوال فترة إقامتك.' : 'Verified listing, payment security, and direct student support.'}
-                  </div>
-                </div>
+                {!isOwner && (
+                  <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--ink-muted)', lineHeight: 1.6, textAlign: 'center' }}>
+                    {locale === 'ar'
+                      ? 'بعد ما تبعت الطلب، مشرف داري هيكلمك على واتساب يكمّل معاك الحجز.'
+                      : 'After you send a request, a Dary admin will contact you on WhatsApp to finish the booking.'}
+                  </p>
+                )}
               </>
             )}
           </div>
         </div>
 
-        {/* Footer Note (for students/guests only) */}
-        {!isAdmin && !isOwner && (
-          <p style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)', marginTop: '2.5rem', borderTop: '1px solid rgba(11,42,74,0.07)', paddingTop: '1rem' }}>
-            {locale === 'ar'
-              ? 'للحصول على مزيد من التفاصيل، قم بإرسال طلب الحجز وسيتواصل معك المشرف لتنسيق الحجز عبر الواتساب.'
-              : 'For more details, submit a booking request and an admin will coordinate with you via WhatsApp.'}
-          </p>
-        )}
       </div>
 
       {/* ── Fullscreen Lightbox Modal ──────────────────────────────────────── */}
@@ -3090,7 +2912,7 @@ export default function PropertyDetailsPage() {
                     height: '44px',
                     borderRadius: '8px',
                     overflow: 'hidden',
-                    border: activeImageIndex === idx ? '2px solid #3B82F6' : '1px solid rgba(255,255,255,0.3)',
+                    border: activeImageIndex === idx ? '2px solid var(--navy-700)' : '1px solid rgba(255,255,255,0.3)',
                     opacity: activeImageIndex === idx ? 1 : 0.5,
                     cursor: 'pointer',
                     padding: 0,
@@ -3127,7 +2949,7 @@ export default function PropertyDetailsPage() {
               <button
                 type="button"
                 onClick={() => setBookingModalOpen(false)}
-                style={{ fontSize: '1.2rem', color: '#94A3B8', cursor: 'pointer', border: 'none', background: 'none' }}
+                style={{ fontSize: '1.2rem', color: 'var(--line-strong)', cursor: 'pointer', border: 'none', background: 'none' }}
               >
                 ✕
               </button>
@@ -3136,7 +2958,7 @@ export default function PropertyDetailsPage() {
             {bookingSuccess ? (
               <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
                 <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>🎉</div>
-                <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16A34A', marginBottom: '0.5rem' }}>
+                <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--success)', marginBottom: '0.5rem' }}>
                   {locale === 'ar' ? 'تم تسجيل طلب الحجز بنجاح!' : 'Booking Request Submitted!'}
                 </h4>
                 <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
@@ -3200,7 +3022,7 @@ export default function PropertyDetailsPage() {
                     style={{
                       padding: '0.65rem 1.25rem',
                       borderRadius: '8px',
-                      backgroundColor: '#F1F5F9',
+                      backgroundColor: 'var(--surface-alt)',
                       color: 'var(--color-navy)',
                       fontWeight: 600,
                       fontSize: '0.85rem',
@@ -3215,7 +3037,7 @@ export default function PropertyDetailsPage() {
             ) : (
               <form onSubmit={handleBookingSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
                 {bookingError && (
-                  <div style={{ padding: '0.75rem 1rem', backgroundColor: '#FEE2E2', color: '#DC2626', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600 }}>
+                  <div style={{ padding: '0.75rem 1rem', backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600 }}>
                     ⚠️ {bookingError}
                   </div>
                 )}
@@ -3224,12 +3046,12 @@ export default function PropertyDetailsPage() {
                 {isAuthenticated && existingUserBookings.length > 0 && (
                   <div
                     style={{
-                      backgroundColor: '#FFFBEB',
+                      backgroundColor: 'var(--warning-bg)',
                       border: '1px solid #FCD34D',
                       borderRadius: '10px',
                       padding: '0.75rem 0.95rem',
                       fontSize: '0.8rem',
-                      color: '#92400E',
+                      color: 'var(--warning)',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '8px',
@@ -3260,7 +3082,7 @@ export default function PropertyDetailsPage() {
                       value={selectedRoomId}
                       onChange={(e) => setSelectedRoomId(e.target.value)}
                       required
-                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none', backgroundColor: '#FFFFFF' }}
+                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none', backgroundColor: '#FFFFFF' }}
                     >
                       {property.rooms_.map((r: any, i: number) => {
                         const isAvail = Number(r.availableBeds) > 0 && r.status !== 'FULL';
@@ -3278,7 +3100,7 @@ export default function PropertyDetailsPage() {
 
                         return (
                           <option key={r.id || i} value={r.id} disabled={!isAvail}>
-                            {rName} — {r.pricePerBed} {property.currency} / {locale === 'ar' ? 'سرير' : 'bed'} ({isAvail ? `${r.availableBeds} ${locale === 'ar' ? 'أسرّة متاحة' : 'beds available'}` : unavailableLabel})
+                            {rName} — {r.pricePerBed} {currencyLabel} / {locale === 'ar' ? 'سرير' : 'bed'} ({isAvail ? `${r.availableBeds} ${locale === 'ar' ? 'أسرّة متاحة' : 'beds available'}` : unavailableLabel})
                           </option>
                         );
                       })}
@@ -3287,7 +3109,7 @@ export default function PropertyDetailsPage() {
                 )}
 
                 {activeRoom && (Number(activeRoom.availableBeds) <= 0 || activeRoom.status === 'FULL') && (
-                  <div style={{ padding: '0.75rem 1rem', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700 }}>
+                  <div style={{ padding: '0.75rem 1rem', backgroundColor: 'var(--danger-bg)', border: '1px solid #FECACA', color: 'var(--danger)', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700 }}>
                     ✕ {locale === 'ar' ? 'هذه الغرفة ممتلئة بالكامل حالياً ولا تتوفر بها أسرّة شاغرة.' : 'This room is currently full and has no beds available.'}
                   </div>
                 )}
@@ -3305,7 +3127,7 @@ export default function PropertyDetailsPage() {
                     disabled={!activeRoom || Number(activeRoom.availableBeds) <= 0 || activeRoom.status === 'FULL'}
                     onChange={(e) => setBedsRequested(Math.max(1, Number(e.target.value)))}
                     required
-                    style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.9rem', outline: 'none' }}
+                    style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.9rem', outline: 'none' }}
                   />
                 </div>
 
@@ -3320,7 +3142,7 @@ export default function PropertyDetailsPage() {
                       required
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.85rem', outline: 'none' }}
+                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.85rem', outline: 'none' }}
                     />
                   </div>
 
@@ -3333,23 +3155,23 @@ export default function PropertyDetailsPage() {
                       required
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.85rem', outline: 'none' }}
+                      style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.85rem', outline: 'none' }}
                     />
                   </div>
                 </div>
 
                 {/* Total Price preview */}
-                <div style={{ padding: '1rem', backgroundColor: '#F0FDF4', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ padding: '1rem', backgroundColor: 'var(--success-bg)', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <div style={{ fontSize: '0.8rem', color: '#166534', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--success)', fontWeight: 600 }}>
                       {locale === 'ar' ? `المدة المقدرة: ${calculatedMonths} شهور` : `Est. Duration: ${calculatedMonths} months`}
                     </div>
                     <div style={{ fontSize: '0.85rem', color: 'var(--color-navy)', fontWeight: 700 }}>
                       {locale === 'ar' ? 'إجمالي تكلفة الإقامة:' : 'Estimated Total:'}
                     </div>
                   </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#16A34A' }}>
-                    {Number(estimatedTotal || 0).toLocaleString()} {property.currency}
+                  <div style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--success)' }}>
+                    {Number(estimatedTotal || 0).toLocaleString('en-US')} {currencyLabel}
                   </div>
                 </div>
 
@@ -3363,7 +3185,7 @@ export default function PropertyDetailsPage() {
                     value={bookingNote}
                     onChange={(e) => setBookingNote(e.target.value)}
                     placeholder={locale === 'ar' ? 'مثال: تفضيل سرير بجوار النافذة، موعد الوصول المتوقع...' : 'e.g. Preferred arrival time...'}
-                    style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.85rem', outline: 'none', resize: 'vertical' }}
+                    style={{ width: '100%', padding: '0.75rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.85rem', outline: 'none', resize: 'vertical' }}
                   />
                 </div>
 
@@ -3372,7 +3194,7 @@ export default function PropertyDetailsPage() {
                   <button
                     type="button"
                     onClick={() => setBookingModalOpen(false)}
-                    style={{ padding: '0.7rem 1.25rem', borderRadius: '10px', backgroundColor: '#F1F5F9', color: 'var(--color-navy)', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', border: 'none' }}
+                    style={{ padding: '0.7rem 1.25rem', borderRadius: '10px', backgroundColor: 'var(--surface-alt)', color: 'var(--color-navy)', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', border: 'none' }}
                   >
                     {locale === 'ar' ? 'إلغاء' : 'Cancel'}
                   </button>
@@ -3395,7 +3217,7 @@ export default function PropertyDetailsPage() {
                         Number(activeRoom.availableBeds) <= 0 ||
                         activeRoom.status === 'FULL' ||
                         bedsRequested > Number(activeRoom.availableBeds || 0)
-                          ? '#94A3B8'
+                          ? 'var(--line-strong)'
                           : 'var(--dary-navy)',
                       color: '#FFFFFF',
                       fontWeight: 800,
@@ -3441,14 +3263,14 @@ export default function PropertyDetailsPage() {
         >
           <div className="property-modal-dialog">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#DC2626', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--danger)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span>⚠️</span>
                 <span>{locale === 'ar' ? 'إبلاغ عن عقار أو محتوى غير لائق' : 'Report Property or Inappropriate Content'}</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setReportModalOpen(false)}
-                style={{ fontSize: '1.2rem', color: '#94A3B8', cursor: 'pointer', border: 'none', background: 'none' }}
+                style={{ fontSize: '1.2rem', color: 'var(--line-strong)', cursor: 'pointer', border: 'none', background: 'none' }}
               >
                 ✕
               </button>
@@ -3457,7 +3279,7 @@ export default function PropertyDetailsPage() {
             {reportSuccess ? (
               <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
                 <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>🛡️</div>
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#16A34A', marginBottom: '0.5rem' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--success)', marginBottom: '0.5rem' }}>
                   {locale === 'ar' ? 'تم استلام بلاغك بنجاح' : 'Report Submitted Successfully'}
                 </h4>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.6 }}>
@@ -3492,9 +3314,9 @@ export default function PropertyDetailsPage() {
                     style={{
                       padding: '0.85rem',
                       borderRadius: '10px',
-                      backgroundColor: '#FEF2F2',
+                      backgroundColor: 'var(--danger-bg)',
                       border: '1px solid #FECACA',
-                      color: '#DC2626',
+                      color: 'var(--danger)',
                       fontSize: '0.85rem',
                       lineHeight: 1.5,
                     }}
@@ -3514,10 +3336,10 @@ export default function PropertyDetailsPage() {
                       width: '100%',
                       padding: '0.75rem',
                       borderRadius: '10px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.9rem',
                       outline: 'none',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                     }}
                   >
                     <option value="الصور لا تطابق الواقع.">الصور لا تطابق الواقع (Photos do not match reality)</option>
@@ -3549,9 +3371,9 @@ export default function PropertyDetailsPage() {
                           style={{
                             padding: '0.6rem 0.5rem',
                             borderRadius: '8px',
-                            border: `2px solid ${isSelected ? (p === 'high' ? '#DC2626' : p === 'medium' ? '#F59E0B' : '#3B82F6') : '#E2E8F0'}`,
-                            backgroundColor: isSelected ? (p === 'high' ? '#FEF2F2' : p === 'medium' ? '#FEF3C7' : '#EFF6FF') : '#FFFFFF',
-                            color: isSelected ? (p === 'high' ? '#DC2626' : p === 'medium' ? '#D97706' : '#2563EB') : '#64748B',
+                            border: `2px solid ${isSelected ? (p === 'high' ? 'var(--danger)' : p === 'medium' ? '#F59E0B' : 'var(--navy-700)') : 'var(--navy-100)'}`,
+                            backgroundColor: isSelected ? (p === 'high' ? 'var(--danger-bg)' : p === 'medium' ? 'var(--warning-bg)' : 'var(--navy-50)') : '#FFFFFF',
+                            color: isSelected ? (p === 'high' ? 'var(--danger)' : p === 'medium' ? 'var(--warning)' : 'var(--navy-900)') : 'var(--ink-muted)',
                             fontWeight: isSelected ? 800 : 600,
                             fontSize: '0.8rem',
                             cursor: 'pointer',
@@ -3581,7 +3403,7 @@ export default function PropertyDetailsPage() {
                       width: '100%',
                       padding: '0.75rem',
                       borderRadius: '10px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.85rem',
                       outline: 'none',
                       resize: 'vertical',
@@ -3598,7 +3420,7 @@ export default function PropertyDetailsPage() {
                     style={{
                       padding: '0.7rem 1.25rem',
                       borderRadius: '10px',
-                      backgroundColor: '#F1F5F9',
+                      backgroundColor: 'var(--surface-alt)',
                       color: 'var(--color-navy)',
                       fontWeight: 600,
                       fontSize: '0.9rem',
@@ -3615,7 +3437,7 @@ export default function PropertyDetailsPage() {
                     style={{
                       padding: '0.7rem 1.5rem',
                       borderRadius: '10px',
-                      backgroundColor: reportLoading ? '#94A3B8' : '#DC2626',
+                      backgroundColor: reportLoading ? 'var(--line-strong)' : 'var(--danger)',
                       color: '#FFFFFF',
                       fontWeight: 800,
                       fontSize: '0.9rem',
@@ -3639,8 +3461,8 @@ export default function PropertyDetailsPage() {
       <div className="property-mobile-bottom-bar" aria-label="Mobile booking action">
         <div className="property-mobile-bottom-bar-inner">
           <div className="property-mobile-bottom-price">
-            <span className="property-mobile-bottom-val">{Number(property.price || 0).toLocaleString()} {property.currency}</span>
-            <span className="property-mobile-bottom-period">/ {locale === 'ar' ? 'شهرياً' : 'mo'}</span>
+            <span className="property-mobile-bottom-val">{Number(property.price || 0).toLocaleString('en-US')} {currencyLabel}</span>
+            <span className="property-mobile-bottom-period">/ {locale === 'ar' ? 'شهريًا' : 'mo'}</span>
           </div>
           {!isFullyBooked && !isAdmin && !(isOwner && isThisOwnerProperty) ? (
             <button

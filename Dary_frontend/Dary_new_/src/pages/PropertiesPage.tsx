@@ -937,6 +937,10 @@ export default function PropertiesPage() {
           <div className="dary-main-filters-grid">
             {/* 1. Keyword / Location Search */}
             <div className="dary-search-box">
+              <svg className="dary-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
               <input
                 type="text"
                 className="dary-search-input"
@@ -963,6 +967,22 @@ export default function PropertiesPage() {
                 </button>
               )}
             </div>
+
+            {/* Mobile only: opens the filters sheet (the selects below are hidden on phones) */}
+            <button
+              type="button"
+              className="dary-mobile-filters-btn"
+              onClick={() => setMobileDrawerOpen(true)}
+              aria-label={locale === 'ar' ? 'الفلاتر' : 'Filters'}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              <span>{locale === 'ar' ? 'الفلاتر' : 'Filters'}</span>
+              {activeFiltersList.length > 0 && (
+                <span className="dary-mobile-filters-count">{activeFiltersList.length}</span>
+              )}
+            </button>
 
             {/* 2. Location (City / Governorate) */}
             <DarySelect
@@ -1030,6 +1050,11 @@ export default function PropertiesPage() {
                 className={`dary-quick-chip ${availableOnly ? 'is-active' : ''}`}
                 onClick={() => setAvailableOnly((prev) => !prev)}
               >
+                {availableOnly && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
                 {locale === 'ar' ? 'متاح للحجز الفوري' : 'Instant Booking'}
               </button>
 
@@ -1038,6 +1063,11 @@ export default function PropertiesPage() {
                 className={`dary-quick-chip ${isFurnished ? 'is-active' : ''}`}
                 onClick={() => setIsFurnished((prev) => !prev)}
               >
+                {isFurnished && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
                 {locale === 'ar' ? 'مفروش بالكامل' : 'Fully Furnished'}
               </button>
 
@@ -1046,6 +1076,11 @@ export default function PropertiesPage() {
                 className={`dary-quick-chip ${internetIncluded ? 'is-active' : ''}`}
                 onClick={() => setInternetIncluded((prev) => !prev)}
               >
+                {internetIncluded && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
                 {locale === 'ar' ? 'شامل الإنترنت (Wi-Fi)' : 'Wi-Fi Included'}
               </button>
 
@@ -1054,6 +1089,11 @@ export default function PropertiesPage() {
                 className={`dary-quick-chip ${billsIncluded ? 'is-active' : ''}`}
                 onClick={() => setBillsIncluded((prev) => !prev)}
               >
+                {billsIncluded && (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                )}
                 {locale === 'ar' ? 'شامل الفواتير' : 'Bills Included'}
               </button>
             </div>
@@ -1359,6 +1399,31 @@ export default function PropertiesPage() {
             </div>
 
             <div className="mobile-drawer-body">
+              {/* Quick toggles */}
+              <div className="mobile-drawer-chips">
+                {[
+                  { on: availableOnly, set: setAvailableOnly, ar: 'متاح للحجز', en: 'Available now' },
+                  { on: isFurnished, set: setIsFurnished, ar: 'مفروش', en: 'Furnished' },
+                  { on: internetIncluded, set: setInternetIncluded, ar: 'شامل الإنترنت', en: 'Wi-Fi included' },
+                  { on: billsIncluded, set: setBillsIncluded, ar: 'شامل الفواتير', en: 'Bills included' },
+                ].map((c) => (
+                  <button
+                    key={c.en}
+                    type="button"
+                    className={`dary-quick-chip ${c.on ? 'is-active' : ''}`}
+                    aria-pressed={c.on}
+                    onClick={() => c.set((prev: boolean) => !prev)}
+                  >
+                    {c.on && (
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    )}
+                    {locale === 'ar' ? c.ar : c.en}
+                  </button>
+                ))}
+              </div>
+
               {/* Location */}
               <div className="mobile-drawer-group">
                 <DarySelect
@@ -1440,6 +1505,15 @@ export default function PropertiesPage() {
                   options={propertyClassOptions}
                 />
               </div>
+              {/* Distance to university */}
+              <div className="mobile-drawer-group">
+                <DarySelect
+                  label={locale === 'ar' ? 'المسافة للجامعة' : 'Distance to University'}
+                  value={maxDistance}
+                  onChange={setMaxDistance}
+                  options={distanceOptions}
+                />
+              </div>
             </div>
 
             <div className="mobile-drawer-footer">
@@ -1455,7 +1529,11 @@ export default function PropertiesPage() {
                 className="mobile-drawer-apply-btn"
                 onClick={() => setMobileDrawerOpen(false)}
               >
-                {t.properties_apply_filters}
+                {loading
+                  ? t.properties_apply_filters
+                  : locale === 'ar'
+                  ? `اعرض ${sortedProperties.length} عقار`
+                  : `Show ${sortedProperties.length} properties`}
               </button>
             </div>
           </div>

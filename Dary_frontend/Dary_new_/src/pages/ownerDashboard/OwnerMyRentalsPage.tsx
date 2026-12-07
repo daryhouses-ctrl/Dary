@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -140,12 +141,12 @@ export default function OwnerMyRentalsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#DCFCE7',
-            color: '#15803D',
+            backgroundColor: 'var(--success-bg)',
+            color: 'var(--success)',
             border: '1px solid #86EFAC',
           }}
         >
-          {locale === 'ar' ? '🏁 مكتمل نهائياً' : '🏁 Closed'}
+          {locale === 'ar' ? 'مكتمل نهائياً' : 'Closed'}
         </span>
       );
     }
@@ -158,9 +159,9 @@ export default function OwnerMyRentalsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#E0E7FF',
-            color: '#3730A3',
-            border: '1px solid #C7D2FE',
+            backgroundColor: 'var(--navy-50)',
+            color: 'var(--navy-700)',
+            border: '1px solid var(--navy-100)',
           }}
         >
           {locale === 'ar' ? '✓ مؤكد ومعتمد' : '✓ Confirmed'}
@@ -181,7 +182,7 @@ export default function OwnerMyRentalsPage() {
             border: '1px solid #BAE6FD',
           }}
         >
-          {locale === 'ar' ? '📞 تم التواصل' : 'Contacted'}
+          {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
         </span>
       );
     }
@@ -194,12 +195,12 @@ export default function OwnerMyRentalsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#FEF9C3',
-            color: '#A16207',
+            backgroundColor: 'var(--warning-bg)',
+            color: 'var(--warning)',
             border: '1px solid #FEF08A',
           }}
         >
-          {locale === 'ar' ? '⏳ قيد الانتظار' : 'Pending'}
+          {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
         </span>
       );
     }
@@ -212,8 +213,8 @@ export default function OwnerMyRentalsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#FEE2E2',
-            color: '#B91C1C',
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
             border: '1px solid #FECACA',
           }}
         >
@@ -229,8 +230,8 @@ export default function OwnerMyRentalsPage() {
           borderRadius: '9999px',
           fontSize: '0.78rem',
           fontWeight: 700,
-          backgroundColor: '#F1F5F9',
-          color: '#475569',
+          backgroundColor: 'var(--surface-alt)',
+          color: 'var(--ink-muted)',
         }}
       >
         {status || '—'}
@@ -244,7 +245,7 @@ export default function OwnerMyRentalsPage() {
       <div className="dary-welcome-card" style={{ marginBottom: '1.5rem' }}>
         <div>
           <h1 className="dary-welcome-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>🧳</span>
+            <span><DIcon name="briefcase" /></span>
             <span>{locale === 'ar' ? 'حجوزاتي وإيجاراتي الشخصية' : 'My Personal Bookings & Rentals'}</span>
           </h1>
           <p className="dary-welcome-subtitle">
@@ -262,7 +263,7 @@ export default function OwnerMyRentalsPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              backgroundColor: '#16A34A',
+              backgroundColor: 'var(--success)',
               color: '#FFFFFF',
               textDecoration: 'none',
               padding: '0.65rem 1.25rem',
@@ -270,7 +271,7 @@ export default function OwnerMyRentalsPage() {
               fontWeight: 700,
             }}
           >
-            <span>🧭</span>
+            <span><DIcon name="compass" /></span>
             <span>{locale === 'ar' ? 'تصفح وحجز سكن جديد' : 'Browse & Book New Property'}</span>
           </Link>
 
@@ -287,7 +288,7 @@ export default function OwnerMyRentalsPage() {
               fontWeight: 700,
             }}
           >
-            <span>📥</span>
+            <span><DIcon name="inbox" /></span>
             <span>{locale === 'ar' ? 'طلبات الحجز الواردة على عقاراتي' : 'Incoming Bookings on My Properties'}</span>
           </Link>
         </div>
@@ -298,7 +299,7 @@ export default function OwnerMyRentalsPage() {
         style={{
           display: 'flex',
           gap: '0.5rem',
-          backgroundColor: '#F1F5F9',
+          backgroundColor: 'var(--surface-alt)',
           padding: '0.4rem',
           borderRadius: '12px',
           marginBottom: '1.5rem',
@@ -310,7 +311,7 @@ export default function OwnerMyRentalsPage() {
           style={{
             padding: '0.55rem 1.15rem',
             borderRadius: '9px',
-            backgroundColor: '#0B2A4A',
+            backgroundColor: 'var(--navy-900)',
             color: '#FFFFFF',
             fontWeight: 800,
             fontSize: '0.875rem',
@@ -321,7 +322,7 @@ export default function OwnerMyRentalsPage() {
             boxShadow: '0 2px 6px rgba(11, 42, 74, 0.2)',
           }}
         >
-          <span>🧳</span>
+          <span><DIcon name="briefcase" /></span>
           <span>{locale === 'ar' ? 'حجوزاتي الشخصية' : 'My Personal Bookings'}</span>
           <span
             style={{
@@ -342,7 +343,7 @@ export default function OwnerMyRentalsPage() {
             padding: '0.55rem 1.15rem',
             borderRadius: '9px',
             backgroundColor: 'transparent',
-            color: '#64748B',
+            color: 'var(--ink-muted)',
             fontWeight: 700,
             fontSize: '0.875rem',
             textDecoration: 'none',
@@ -351,7 +352,7 @@ export default function OwnerMyRentalsPage() {
             gap: '0.4rem',
           }}
         >
-          <span>📥</span>
+          <span><DIcon name="inbox" /></span>
           <span>{locale === 'ar' ? 'طلبات الحجز على عقاراتي' : 'Requests on My Properties'}</span>
         </Link>
       </div>
@@ -360,10 +361,10 @@ export default function OwnerMyRentalsPage() {
       <div className="dary-section-card">
         <div className="dary-section-header">
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
               {locale === 'ar' ? 'قائمة الحجوزات السارية والسابقة' : 'Current & Past Personal Bookings'}
             </h2>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'تفاصيل الغرف، التواريخ، الرسوم، وحالة الاعتماد والتواصل مع إدارة داري والمالك.'
                 : 'Room details, dates, pricing, and status updates.'}
@@ -376,9 +377,9 @@ export default function OwnerMyRentalsPage() {
             style={{
               padding: '0.5rem 1rem',
               borderRadius: '8px',
-              border: '1px solid #CBD5E1',
+              border: '1px solid var(--navy-100)',
               backgroundColor: '#FFFFFF',
-              color: '#0B2A4A',
+              color: 'var(--navy-900)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -387,14 +388,14 @@ export default function OwnerMyRentalsPage() {
               gap: '0.4rem',
             }}
           >
-            <span>🔄</span>
+            <span><DIcon name="refresh" /></span>
             <span>{locale === 'ar' ? 'تحديث' : 'Refresh'}</span>
           </button>
         </div>
 
         {/* Status Filter Tabs */}
         {rentals.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid var(--navy-100)', paddingBottom: '0.75rem' }}>
             {[
               { id: 'ALL', labelAr: 'كافة الحجوزات', labelEn: 'All Rentals', count: rentals.length },
               { id: 'PENDING', labelAr: 'قيد الانتظار', labelEn: 'Pending', count: rentals.filter((r) => (r.status || '').toUpperCase() === 'PENDING').length },
@@ -416,9 +417,9 @@ export default function OwnerMyRentalsPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid',
-                    borderColor: isActive ? 'var(--dary-navy)' : '#CBD5E1',
+                    borderColor: isActive ? 'var(--dary-navy)' : 'var(--navy-100)',
                     backgroundColor: isActive ? 'var(--dary-navy)' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : '#475569',
+                    color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     fontSize: '0.825rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -434,8 +435,8 @@ export default function OwnerMyRentalsPage() {
                       fontSize: '0.72rem',
                       padding: '0.1rem 0.4rem',
                       borderRadius: '999px',
-                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
-                      color: isActive ? '#FFFFFF' : '#64748B',
+                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : 'var(--surface-alt)',
+                      color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     }}
                   >
                     {tab.count}
@@ -447,13 +448,13 @@ export default function OwnerMyRentalsPage() {
         )}
 
         {loading ? (
-          <div style={{ padding: '3.5rem 0', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3.5rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 margin: '0 auto 1rem',
                 animation: 'spin 0.8s linear infinite',
@@ -476,18 +477,18 @@ export default function OwnerMyRentalsPage() {
             style={{
               padding: '3.5rem 1.5rem',
               textAlign: 'center',
-              backgroundColor: '#F8FAFC',
+              backgroundColor: 'var(--surface-alt)',
               borderRadius: '16px',
-              border: '1px dashed #CBD5E1',
+              border: '1px dashed var(--navy-100)',
             }}
           >
-            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>🧳</div>
-            <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0B2A4A', margin: '0 0 0.5rem' }}>
+            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}><DIcon name="briefcase" /></div>
+            <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--navy-900)', margin: '0 0 0.5rem' }}>
               {statusFilter === 'ALL'
                 ? (locale === 'ar' ? 'لم تقم بحجز أي عقار لنفسك حتى الآن' : 'No Personal Bookings Found')
                 : (locale === 'ar' ? 'لا توجد حجوزات شخصية بهذه الحالة' : 'No Bookings with this status')}
             </h4>
-            <p style={{ fontSize: '0.875rem', color: '#64748B', maxWidth: '460px', margin: '0 auto 1.5rem' }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', maxWidth: '460px', margin: '0 auto 1.5rem' }}>
               {statusFilter === 'ALL'
                 ? (locale === 'ar'
                     ? 'إذا كنت تبحث عن سكن لنفسك أو لإقامتك في مدينة أخرى، يمكنك تصفح كافة العقارات المتاحة وتقديم طلب حجز فوراً.'
@@ -520,7 +521,7 @@ export default function OwnerMyRentalsPage() {
                   textDecoration: 'none',
                 }}
               >
-                <span>🧭</span>
+                <span><DIcon name="compass" /></span>
                 <span>{locale === 'ar' ? 'تصفح العقارات المتاحة الآن' : 'Explore Properties Now'}</span>
               </Link>
             )}
@@ -534,7 +535,7 @@ export default function OwnerMyRentalsPage() {
                 <div
                   key={rental.id}
                   style={{
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--navy-100)',
                     borderRadius: '14px',
                     padding: '1.5rem',
                     backgroundColor: '#FFFFFF',
@@ -547,12 +548,12 @@ export default function OwnerMyRentalsPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
-                        <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0B2A4A', fontWeight: 800 }}>
+                        <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--navy-900)', fontWeight: 800 }}>
                           {rental.property?.title || (locale === 'ar' ? 'طلب حجز سكن' : 'Booking Request')}
                         </h3>
                         {getStatusBadge(rental.status)}
                       </div>
-                      <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748B' }}>
+                      <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
                         {rental.property?.city ? `${rental.property.city} • ` : ''}
                         {rental.property?.address || ''}
                       </p>
@@ -560,10 +561,10 @@ export default function OwnerMyRentalsPage() {
 
                     {(rental.totalPrice || rental.room?.pricePerBed || rental.property?.startingPrice || rental.property?.price) && (
                       <div style={{ textAlign: locale === 'ar' ? 'left' : 'right' }}>
-                        <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#2F6BFF' }}>
+                        <span style={{ fontSize: '1.35rem', fontWeight: 900, color: 'var(--navy-900)' }}>
                           {Number(rental.totalPrice || rental.room?.pricePerBed || rental.property?.startingPrice || rental.property?.price).toLocaleString()}
                         </span>
-                        <span style={{ fontSize: '0.8rem', color: '#64748B', marginInlineStart: '0.35rem' }}>
+                        <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', marginInlineStart: '0.35rem' }}>
                           {locale === 'ar' ? 'ج.م' : 'EGP'}
                         </span>
                       </div>
@@ -576,58 +577,58 @@ export default function OwnerMyRentalsPage() {
                       gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
                       gap: '0.75rem',
                       padding: '0.85rem 1rem',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                       borderRadius: '10px',
                       fontSize: '0.825rem',
                     }}
                   >
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'تاريخ الطلب' : 'Request Date'}</span>
-                      <strong style={{ color: '#0B2A4A' }}>
-                        {rental.createdAt ? new Date(rental.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'تاريخ الطلب' : 'Request Date'}</span>
+                      <strong style={{ color: 'var(--navy-900)' }}>
+                        {rental.createdAt ? new Date(rental.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                       </strong>
                     </div>
                     {rental.room?.roomType && (
                       <div>
-                        <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'نوع الغرفة' : 'Room Type'}</span>
-                        <strong style={{ color: '#0B2A4A' }}>{rental.room.roomType}</strong>
+                        <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'نوع الغرفة' : 'Room Type'}</span>
+                        <strong style={{ color: 'var(--navy-900)' }}>{rental.room.roomType}</strong>
                       </div>
                     )}
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'عدد الأسرة' : 'Beds Requested'}</span>
-                      <strong style={{ color: '#0B2A4A' }}>{rental.bedsRequested || 1}</strong>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'عدد الأسرة' : 'Beds Requested'}</span>
+                      <strong style={{ color: 'var(--navy-900)' }}>{rental.bedsRequested || 1}</strong>
                     </div>
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'فترة الحجز' : 'Stay Period'}</span>
-                      <strong style={{ color: '#0B2A4A' }}>
-                        {rental.startDate ? new Date(rental.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
-                        {rental.endDate ? ` → ${new Date(rental.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}` : ''}
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'فترة الحجز' : 'Stay Period'}</span>
+                      <strong style={{ color: 'var(--navy-900)' }}>
+                        {rental.startDate ? new Date(rental.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
+                        {rental.endDate ? ` → ${new Date(rental.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}` : ''}
                       </strong>
                     </div>
                     {rental.monthsCount && (
                       <div>
-                        <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'عدد الشهور' : 'Duration'}</span>
-                        <strong style={{ color: '#0B2A4A' }}>
+                        <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'عدد الشهور' : 'Duration'}</span>
+                        <strong style={{ color: 'var(--navy-900)' }}>
                           {rental.monthsCount} {locale === 'ar' ? 'شهر' : 'months'}
                         </strong>
                       </div>
                     )}
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'رقم الحجز' : 'Booking ID'}</span>
-                      <strong style={{ color: '#0B2A4A', fontFamily: 'monospace' }}>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'رقم الحجز' : 'Booking ID'}</span>
+                      <strong style={{ color: 'var(--navy-900)', fontFamily: 'monospace' }}>
                         {rental.id.slice(0, 8)}...
                       </strong>
                     </div>
                   </div>
 
                   {rental.note && (
-                    <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748B', backgroundColor: '#FFFBEB', padding: '0.5rem 0.75rem', borderRadius: '6px' }}>
+                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-muted)', backgroundColor: 'var(--warning-bg)', padding: '0.5rem 0.75rem', borderRadius: '6px' }}>
                       <strong>{locale === 'ar' ? 'ملاحظة: ' : 'Note: '}</strong>
                       {rental.note}
                     </p>
                   )}
 
-                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid #E2E8F0' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid var(--navy-100)' }}>
 
                     {/* Rate & Review Button (Only for CLOSED bookings) */}
                     {(rental.status || '').toUpperCase() === 'CLOSED' && (
@@ -656,7 +657,7 @@ export default function OwnerMyRentalsPage() {
                           boxShadow: '0 2px 6px rgba(245, 158, 11, 0.25)',
                         }}
                       >
-                        <span>⭐</span>
+                        <span><DIcon name="star" /></span>
                         <span>{locale === 'ar' ? 'تقييم السكن والمالك' : 'Review & Rate'}</span>
                       </button>
                     )}
@@ -668,9 +669,9 @@ export default function OwnerMyRentalsPage() {
                         style={{
                           padding: '0.5rem 1rem',
                           borderRadius: '8px',
-                          border: '1px solid #CBD5E1',
+                          border: '1px solid var(--navy-100)',
                           backgroundColor: '#FFFFFF',
-                          color: '#0B2A4A',
+                          color: 'var(--navy-900)',
                           fontSize: '0.85rem',
                           fontWeight: 600,
                           textDecoration: 'none',
@@ -691,8 +692,8 @@ export default function OwnerMyRentalsPage() {
                         style={{
                           padding: '0.5rem 1rem',
                           borderRadius: '8px',
-                          backgroundColor: '#FEE2E2',
-                          color: '#DC2626',
+                          backgroundColor: 'var(--danger-bg)',
+                          color: 'var(--danger)',
                           border: 'none',
                           fontSize: '0.85rem',
                           fontWeight: 600,
@@ -754,10 +755,10 @@ export default function OwnerMyRentalsPage() {
               boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)',
             }}
           >
-            <h3 style={{ margin: '0 0 0.5rem', color: '#0B2A4A', fontSize: '1.25rem', fontWeight: 700 }}>
+            <h3 style={{ margin: '0 0 0.5rem', color: 'var(--navy-900)', fontSize: '1.25rem', fontWeight: 700 }}>
               {locale === 'ar' ? 'تأكيد إلغاء الحجز' : 'Confirm Cancellation'}
             </h3>
-            <p style={{ margin: '0 0 1.25rem', fontSize: '0.875rem', color: '#64748B' }}>
+            <p style={{ margin: '0 0 1.25rem', fontSize: '0.875rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'هل أنت متأكد من رغبتك في إلغاء هذا الطلب؟ يرجى كتابة سبب الإلغاء أدناه.'
                 : 'Are you sure you want to cancel this booking request? Please specify the reason.'}
@@ -767,10 +768,10 @@ export default function OwnerMyRentalsPage() {
               <div
                 style={{
                   padding: '0.65rem 0.9rem',
-                  backgroundColor: '#FEF2F2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FCA5A5',
                   borderRadius: '8px',
-                  color: '#991B1B',
+                  color: 'var(--danger)',
                   fontSize: '0.85rem',
                   marginBottom: '1rem',
                 }}
@@ -792,7 +793,7 @@ export default function OwnerMyRentalsPage() {
                 width: '100%',
                 padding: '0.75rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.9rem',
                 fontFamily: 'inherit',
                 marginBottom: '1.5rem',
@@ -808,9 +809,9 @@ export default function OwnerMyRentalsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   fontWeight: 600,
                   fontSize: '0.875rem',
                   cursor: 'pointer',
@@ -825,7 +826,7 @@ export default function OwnerMyRentalsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
@@ -871,33 +872,33 @@ export default function OwnerMyRentalsPage() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ margin: 0, color: '#0B2A4A', fontSize: '1.25rem', fontWeight: 800 }}>
-                {locale === 'ar' ? 'تقييم تجربتك في هذا السكن ⭐' : 'Rate Your Stay ⭐'}
+              <h3 style={{ margin: 0, color: 'var(--navy-900)', fontSize: '1.25rem', fontWeight: 800 }}>
+                {locale === 'ar' ? 'تقييم تجربتك في هذا السكن ' : 'Rate Your Stay '}
               </h3>
               <button
                 type="button"
                 onClick={() => setReviewBooking(null)}
-                style={{ fontSize: '1.2rem', color: '#94A3B8', cursor: 'pointer', border: 'none', background: 'none' }}
+                style={{ fontSize: '1.2rem', color: 'var(--line-strong)', cursor: 'pointer', border: 'none', background: 'none' }}
               >
                 ✕
               </button>
             </div>
 
             {reviewSuccessMsg && (
-              <div style={{ padding: '0.75rem 1rem', backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', color: '#166534', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
+              <div style={{ padding: '0.75rem 1rem', backgroundColor: 'var(--success-bg)', border: '1px solid #BBF7D0', color: 'var(--success)', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
                 {reviewSuccessMsg}
               </div>
             )}
 
             {reviewErrorMsg && (
-              <div style={{ padding: '0.75rem 1rem', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
+              <div style={{ padding: '0.75rem 1rem', backgroundColor: 'var(--danger-bg)', border: '1px solid #FECACA', color: 'var(--danger)', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 700, marginBottom: '1rem' }}>
                 {reviewErrorMsg}
               </div>
             )}
 
             <form onSubmit={handleReviewSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.4rem' }}>
                   {locale === 'ar' ? 'تقييم العقار والخدمات (1 إلى 5):' : 'Property & Amenities Rating (1 to 5):'}
                 </label>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -911,7 +912,7 @@ export default function OwnerMyRentalsPage() {
                         background: 'none',
                         border: 'none',
                         cursor: 'pointer',
-                        color: star <= propertyRating ? '#F59E0B' : '#CBD5E1',
+                        color: star <= propertyRating ? '#F59E0B' : 'var(--navy-100)',
                       }}
                     >
                       ★
@@ -921,7 +922,7 @@ export default function OwnerMyRentalsPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.4rem' }}>
                   {locale === 'ar' ? 'تقييم تعاون مالك السكن (1 إلى 5):' : 'Owner Cooperation Rating (1 to 5):'}
                 </label>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -935,7 +936,7 @@ export default function OwnerMyRentalsPage() {
                         background: 'none',
                         border: 'none',
                         cursor: 'pointer',
-                        color: star <= ownerRating ? '#F59E0B' : '#CBD5E1',
+                        color: star <= ownerRating ? '#F59E0B' : 'var(--navy-100)',
                       }}
                     >
                       ★
@@ -945,7 +946,7 @@ export default function OwnerMyRentalsPage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.4rem' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.4rem' }}>
                   {locale === 'ar' ? 'تعليقك وملاحظاتك (اختياري):' : 'Comments & Feedback (Optional):'}
                 </label>
                 <textarea
@@ -957,7 +958,7 @@ export default function OwnerMyRentalsPage() {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--navy-100)',
                     fontSize: '0.875rem',
                     outline: 'none',
                   }}
@@ -971,9 +972,9 @@ export default function OwnerMyRentalsPage() {
                   style={{
                     padding: '0.6rem 1.25rem',
                     borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--navy-100)',
                     backgroundColor: '#FFFFFF',
-                    color: '#0B2A4A',
+                    color: 'var(--navy-900)',
                     fontWeight: 600,
                     fontSize: '0.875rem',
                     cursor: 'pointer',
@@ -997,7 +998,7 @@ export default function OwnerMyRentalsPage() {
                 >
                   {submittingReview
                     ? (locale === 'ar' ? 'جاري الإرسال...' : 'Submitting...')
-                    : (locale === 'ar' ? 'إرسال التقييم ⭐' : 'Submit Review ⭐')}
+                    : (locale === 'ar' ? 'إرسال التقييم ' : 'Submit Review ')}
                 </button>
               </div>
             </form>

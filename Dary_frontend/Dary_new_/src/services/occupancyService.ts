@@ -122,7 +122,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const year = parseInt(mmYyyy[2], 10);
       if (month >= 1 && month <= 12) {
         const d = new Date(year, month - 1, 1);
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'numeric',
         });
@@ -136,7 +136,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const month = parseInt(yyyyMm[2], 10);
       if (month >= 1 && month <= 12) {
         const d = new Date(year, month - 1, 1);
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'numeric',
         });
@@ -151,7 +151,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
       const year = parseInt(ddMmYyyy[3], 10);
       const d = new Date(year, month - 1, day);
       if (!isNaN(d.getTime())) {
-        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+        return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'numeric',
           day: 'numeric',
@@ -161,7 +161,7 @@ export function formatOccupancyDate(dateStr?: string | Date, loc: 'ar' | 'en' = 
 
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return String(dateStr);
-    return d.toLocaleDateString(loc === 'ar' ? 'ar-EG' : 'en-US', {
+    return d.toLocaleDateString(loc === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
       year: 'numeric',
       month: 'numeric',
       day: 'numeric',

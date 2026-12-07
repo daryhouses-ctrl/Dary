@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -102,9 +103,9 @@ export default function BookingDetailsModal({
       }
 
       const labels: Record<string, string> = {
-        CONTACTED: locale === 'ar' ? '📞 تم التواصل' : 'Contacted',
+        CONTACTED: locale === 'ar' ? 'تم التواصل' : 'Contacted',
         CONFIRMED: locale === 'ar' ? '✓ مؤكد ومعتمد (المبلغ معلق)' : 'Confirmed (Pending Revenue)',
-        CLOSED: locale === 'ar' ? '🏁 تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)',
+        CLOSED: locale === 'ar' ? 'تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)',
         CANCELLED: locale === 'ar' ? '✕ ملغي' : 'Cancelled',
       };
       setActionMsg({
@@ -137,12 +138,12 @@ export default function BookingDetailsModal({
             borderRadius: '9999px',
             fontSize: '0.8rem',
             fontWeight: 700,
-            backgroundColor: '#DCFCE7',
-            color: '#15803D',
+            backgroundColor: 'var(--success-bg)',
+            color: 'var(--success)',
             border: '1px solid #86EFAC',
           }}
         >
-          🏁 {locale === 'ar' ? 'تم الانتهاء (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)'}
+          {locale === 'ar' ? 'تم الانتهاء (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)'}
         </span>
       );
     }
@@ -154,9 +155,9 @@ export default function BookingDetailsModal({
             borderRadius: '9999px',
             fontSize: '0.8rem',
             fontWeight: 700,
-            backgroundColor: '#E0E7FF',
-            color: '#3730A3',
-            border: '1px solid #C7D2FE',
+            backgroundColor: 'var(--navy-50)',
+            color: 'var(--navy-700)',
+            border: '1px solid var(--navy-100)',
           }}
         >
           ✓ {locale === 'ar' ? 'مؤكد ومعتمد (المبلغ معلق)' : 'Confirmed (Pending Revenue)'}
@@ -176,7 +177,7 @@ export default function BookingDetailsModal({
             border: '1px solid #BAE6FD',
           }}
         >
-          📞 {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
+          {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
         </span>
       );
     }
@@ -188,12 +189,12 @@ export default function BookingDetailsModal({
             borderRadius: '9999px',
             fontSize: '0.8rem',
             fontWeight: 700,
-            backgroundColor: '#FEF9C3',
-            color: '#A16207',
+            backgroundColor: 'var(--warning-bg)',
+            color: 'var(--warning)',
             border: '1px solid #FEF08A',
           }}
         >
-          ⏳ {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
+          {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
         </span>
       );
     }
@@ -205,8 +206,8 @@ export default function BookingDetailsModal({
             borderRadius: '9999px',
             fontSize: '0.8rem',
             fontWeight: 700,
-            backgroundColor: '#FEE2E2',
-            color: '#B91C1C',
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
             border: '1px solid #FECACA',
           }}
         >
@@ -221,8 +222,8 @@ export default function BookingDetailsModal({
           borderRadius: '9999px',
           fontSize: '0.8rem',
           fontWeight: 700,
-          backgroundColor: '#F1F5F9',
-          color: '#475569',
+          backgroundColor: 'var(--surface-alt)',
+          color: 'var(--ink-muted)',
         }}
       >
         {status || '—'}
@@ -314,20 +315,20 @@ export default function BookingDetailsModal({
         <div
           style={{
             padding: '1.25rem 1.75rem',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--navy-100)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#F8FAFC',
+            backgroundColor: 'var(--surface-alt)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.4rem' }}>📋</span>
+            <span style={{ fontSize: '1.4rem' }}><DIcon name="clipboard" /></span>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0B2A4A' }}>
+              <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                 {locale === 'ar' ? 'تفاصيل طلب الحجز' : 'Booking Request Details'}
               </h3>
-              <span style={{ fontSize: '0.78rem', color: '#64748B', fontFamily: 'monospace' }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontFamily: 'monospace' }}>
                 ID: {bookingId}
               </span>
             </div>
@@ -341,7 +342,7 @@ export default function BookingDetailsModal({
               background: 'none',
               border: 'none',
               fontSize: '1.5rem',
-              color: '#94A3B8',
+              color: 'var(--line-strong)',
               cursor: 'pointer',
               padding: '0.25rem',
               lineHeight: 1,
@@ -358,8 +359,8 @@ export default function BookingDetailsModal({
               style={{
                 padding: '0.85rem 1rem',
                 borderRadius: '10px',
-                backgroundColor: actionMsg.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-                color: actionMsg.type === 'success' ? '#03543F' : '#9B1C1C',
+                backgroundColor: actionMsg.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+                color: actionMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
                 border: `1px solid ${actionMsg.type === 'success' ? '#31C48D' : '#F98080'}`,
                 fontWeight: 600,
                 fontSize: '0.875rem',
@@ -370,13 +371,13 @@ export default function BookingDetailsModal({
           )}
 
           {loading ? (
-            <div style={{ padding: '3rem 0', textAlign: 'center', color: '#64748B' }}>
+            <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
               <div
                 style={{
                   width: '36px',
                   height: '36px',
-                  border: '3px solid #E2E8F0',
-                  borderTopColor: '#0B2A4A',
+                  border: '3px solid var(--navy-100)',
+                  borderTopColor: 'var(--navy-900)',
                   borderRadius: '50%',
                   margin: '0 auto 1rem',
                   animation: 'spin 0.8s linear infinite',
@@ -387,7 +388,7 @@ export default function BookingDetailsModal({
               </p>
             </div>
           ) : error ? (
-            <div style={{ padding: '2rem 0', textAlign: 'center', color: '#DC2626' }}>
+            <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--danger)' }}>
               <p style={{ fontWeight: 700 }}>{error}</p>
               <button
                 type="button"
@@ -395,7 +396,7 @@ export default function BookingDetailsModal({
                 style={{
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   background: '#FFFFFF',
                   cursor: 'pointer',
                   fontWeight: 600,
@@ -416,38 +417,38 @@ export default function BookingDetailsModal({
               >
                 <div style={{ backgroundColor: '#F0F9FF', border: '1px solid #BAE6FD', borderRadius: '12px', padding: '1rem' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#0369A1', marginBottom: '0.25rem' }}>
-                    💰 {locale === 'ar' ? 'المبلغ الإجمالي' : 'Total Price'}
+                    {locale === 'ar' ? 'المبلغ الإجمالي' : 'Total Price'}
                   </div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0B2A4A' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                     {booking.totalPrice !== undefined ? Number(booking.totalPrice).toLocaleString() : '—'}
-                    <span style={{ fontSize: '0.75rem', marginInlineStart: '0.3rem', color: '#64748B' }}>
+                    <span style={{ fontSize: '0.75rem', marginInlineStart: '0.3rem', color: 'var(--ink-muted)' }}>
                       {locale === 'ar' ? 'ج.م' : 'EGP'}
                     </span>
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '0.25rem' }}>
-                    📅 {locale === 'ar' ? 'مدة الإقامة' : 'Stay Duration'}
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
+                    {locale === 'ar' ? 'مدة الإقامة' : 'Stay Duration'}
                   </div>
-                  <div style={{ fontSize: '1rem', fontWeight: 800, color: '#0B2A4A' }}>
+                  <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                     {booking.monthsCount ? `${booking.monthsCount} ${locale === 'ar' ? 'أشهر' : 'months'}` : '—'}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.15rem' }}>
-                    {booking.startDate ? new Date(booking.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : ''}
+                  <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
+                    {booking.startDate ? new Date(booking.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : ''}
                     {' → '}
-                    {booking.endDate ? new Date(booking.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : ''}
+                    {booking.endDate ? new Date(booking.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : ''}
                   </div>
                 </div>
 
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '0.25rem' }}>
-                    🛏️ {locale === 'ar' ? 'الأسرة المطلوبة' : 'Beds Requested'}
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '0.25rem' }}>
+                    {locale === 'ar' ? 'الأسرة المطلوبة' : 'Beds Requested'}
                   </div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0B2A4A' }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                     {booking.bedsRequested || 1}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
                     {booking.room?.roomType ? `${booking.room.roomType}` : ''}
                     {booking.room?.pricePerBed ? ` (${Number(booking.room.pricePerBed).toLocaleString()} ج.م/سرير)` : ''}
                   </div>
@@ -455,45 +456,45 @@ export default function BookingDetailsModal({
               </div>
 
               {/* 2. Property & Room Info */}
-              <div style={{ border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.25rem' }}>
-                <h4 style={{ margin: '0 0 0.85rem', fontSize: '0.95rem', fontWeight: 800, color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <span>🏢</span>
+              <div style={{ border: '1px solid var(--navy-100)', borderRadius: '14px', padding: '1.25rem' }}>
+                <h4 style={{ margin: '0 0 0.85rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <span><DIcon name="building" /></span>
                   <span>{locale === 'ar' ? 'بيانات السكن والعقار' : 'Property & Accommodation'}</span>
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', fontSize: '0.85rem' }}>
                   <div>
-                    <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'اسم العقار' : 'Property Title'}</span>
-                    <strong style={{ color: '#0B2A4A' }}>{propertyTitle}</strong>
+                    <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'اسم العقار' : 'Property Title'}</span>
+                    <strong style={{ color: 'var(--navy-900)' }}>{propertyTitle}</strong>
                   </div>
                   <div>
-                    <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'الموقع' : 'Location'}</span>
-                    <strong style={{ color: '#0B2A4A' }}>
+                    <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'الموقع' : 'Location'}</span>
+                    <strong style={{ color: 'var(--navy-900)' }}>
                       {propertyCity} {propertyDistrict ? `• ${propertyDistrict}` : ''} {propertyAddress ? `(${propertyAddress})` : ''}
                     </strong>
                   </div>
                   {ownerName && (
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'مالك العقار' : 'Owner'}</span>
-                      <strong style={{ color: '#0B2A4A' }}>{ownerName}</strong>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'مالك العقار' : 'Owner'}</span>
+                      <strong style={{ color: 'var(--navy-900)' }}>{ownerName}</strong>
                       {cleanOwnerPhone && role === 'admin' && (
                         <a
                           href={`https://wa.me/${cleanOwnerPhone}`}
                           target="_blank"
                           rel="noreferrer"
-                          style={{ marginInlineStart: '0.5rem', color: '#15803D', fontSize: '0.75rem', textDecoration: 'underline' }}
+                          style={{ marginInlineStart: '0.5rem', color: 'var(--success)', fontSize: '0.75rem', textDecoration: 'underline' }}
                         >
-                          💬 واتساب
+                          واتساب
                         </a>
                       )}
                     </div>
                   )}
                   {booking.property?.id && (
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'رابط العقار' : 'Property Page'}</span>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'رابط العقار' : 'Property Page'}</span>
                       <Link
                         to={`/properties/${booking.property.id}`}
                         target="_blank"
-                        style={{ color: '#2F6BFF', fontWeight: 700, textDecoration: 'underline' }}
+                        style={{ color: 'var(--navy-900)', fontWeight: 700, textDecoration: 'underline' }}
                       >
                         {locale === 'ar' ? 'فتح صفحة السكن ↗' : 'View Property ↗'}
                       </Link>
@@ -503,31 +504,31 @@ export default function BookingDetailsModal({
               </div>
 
               {/* 3. Tenant Info */}
-              <div style={{ border: '1px solid #E2E8F0', borderRadius: '14px', padding: '1.25rem' }}>
-                <h4 style={{ margin: '0 0 0.85rem', fontSize: '0.95rem', fontWeight: 800, color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <span>👤</span>
+              <div style={{ border: '1px solid var(--navy-100)', borderRadius: '14px', padding: '1.25rem' }}>
+                <h4 style={{ margin: '0 0 0.85rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <span><DIcon name="user" /></span>
                   <span>{locale === 'ar' ? 'بيانات المستأجر (الطالب)' : 'Tenant Details'}</span>
                 </h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', fontSize: '0.85rem' }}>
                   <div>
-                    <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'الاسم' : 'Name'}</span>
-                    <strong style={{ color: '#0B2A4A' }}>{tenantName}</strong>
+                    <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'الاسم' : 'Name'}</span>
+                    <strong style={{ color: 'var(--navy-900)' }}>{tenantName}</strong>
                   </div>
                   {booking.tenant?.email && (
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
-                      <strong style={{ color: '#0B2A4A' }}>{booking.tenant.email}</strong>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}</span>
+                      <strong style={{ color: 'var(--navy-900)' }}>{booking.tenant.email}</strong>
                     </div>
                   )}
                   {cleanTenantPhone && (
                     <div>
-                      <span style={{ color: '#64748B', display: 'block' }}>{locale === 'ar' ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp'}</span>
+                      <span style={{ color: 'var(--ink-muted)', display: 'block' }}>{locale === 'ar' ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp'}</span>
                       <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginTop: '0.2rem' }}>
                         <a
                           href={`tel:${cleanTenantPhone}`}
-                          style={{ color: '#0B2A4A', fontWeight: 700, textDecoration: 'none' }}
+                          style={{ color: 'var(--navy-900)', fontWeight: 700, textDecoration: 'none' }}
                         >
-                          📞 {tenantPhone}
+                          {tenantPhone}
                         </a>
                         <a
                           href={`https://wa.me/${cleanTenantPhone}`}
@@ -536,14 +537,14 @@ export default function BookingDetailsModal({
                           style={{
                             padding: '0.15rem 0.5rem',
                             borderRadius: '6px',
-                            backgroundColor: '#DCFCE7',
-                            color: '#15803D',
+                            backgroundColor: 'var(--success-bg)',
+                            color: 'var(--success)',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             textDecoration: 'none',
                           }}
                         >
-                          💬 واتساب
+                          واتساب
                         </a>
                       </div>
                     </div>
@@ -560,17 +561,17 @@ export default function BookingDetailsModal({
                 }}
               >
                 {/* Admin Assignment Block */}
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1rem' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', marginBottom: '0.35rem' }}>
-                    🛡️ {locale === 'ar' ? 'المشرف المسؤول من داري:' : 'Assigned Admin:'}
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '0.35rem' }}>
+                    {locale === 'ar' ? 'المشرف المسؤول من داري:' : 'Assigned Admin:'}
                   </div>
                   {assignedAdminName ? (
-                    <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0B2A4A' }}>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                       ✓ {assignedAdminName}
                     </div>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '0.825rem', color: '#B45309', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.825rem', color: 'var(--warning)', fontWeight: 600 }}>
                         {locale === 'ar' ? 'لم يتم التعيين لمشرف محدد بعد' : 'Not assigned yet'}
                       </span>
                       {role === 'admin' && (
@@ -581,15 +582,15 @@ export default function BookingDetailsModal({
                           style={{
                             padding: '0.3rem 0.65rem',
                             borderRadius: '6px',
-                            border: '1px solid #2F6BFF',
-                            backgroundColor: '#EFF6FF',
-                            color: '#1D4ED8',
+                            border: '1px solid var(--navy-900)',
+                            backgroundColor: 'var(--navy-50)',
+                            color: 'var(--navy-700)',
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             cursor: actionLoading ? 'not-allowed' : 'pointer',
                           }}
                         >
-                          {locale === 'ar' ? '🙋‍♂️ تعيين لي الآن' : 'Assign to Me'}
+                          {locale === 'ar' ? '‍تعيين لي الآن' : 'Assign to Me'}
                         </button>
                       )}
                     </div>
@@ -597,16 +598,16 @@ export default function BookingDetailsModal({
                 </div>
 
                 {/* Contract Status Block */}
-                <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '1rem' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569', marginBottom: '0.35rem' }}>
-                    📑 {locale === 'ar' ? 'حالة العقد الإلكتروني:' : 'Contract Status:'}
+                <div style={{ backgroundColor: 'var(--surface-alt)', border: '1px solid var(--navy-100)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '0.35rem' }}>
+                    {locale === 'ar' ? 'حالة العقد الإلكتروني:' : 'Contract Status:'}
                   </div>
                   {booking.contract ? (
-                    <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#15803D' }}>
+                    <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--success)' }}>
                       ✓ {booking.contract.status || 'ACTIVE'}
                     </div>
                   ) : (
-                    <div style={{ fontSize: '0.825rem', color: '#64748B' }}>
+                    <div style={{ fontSize: '0.825rem', color: 'var(--ink-muted)' }}>
                       {locale === 'ar' ? 'يتم إصدار العقد تلقائياً عند إتمام وتأكيد الحجز' : 'Issued automatically upon confirmation'}
                     </div>
                   )}
@@ -615,9 +616,9 @@ export default function BookingDetailsModal({
 
               {/* 5. Notes & Creation Timestamps */}
               {booking.note && (
-                <div style={{ backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '10px', padding: '0.85rem 1rem' }}>
-                  <strong style={{ fontSize: '0.8rem', color: '#92400E', display: 'block', marginBottom: '0.2rem' }}>
-                    📝 {locale === 'ar' ? 'ملاحظات وتفاصيل إضافية من الطالب:' : 'Tenant Notes:'}
+                <div style={{ backgroundColor: 'var(--warning-bg)', border: '1px solid #FDE68A', borderRadius: '10px', padding: '0.85rem 1rem' }}>
+                  <strong style={{ fontSize: '0.8rem', color: 'var(--warning)', display: 'block', marginBottom: '0.2rem' }}>
+                    {locale === 'ar' ? 'ملاحظات وتفاصيل إضافية من الطالب:' : 'Tenant Notes:'}
                   </strong>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350F', lineHeight: 1.5 }}>
                     {booking.note}
@@ -627,8 +628,8 @@ export default function BookingDetailsModal({
 
               {/* Cancel Input Modal/Block */}
               {showCancelInput && (
-                <div style={{ backgroundColor: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '12px', padding: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#991B1B', marginBottom: '0.35rem' }}>
+                <div style={{ backgroundColor: 'var(--danger-bg)', border: '1px solid #FECACA', borderRadius: '12px', padding: '1rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--danger)', marginBottom: '0.35rem' }}>
                     {locale === 'ar' ? 'سبب إلغاء الحجز *' : 'Cancellation Reason *'}
                   </label>
                   <textarea
@@ -653,7 +654,7 @@ export default function BookingDetailsModal({
                       style={{
                         padding: '0.4rem 0.85rem',
                         borderRadius: '6px',
-                        border: '1px solid #CBD5E1',
+                        border: '1px solid var(--navy-100)',
                         backgroundColor: '#FFFFFF',
                         fontSize: '0.8rem',
                         cursor: 'pointer',
@@ -669,7 +670,7 @@ export default function BookingDetailsModal({
                         padding: '0.4rem 0.85rem',
                         borderRadius: '6px',
                         border: 'none',
-                        backgroundColor: '#DC2626',
+                        backgroundColor: 'var(--danger)',
                         color: '#FFFFFF',
                         fontSize: '0.8rem',
                         fontWeight: 700,
@@ -689,8 +690,8 @@ export default function BookingDetailsModal({
         <div
           style={{
             padding: '1rem 1.75rem',
-            borderTop: '1px solid #E2E8F0',
-            backgroundColor: '#F8FAFC',
+            borderTop: '1px solid var(--navy-100)',
+            backgroundColor: 'var(--surface-alt)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -717,7 +718,7 @@ export default function BookingDetailsModal({
                     cursor: actionLoading ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  📞 {locale === 'ar' ? 'تم التواصل' : 'Mark Contacted'}
+                  {locale === 'ar' ? 'تم التواصل' : 'Mark Contacted'}
                 </button>
               )}
 
@@ -729,9 +730,9 @@ export default function BookingDetailsModal({
                   style={{
                     padding: '0.45rem 0.85rem',
                     borderRadius: '8px',
-                    border: '1px solid #16A34A',
-                    backgroundColor: '#DCFCE7',
-                    color: '#15803D',
+                    border: '1px solid var(--success)',
+                    backgroundColor: 'var(--success-bg)',
+                    color: 'var(--success)',
                     fontSize: '0.8rem',
                     fontWeight: 700,
                     cursor: actionLoading ? 'not-allowed' : 'pointer',
@@ -749,15 +750,15 @@ export default function BookingDetailsModal({
                   style={{
                     padding: '0.45rem 0.85rem',
                     borderRadius: '8px',
-                    border: '1px solid #15803D',
-                    backgroundColor: '#16A34A',
+                    border: '1px solid var(--success)',
+                    backgroundColor: 'var(--success)',
                     color: '#FFFFFF',
                     fontSize: '0.8rem',
                     fontWeight: 700,
                     cursor: actionLoading ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  {locale === 'ar' ? '🏁 إتمام الحجز نهائياً / تفعيل العقد' : '🏁 Finalize Booking / Activate Contract'}
+                  {locale === 'ar' ? 'إتمام الحجز نهائياً / تفعيل العقد' : 'Finalize Booking / Activate Contract'}
                 </button>
               )}
 
@@ -770,8 +771,8 @@ export default function BookingDetailsModal({
                     padding: '0.45rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid #FCA5A5',
-                    backgroundColor: '#FEF2F2',
-                    color: '#DC2626',
+                    backgroundColor: 'var(--danger-bg)',
+                    color: 'var(--danger)',
                     fontSize: '0.8rem',
                     fontWeight: 700,
                     cursor: actionLoading ? 'not-allowed' : 'pointer',
@@ -790,8 +791,8 @@ export default function BookingDetailsModal({
                 padding: '0.45rem 0.85rem',
                 borderRadius: '8px',
                 border: '1px solid #FCA5A5',
-                backgroundColor: '#FEF2F2',
-                color: '#DC2626',
+                backgroundColor: 'var(--danger-bg)',
+                color: 'var(--danger)',
                 fontSize: '0.8rem',
                 fontWeight: 700,
                 cursor: actionLoading ? 'not-allowed' : 'pointer',
@@ -809,9 +810,9 @@ export default function BookingDetailsModal({
             style={{
               padding: '0.55rem 1.25rem',
               borderRadius: '8px',
-              border: '1px solid #CBD5E1',
+              border: '1px solid var(--navy-100)',
               backgroundColor: '#FFFFFF',
-              color: '#475569',
+              color: 'var(--ink-muted)',
               fontWeight: 700,
               fontSize: '0.85rem',
               cursor: 'pointer',

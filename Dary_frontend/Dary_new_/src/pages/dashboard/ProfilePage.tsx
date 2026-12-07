@@ -310,10 +310,10 @@ export default function ProfilePage() {
     return (
       <div className="dary-section-card">
         <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '2rem' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#E2E8F0', animation: 'pulse 1.5s infinite' }} />
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: 'var(--navy-100)', animation: 'pulse 1.5s infinite' }} />
           <div>
-            <div style={{ width: '180px', height: '24px', backgroundColor: '#E2E8F0', borderRadius: '6px', marginBottom: '8px' }} />
-            <div style={{ width: '120px', height: '16px', backgroundColor: '#E2E8F0', borderRadius: '4px' }} />
+            <div style={{ width: '180px', height: '24px', backgroundColor: 'var(--navy-100)', borderRadius: '6px', marginBottom: '8px' }} />
+            <div style={{ width: '120px', height: '16px', backgroundColor: 'var(--navy-100)', borderRadius: '4px' }} />
           </div>
         </div>
       </div>
@@ -341,9 +341,9 @@ export default function ProfilePage() {
           <div
             style={{
               padding: '0.85rem 1.25rem',
-              backgroundColor: '#ECFDF5',
+              backgroundColor: 'var(--success-bg)',
               border: '1px solid #A7F3D0',
-              color: '#065F46',
+              color: 'var(--success)',
               borderRadius: '8px',
               fontSize: '0.9rem',
               fontWeight: 600,
@@ -374,7 +374,7 @@ export default function ProfilePage() {
                 height: '84px',
                 borderRadius: '50%',
                 objectFit: 'cover',
-                border: '3px solid #0B2A4A',
+                border: '3px solid var(--navy-900)',
               }}
             />
           ) : (
@@ -383,7 +383,7 @@ export default function ProfilePage() {
                 width: '84px',
                 height: '84px',
                 borderRadius: '50%',
-                backgroundColor: '#0B2A4A',
+                backgroundColor: 'var(--navy-900)',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
@@ -402,7 +402,7 @@ export default function ProfilePage() {
                 style={{
                   padding: '0.5rem 1rem',
                   borderRadius: '8px',
-                  backgroundColor: '#2F6BFF',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontSize: '0.85rem',
                   fontWeight: 600,
@@ -434,9 +434,9 @@ export default function ProfilePage() {
                   style={{
                     padding: '0.5rem 1rem',
                     borderRadius: '8px',
-                    backgroundColor: '#F1F5F9',
-                    color: '#EF4444',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: 'var(--surface-alt)',
+                    color: 'var(--danger)',
+                    border: '1px solid var(--navy-100)',
                     fontSize: '0.85rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -477,7 +477,7 @@ export default function ProfilePage() {
                   padding: '0.7rem 0.9rem',
                   borderRadius: '8px',
                   border: '1px solid var(--dary-border)',
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: 'var(--surface-alt)',
                   color: 'var(--dary-muted)',
                   fontSize: '0.9rem',
                 }}
@@ -499,7 +499,7 @@ export default function ProfilePage() {
                   padding: '0.7rem 0.9rem',
                   borderRadius: '8px',
                   border: '1px solid var(--dary-border)',
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: 'var(--surface-alt)',
                   color: 'var(--dary-muted)',
                   fontSize: '0.9rem',
                 }}
@@ -522,7 +522,7 @@ export default function ProfilePage() {
                     padding: '0.7rem 0.9rem',
                     borderRadius: '8px',
                     border: '1px solid var(--dary-border)',
-                    backgroundColor: '#F8FAFC',
+                    backgroundColor: 'var(--surface-alt)',
                     color: 'var(--dary-muted)',
                     fontSize: '0.9rem',
                   }}
@@ -758,7 +758,7 @@ export default function ProfilePage() {
                 university: formData.university,
                 governorate: formData.country,
               }}
-              title={locale === 'ar' ? '📍 موقعي الجغرافي والأماكن القريبة مني' : '📍 My GPS Location & Nearby Places'}
+              title={locale === 'ar' ? 'موقعي الجغرافي والأماكن القريبة مني' : 'My GPS Location & Nearby Places'}
               subtitle={formData.address || formData.city || formData.university || ''}
               height="340px"
               editable={true}
@@ -836,8 +836,8 @@ export default function ProfilePage() {
                 width: '38px',
                 height: '38px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(47, 107, 255, 0.08)',
-                color: 'var(--dary-blue, #2F6BFF)',
+                backgroundColor: 'rgba(11, 42, 74, 0.08)',
+                color: 'var(--dary-blue, var(--navy-900))',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -850,10 +850,10 @@ export default function ProfilePage() {
               </svg>
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--dary-navy, #0B2A4A)', fontWeight: 700 }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--dary-navy, var(--navy-900))', fontWeight: 700 }}>
                 {t.sec_title}
               </h3>
-              <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: '#64748B' }}>
+              <p style={{ margin: '0.2rem 0 0', fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
                 {t.sec_subtitle}
               </p>
             </div>
@@ -863,9 +863,9 @@ export default function ProfilePage() {
         {/* 1. Password Recovery / Reset Card */}
         <div
           style={{
-            backgroundColor: '#F8FAFC',
+            backgroundColor: 'var(--surface-alt)',
             borderRadius: '12px',
-            border: '1px solid #E2E8F0',
+            border: '1px solid var(--navy-100)',
             padding: '1.5rem',
             marginBottom: '1.25rem',
           }}
@@ -873,7 +873,7 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ flex: '1 1 320px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--dary-navy, #0B2A4A)' }}>
+                <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: 'var(--dary-navy, var(--navy-900))' }}>
                   {t.sec_pwd_title}
                 </h4>
                 <span
@@ -881,8 +881,8 @@ export default function ProfilePage() {
                     fontSize: '0.75rem',
                     padding: '0.2rem 0.6rem',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(47, 107, 255, 0.1)',
-                    color: 'var(--dary-blue, #2F6BFF)',
+                    backgroundColor: 'rgba(11, 42, 74, 0.1)',
+                    color: 'var(--dary-blue, var(--navy-900))',
                     fontWeight: 600,
                   }}
                 >
@@ -890,15 +890,15 @@ export default function ProfilePage() {
                 </span>
               </div>
 
-              <p style={{ margin: 0, fontSize: '0.875rem', color: '#475569', lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ink-muted)', lineHeight: 1.6 }}>
                 {t.sec_pwd_desc}
               </p>
 
-              <div style={{ marginTop: '0.6rem', fontSize: '0.82rem', color: '#64748B' }}>
-                <span style={{ fontWeight: 600, color: 'var(--dary-navy, #0B2A4A)' }}>
+              <div style={{ marginTop: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                <span style={{ fontWeight: 600, color: 'var(--dary-navy, var(--navy-900))' }}>
                   {locale === 'ar' ? 'البريد المرتبط:' : 'Registered email:'}
                 </span>{' '}
-                <span style={{ fontFamily: 'monospace', color: '#334155' }}>
+                <span style={{ fontFamily: 'monospace', color: 'var(--navy-900)' }}>
                   {formData.email || user?.email || '—'}
                 </span>
               </div>
@@ -942,7 +942,7 @@ export default function ProfilePage() {
                 to="/forgot-password"
                 style={{
                   fontSize: '0.82rem',
-                  color: 'var(--dary-blue, #2F6BFF)',
+                  color: 'var(--dary-blue, var(--navy-900))',
                   textDecoration: 'none',
                   fontWeight: 600,
                   display: 'inline-flex',
@@ -961,10 +961,10 @@ export default function ProfilePage() {
               style={{
                 marginTop: '1rem',
                 padding: '0.75rem 1rem',
-                backgroundColor: '#ECFDF5',
+                backgroundColor: 'var(--success-bg)',
                 border: '1px solid #A7F3D0',
                 borderRadius: '8px',
-                color: '#065F46',
+                color: 'var(--success)',
                 fontSize: '0.85rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -983,10 +983,10 @@ export default function ProfilePage() {
               style={{
                 marginTop: '1rem',
                 padding: '0.75rem 1rem',
-                backgroundColor: '#FEF2F2',
+                backgroundColor: 'var(--danger-bg)',
                 border: '1px solid #FECACA',
                 borderRadius: '8px',
-                color: '#991B1B',
+                color: 'var(--danger)',
                 fontSize: '0.85rem',
               }}
             >
@@ -998,9 +998,9 @@ export default function ProfilePage() {
         {/* 2. Account Deletion Card */}
         <div
           style={{
-            backgroundColor: hasDeletePermission ? '#FFFBFB' : '#F8FAFC',
+            backgroundColor: hasDeletePermission ? '#FFFBFB' : 'var(--surface-alt)',
             borderRadius: '12px',
-            border: hasDeletePermission ? '1px solid #FEE2E2' : '1px solid #E2E8F0',
+            border: hasDeletePermission ? '1px solid var(--danger-bg)' : '1px solid var(--navy-100)',
             padding: '1.5rem',
           }}
         >
@@ -1012,7 +1012,7 @@ export default function ProfilePage() {
                     margin: 0,
                     fontSize: '0.98rem',
                     fontWeight: 700,
-                    color: hasDeletePermission ? '#991B1B' : 'var(--dary-navy, #0B2A4A)',
+                    color: hasDeletePermission ? 'var(--danger)' : 'var(--dary-navy, var(--navy-900))',
                   }}
                 >
                   {t.sec_del_title}
@@ -1024,8 +1024,8 @@ export default function ProfilePage() {
                       fontSize: '0.75rem',
                       padding: '0.2rem 0.6rem',
                       borderRadius: '999px',
-                      backgroundColor: '#FEF3C7',
-                      color: '#92400E',
+                      backgroundColor: 'var(--warning-bg)',
+                      color: 'var(--warning)',
                       fontWeight: 600,
                     }}
                   >
@@ -1039,7 +1039,7 @@ export default function ProfilePage() {
                   {t.sec_del_desc}
                 </p>
               ) : (
-                <p style={{ margin: 0, fontSize: '0.875rem', color: '#475569', lineHeight: 1.6 }}>
+                <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ink-muted)', lineHeight: 1.6 }}>
                   {t.sec_del_perm_pending_desc}
                 </p>
               )}
@@ -1060,9 +1060,9 @@ export default function ProfilePage() {
                     fontSize: '0.875rem',
                     fontWeight: 600,
                     borderRadius: '8px',
-                    border: '1px solid #DC2626',
+                    border: '1px solid var(--danger)',
                     backgroundColor: '#FFFFFF',
-                    color: '#DC2626',
+                    color: 'var(--danger)',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1070,12 +1070,12 @@ export default function ProfilePage() {
                     transition: 'all 0.2s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#DC2626';
+                    e.currentTarget.style.backgroundColor = 'var(--danger)';
                     e.currentTarget.style.color = '#FFFFFF';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = '#FFFFFF';
-                    e.currentTarget.style.color = '#DC2626';
+                    e.currentTarget.style.color = 'var(--danger)';
                   }}
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1092,9 +1092,9 @@ export default function ProfilePage() {
                     fontSize: '0.875rem',
                     fontWeight: 600,
                     borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--navy-100)',
                     backgroundColor: '#FFFFFF',
-                    color: 'var(--dary-navy, #0B2A4A)',
+                    color: 'var(--dary-navy, var(--navy-900))',
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -1145,7 +1145,7 @@ export default function ProfilePage() {
               padding: '2rem',
               boxShadow: '0 25px 50px -12px rgba(11, 42, 74, 0.25)',
               textAlign: 'start',
-              border: '1px solid #FEE2E2',
+              border: '1px solid var(--danger-bg)',
             }}
           >
             {/* Header with warning icon */}
@@ -1155,8 +1155,8 @@ export default function ProfilePage() {
                   width: '44px',
                   height: '44px',
                   borderRadius: '12px',
-                  backgroundColor: '#FEF2F2',
-                  color: '#DC2626',
+                  backgroundColor: 'var(--danger-bg)',
+                  color: 'var(--danger)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1171,10 +1171,10 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <h3 id="delete-account-title" style={{ margin: 0, fontSize: '1.25rem', color: '#991B1B', fontWeight: 800 }}>
+                <h3 id="delete-account-title" style={{ margin: 0, fontSize: '1.25rem', color: 'var(--danger)', fontWeight: 800 }}>
                   {t.sec_del_modal_title}
                 </h3>
-                <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: '#64748B' }}>
+                <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                   DELETE /auth/delete
                 </p>
               </div>
@@ -1183,14 +1183,14 @@ export default function ProfilePage() {
             {/* Warning copy */}
             <div
               style={{
-                backgroundColor: '#FEF2F2',
+                backgroundColor: 'var(--danger-bg)',
                 border: '1px solid #FECACA',
                 borderRadius: '10px',
                 padding: '1rem',
                 marginBottom: '1.25rem',
               }}
             >
-              <p style={{ margin: 0, fontSize: '0.92rem', color: '#991B1B', fontWeight: 700, lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--danger)', fontWeight: 700, lineHeight: 1.5 }}>
                 {t.sec_del_modal_warning}
               </p>
               <p style={{ margin: '0.5rem 0 0', fontSize: '0.82rem', color: '#7F1D1D', lineHeight: 1.5 }}>
@@ -1209,7 +1209,7 @@ export default function ProfilePage() {
                   gap: '0.6rem',
                   cursor: 'pointer',
                   fontSize: '0.85rem',
-                  color: 'var(--dary-navy, #0B2A4A)',
+                  color: 'var(--dary-navy, var(--navy-900))',
                   fontWeight: 600,
                   userSelect: 'none',
                 }}
@@ -1221,7 +1221,7 @@ export default function ProfilePage() {
                   disabled={isDeletingAccount}
                   style={{
                     marginTop: '0.2rem',
-                    accentColor: '#DC2626',
+                    accentColor: 'var(--danger)',
                     width: '16px',
                     height: '16px',
                     cursor: 'pointer',
@@ -1242,7 +1242,7 @@ export default function ProfilePage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   marginBottom: '0.4rem',
                 }}
               >
@@ -1258,7 +1258,7 @@ export default function ProfilePage() {
                   width: '100%',
                   padding: '0.65rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.9rem',
                   fontFamily: 'monospace',
                   letterSpacing: '1px',
@@ -1272,10 +1272,10 @@ export default function ProfilePage() {
                 style={{
                   marginBottom: '1.25rem',
                   padding: '0.75rem 1rem',
-                  backgroundColor: '#FEF2F2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FECACA',
                   borderRadius: '8px',
-                  color: '#991B1B',
+                  color: 'var(--danger)',
                   fontSize: '0.85rem',
                 }}
               >
@@ -1292,9 +1292,9 @@ export default function ProfilePage() {
                 style={{
                   padding: '0.65rem 1.25rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#475569',
+                  color: 'var(--ink-muted)',
                   fontSize: '0.875rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -1320,8 +1320,8 @@ export default function ProfilePage() {
                     deleteCheckbox &&
                     (deleteConfirmText.trim().toUpperCase() === 'DELETE' ||
                       deleteConfirmText.trim() === 'حذف')
-                      ? '#DC2626'
-                      : '#94A3B8',
+                      ? 'var(--danger)'
+                      : 'var(--line-strong)',
                   color: '#FFFFFF',
                   fontSize: '0.875rem',
                   fontWeight: 600,

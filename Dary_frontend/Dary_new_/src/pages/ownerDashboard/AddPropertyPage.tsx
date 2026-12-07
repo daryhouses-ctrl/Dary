@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -155,8 +156,8 @@ export default function AddPropertyPage() {
         type: 'success',
         text:
           locale === 'ar'
-            ? `✅ تم تحديد الموقع على الخريطة وملء جميع الحقول تلقائياً: ${labelText}`
-            : `✅ Pinned on GPS and auto-filled all fields: ${labelText}`,
+            ? `تم تحديد الموقع على الخريطة وملء جميع الحقول تلقائياً: ${labelText}`
+            : `Pinned on GPS and auto-filled all fields: ${labelText}`,
       });
     } finally {
       setResolvingAddress(false);
@@ -193,8 +194,8 @@ export default function AddPropertyPage() {
           type: 'success',
           text:
             locale === 'ar'
-              ? `✅ تم تحديد العنوان على الـ GPS وملء جميع الخانات تلقائياً: ${resolved.address}`
-              : `✅ Located on GPS & auto-filled all fields: ${resolved.address}`,
+              ? `تم تحديد العنوان على الـ GPS وملء جميع الخانات تلقائياً: ${resolved.address}`
+              : `Located on GPS & auto-filled all fields: ${resolved.address}`,
         });
       } else {
         setAddressResolveMsg({
@@ -491,7 +492,7 @@ export default function AddPropertyPage() {
             <span>{locale === 'ar' ? 'إضافة عقار جديد' : 'New Property'}</span>
           </div>
           <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--dary-navy)', margin: 0 }}>
-            {locale === 'ar' ? '🏢 تسجيل عقار سكن طلابي جديد' : '🏢 Register New Property'}
+            {locale === 'ar' ? 'تسجيل عقار سكن طلابي جديد' : 'Register New Property'}
           </h1>
         </div>
 
@@ -500,7 +501,7 @@ export default function AddPropertyPage() {
           style={{
             padding: '0.6rem 1.2rem',
             borderRadius: '10px',
-            backgroundColor: '#F1F5F9',
+            backgroundColor: 'var(--surface-alt)',
             color: 'var(--dary-navy)',
             fontWeight: 600,
             fontSize: '0.9rem',
@@ -512,14 +513,14 @@ export default function AddPropertyPage() {
       </div>
 
       {formError && (
-        <div style={{ backgroundColor: '#FEE2E2', color: '#DC2626', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid #FECACA', fontWeight: 600, fontSize: '0.95rem' }}>
-          ⚠️ {formError}
+        <div style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid #FECACA', fontWeight: 600, fontSize: '0.95rem' }}>
+          {formError}
         </div>
       )}
 
       {successMessage && (
-        <div style={{ backgroundColor: '#DCFCE7', color: '#16A34A', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid #BBF7D0', fontWeight: 700, fontSize: '1rem' }}>
-          ✅ {successMessage}
+        <div style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)', padding: '1rem 1.25rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid #BBF7D0', fontWeight: 700, fontSize: '1rem' }}>
+          {successMessage}
         </div>
       )}
 
@@ -527,7 +528,7 @@ export default function AddPropertyPage() {
         {/* Section 1: Basic Info */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--dary-border)', padding: '1.75rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--dary-navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>📝</span> {locale === 'ar' ? '1. البيانات الأساسية للعقار' : '1. Basic Information'}
+            <span><DIcon name="pencil" /></span> {locale === 'ar' ? '1. البيانات الأساسية للعقار' : '1. Basic Information'}
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
@@ -541,7 +542,7 @@ export default function AddPropertyPage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={locale === 'ar' ? 'مثال: سكن طلابي فاخر بجوار جامعة القاهرة' : 'e.g. Luxury Student Apartment near University'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -554,7 +555,7 @@ export default function AddPropertyPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={locale === 'ar' ? 'صف هدوء المكان، الخدمات القريبة، شروط الإقامة...' : 'Describe facilities, environment, rules...'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', resize: 'vertical' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', resize: 'vertical' }}
               />
             </div>
 
@@ -565,7 +566,7 @@ export default function AddPropertyPage() {
               <select
                 value={propertyType}
                 onChange={(e: any) => setPropertyType(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
               >
                 <option value="shared_apartment">{locale === 'ar' ? 'شقة مشتركة (Shared Apartment)' : 'Shared Apartment'}</option>
                 <option value="private_room">{locale === 'ar' ? 'غرفة خاصة (Private Room)' : 'Private Room'}</option>
@@ -582,7 +583,7 @@ export default function AddPropertyPage() {
               <select
                 value={propertyClass}
                 onChange={(e: any) => setPropertyClass(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
               >
                 <option value="STANDARD">{locale === 'ar' ? 'قياسي (Standard)' : 'Standard'}</option>
                 <option value="LUXURY">{locale === 'ar' ? 'فاخر (Luxury)' : 'Luxury'}</option>
@@ -596,7 +597,7 @@ export default function AddPropertyPage() {
               <select
                 value={genderAllowed}
                 onChange={(e: any) => setGenderAllowed(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
               >
                 <option value="male_only">{locale === 'ar' ? 'شباب فقط (Male Only)' : 'Male Only'}</option>
                 <option value="female_only">{locale === 'ar' ? 'بنات فقط (Female Only)' : 'Female Only'}</option>
@@ -610,7 +611,7 @@ export default function AddPropertyPage() {
               <select
                 value={targetTenantType}
                 onChange={(e: any) => setTargetTenantType(e.target.value)}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', backgroundColor: '#FFFFFF' }}
               >
                 <option value="STUDENT">{locale === 'ar' ? 'طلاب جامعيين (Students)' : 'Students'}</option>
                 <option value="GENERAL">{locale === 'ar' ? 'عام / خريجين (General)' : 'General'}</option>
@@ -623,21 +624,21 @@ export default function AddPropertyPage() {
         {/* Section 2: Location & Proximity */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--dary-border)', padding: '1.75rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--dary-navy)', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>📍</span> {locale === 'ar' ? '2. الموقع والجامعة الأقرب' : '2. Location & University'}
+            <span><DIcon name="pin" /></span> {locale === 'ar' ? '2. الموقع والجامعة الأقرب' : '2. Location & University'}
           </h2>
 
           {/* Smart Address Lookup Box (when owner is NOT physically at the apartment) */}
           <div
             style={{
               backgroundColor: '#F0F7FF',
-              border: '1.5px solid #BFDBFE',
+              border: '1.5px solid var(--navy-100)',
               borderRadius: '14px',
               padding: '1rem 1.15rem',
               marginBottom: '1.35rem',
             }}
           >
-            <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0B2A4A', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-              <span>🏠</span>
+            <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--navy-900)', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <span><DIcon name="home" /></span>
               <span>
                 {locale === 'ar'
                   ? 'بترفع الشقة وأنت مش موجود فيها حالياً؟ اكتب عنوان الشقة هنا وهنحدد موقعها على الـ GPS ونملأ الـ 8 خانات تلقائياً:'
@@ -666,14 +667,14 @@ export default function AddPropertyPage() {
                   }}
                   placeholder={
                     locale === 'ar'
-                      ? '🔍 اكتب عنوان الشقة (مثال: شارع الجلاء طنطا، أو حي الجامعة المنصورة، أو الصق رابط Google Maps)...'
-                      : '🔍 Type apartment address, street, city, or paste Google Maps link...'
+                      ? 'اكتب عنوان الشقة (مثال: شارع الجلاء طنطا، أو حي الجامعة المنصورة، أو الصق رابط Google Maps)...'
+                      : 'Type apartment address, street, city, or paste Google Maps link...'
                   }
                   style={{
                     width: '100%',
                     padding: '0.7rem 0.95rem',
                     borderRadius: '10px',
-                    border: '1.5px solid #93C5FD',
+                    border: '1.5px solid var(--navy-100)',
                     fontSize: '0.9rem',
                     backgroundColor: '#FFFFFF',
                     outline: 'none',
@@ -688,7 +689,7 @@ export default function AddPropertyPage() {
                       left: 0,
                       right: 0,
                       backgroundColor: '#FFFFFF',
-                      border: '1px solid #93C5FD',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '12px',
                       boxShadow: '0 12px 28px rgba(11, 42, 74, 0.16)',
                       zIndex: 9999,
@@ -713,21 +714,21 @@ export default function AddPropertyPage() {
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '2px',
-                          borderBottom: '1px solid #F1F5F9',
+                          borderBottom: '1px solid var(--surface-alt)',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#EFF6FF';
+                          e.currentTarget.style.backgroundColor = 'var(--navy-50)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
                         }}
                       >
-                        <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#0B2A4A' }}>
-                          📍 {item.title}
+                        <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--navy-900)' }}>
+                          {item.title}
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: '#475569' }}>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
                           {item.subtitle}
-                          {item.nearestUniversity ? ` • 🎓 أقرب جامعة: ${item.nearestUniversity} (${item.distanceToUniversityKm} كم)` : ''}
+                          {item.nearestUniversity ? ` • أقرب جامعة: ${item.nearestUniversity} (${item.distanceToUniversityKm} كم)` : ''}
                         </div>
                       </button>
                     ))}
@@ -742,7 +743,7 @@ export default function AddPropertyPage() {
                 style={{
                   padding: '0.7rem 1.15rem',
                   borderRadius: '10px',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontSize: '0.86rem',
@@ -754,7 +755,7 @@ export default function AddPropertyPage() {
                   gap: '6px',
                 }}
               >
-                <span>🎯</span>
+                <span><DIcon name="target" /></span>
                 <span>
                   {resolvingAddress
                     ? locale === 'ar'
@@ -773,8 +774,8 @@ export default function AddPropertyPage() {
                   marginTop: '0.6rem',
                   padding: '0.5rem 0.85rem',
                   borderRadius: '8px',
-                  backgroundColor: addressResolveMsg.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-                  color: addressResolveMsg.type === 'success' ? '#166534' : '#991B1B',
+                  backgroundColor: addressResolveMsg.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+                  color: addressResolveMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
                   fontSize: '0.82rem',
                   fontWeight: 700,
                 }}
@@ -794,7 +795,7 @@ export default function AddPropertyPage() {
                 value={governorate}
                 onChange={(e) => setGovernorate(e.target.value)}
                 placeholder={locale === 'ar' ? 'مثال: الجيزة' : 'e.g. Giza'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -807,7 +808,7 @@ export default function AddPropertyPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={locale === 'ar' ? 'مثال: الدقي' : 'e.g. Dokki'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -820,7 +821,7 @@ export default function AddPropertyPage() {
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
                 placeholder={locale === 'ar' ? 'مثال: شارع مصدق' : 'e.g. Mossadak St'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -836,9 +837,9 @@ export default function AddPropertyPage() {
                   style={{
                     padding: '0.35rem 0.75rem',
                     borderRadius: '8px',
-                    backgroundColor: '#EFF6FF',
-                    color: '#1D4ED8',
-                    border: '1px solid #93C5FD',
+                    backgroundColor: 'var(--navy-50)',
+                    color: 'var(--navy-700)',
+                    border: '1px solid var(--navy-100)',
                     fontSize: '0.78rem',
                     fontWeight: 800,
                     cursor: resolvingAddress ? 'not-allowed' : 'pointer',
@@ -847,7 +848,7 @@ export default function AddPropertyPage() {
                     gap: '4px',
                   }}
                 >
-                  <span>🎯</span>
+                  <span><DIcon name="target" /></span>
                   <span>
                     {locale === 'ar'
                       ? 'حدد هذا العنوان على الـ GPS واملأ باقي الخانات تلقائياً'
@@ -866,7 +867,7 @@ export default function AddPropertyPage() {
                   }
                 }}
                 placeholder={locale === 'ar' ? 'رقم العقار، الشارع، علامة مميزة (أو اكتب العنوان واضغط زر التحديد بالـ GPS ⬆️)' : 'Building No, Street, Landmark'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -879,7 +880,7 @@ export default function AddPropertyPage() {
                 value={nearestUniversity}
                 onChange={(e) => setNearestUniversity(e.target.value)}
                 placeholder={locale === 'ar' ? 'مثال: جامعة القاهرة' : 'e.g. Cairo University'}
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -894,7 +895,7 @@ export default function AddPropertyPage() {
                 value={distanceToUniversity}
                 onChange={(e) => setDistanceToUniversity(e.target.value ? Number(e.target.value) : '')}
                 placeholder="1.5"
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
               />
             </div>
 
@@ -908,7 +909,7 @@ export default function AddPropertyPage() {
                 value={latitude}
                 onChange={(e) => setLatitude(e.target.value !== '' ? Number(e.target.value) : '')}
                 placeholder="30.0444"
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', direction: 'ltr' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', direction: 'ltr' }}
               />
             </div>
 
@@ -922,7 +923,7 @@ export default function AddPropertyPage() {
                 value={longitude}
                 onChange={(e) => setLongitude(e.target.value !== '' ? Number(e.target.value) : '')}
                 placeholder="31.2357"
-                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none', direction: 'ltr' }}
+                style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none', direction: 'ltr' }}
               />
             </div>
           </div>
@@ -966,7 +967,7 @@ export default function AddPropertyPage() {
         {/* Section 3: Pricing, Bills & Amenities */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--dary-border)', padding: '1.75rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--dary-navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>💰</span> {locale === 'ar' ? '3. الأسعار والمرافق المشمولة' : '3. Pricing & Amenities'}
+            <span><DIcon name="money" /></span> {locale === 'ar' ? '3. الأسعار والمرافق المشمولة' : '3. Pricing & Amenities'}
           </h2>
 
           <div style={{ marginBottom: '1.5rem' }}>
@@ -979,11 +980,11 @@ export default function AddPropertyPage() {
               value={startingPrice}
               onChange={(e) => setStartingPrice(e.target.value ? Number(e.target.value) : '')}
               placeholder="1800"
-              style={{ maxWidth: '300px', width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '0.95rem', outline: 'none' }}
+              style={{ maxWidth: '300px', width: '100%', padding: '0.75rem 1rem', borderRadius: '10px', border: '1px solid var(--navy-100)', fontSize: '0.95rem', outline: 'none' }}
             />
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '1.5rem', padding: '1rem', backgroundColor: '#F8FAFC', borderRadius: '12px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '1.5rem', padding: '1rem', backgroundColor: 'var(--surface-alt)', borderRadius: '12px' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem' }}>
               <input type="checkbox" checked={isFurnished} onChange={(e) => setIsFurnished(e.target.checked)} />
               {locale === 'ar' ? 'مفروش بالكامل' : 'Fully Furnished'}
@@ -1020,7 +1021,7 @@ export default function AddPropertyPage() {
                       fontSize: '0.85rem',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      border: isSelected ? '1px solid var(--dary-blue)' : '1px solid #CBD5E1',
+                      border: isSelected ? '1px solid var(--dary-blue)' : '1px solid var(--navy-100)',
                       backgroundColor: isSelected ? 'var(--dary-blue)' : '#FFFFFF',
                       color: isSelected ? '#FFFFFF' : 'var(--dary-navy)',
                       transition: 'all 0.2s',
@@ -1038,7 +1039,7 @@ export default function AddPropertyPage() {
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--dary-border)', padding: '1.75rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--dary-navy)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span>🛏️</span> {locale === 'ar' ? '4. تقسيم الغرف والأسعار بالسرير' : '4. Rooms Configuration'}
+              <span><DIcon name="bed" /></span> {locale === 'ar' ? '4. تقسيم الغرف والأسعار بالسرير' : '4. Rooms Configuration'}
             </h2>
 
             <button
@@ -1060,7 +1061,7 @@ export default function AddPropertyPage() {
 
           <p style={{ fontSize: '0.85rem', color: 'var(--dary-muted)', marginBottom: '1.25rem' }}>
             {locale === 'ar'
-              ? '💡 في منصة داري، يتم تأجير الغرف على أساس السرير. يرجى تحديد نوع كل غرفة وسعر السرير شهرياً ورفع صورة لكل غرفة.'
+              ? 'في منصة داري، يتم تأجير الغرف على أساس السرير. يرجى تحديد نوع كل غرفة وسعر السرير شهرياً ورفع صورة لكل غرفة.'
               : 'Rooms in Dary are rented per bed. Please specify bed count, price per bed, and upload a photo for each room.'}
           </p>
 
@@ -1069,13 +1070,13 @@ export default function AddPropertyPage() {
               <div
                 key={index}
                 style={{
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--navy-100)',
                   borderRadius: '12px',
                   padding: '1.25rem',
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: 'var(--surface-alt)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid #E2E8F0', paddingBottom: '0.5rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', borderBottom: '1px solid var(--navy-100)', paddingBottom: '0.5rem' }}>
                   <span style={{ fontWeight: 800, color: 'var(--dary-navy)' }}>
                     {locale === 'ar' ? `غرفة رقم (${index + 1})` : `Room #${index + 1}`}
                   </span>
@@ -1083,7 +1084,7 @@ export default function AddPropertyPage() {
                     <button
                       type="button"
                       onClick={() => removeRoom(index)}
-                      style={{ color: '#DC2626', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
+                      style={{ color: 'var(--danger)', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
                     >
                       ✕ {locale === 'ar' ? 'حذف الغرفة' : 'Delete'}
                     </button>
@@ -1098,7 +1099,7 @@ export default function AddPropertyPage() {
                     <select
                       value={room.roomType}
                       onChange={(e: any) => updateRoom(index, 'roomType', e.target.value)}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
                     >
                       <option value="SINGLE">{locale === 'ar' ? 'فردية (Single)' : 'Single'}</option>
                       <option value="DOUBLE">{locale === 'ar' ? 'ثنائية (Double)' : 'Double'}</option>
@@ -1117,7 +1118,7 @@ export default function AddPropertyPage() {
                       required
                       value={room.pricePerBed}
                       onChange={(e) => updateRoom(index, 'pricePerBed', Number(e.target.value))}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
                     />
                   </div>
 
@@ -1131,7 +1132,7 @@ export default function AddPropertyPage() {
                       required
                       value={room.totalBeds}
                       onChange={(e) => updateRoom(index, 'totalBeds', Number(e.target.value))}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
                     />
                   </div>
 
@@ -1146,7 +1147,7 @@ export default function AddPropertyPage() {
                       required
                       value={room.availableBeds}
                       onChange={(e) => updateRoom(index, 'availableBeds', Number(e.target.value))}
-                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #CBD5E1', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
+                      style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid var(--navy-100)', backgroundColor: '#FFFFFF', fontSize: '0.9rem' }}
                     />
                   </div>
 
@@ -1166,7 +1167,7 @@ export default function AddPropertyPage() {
                         <img
                           src={room.previewUrl}
                           alt={`Room ${index + 1}`}
-                          style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #CBD5E1' }}
+                          style={{ width: '60px', height: '60px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--navy-100)' }}
                         />
                       )}
                     </div>
@@ -1180,13 +1181,13 @@ export default function AddPropertyPage() {
         {/* Section 5: Other Photos (Kitchen, Bathroom, Living Room) */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--dary-border)', padding: '1.75rem', boxShadow: '0 2px 8px rgba(0,0,0,0.03)' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--dary-navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>📸</span> {locale === 'ar' ? '5. صور المرافق المشتركة' : '5. Shared Spaces Photos'}
+            <span><DIcon name="image" /></span> {locale === 'ar' ? '5. صور المرافق المشتركة' : '5. Shared Spaces Photos'}
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem' }}>
-            <div style={{ border: '1px dashed #CBD5E1', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
+            <div style={{ border: '1px dashed var(--navy-100)', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
               <label style={{ display: 'block', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-                🍳 {locale === 'ar' ? 'صور المطبخ' : 'Kitchen Photos'}
+                {locale === 'ar' ? 'صور المطبخ' : 'Kitchen Photos'}
               </label>
               <input
                 type="file"
@@ -1196,15 +1197,15 @@ export default function AddPropertyPage() {
                 style={{ fontSize: '0.85rem' }}
               />
               {kitchenPhotos.length > 0 && (
-                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#16A34A', fontWeight: 600 }}>
+                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--success)', fontWeight: 600 }}>
                   ✓ {kitchenPhotos.length} {locale === 'ar' ? 'صور محددة' : 'selected'}
                 </p>
               )}
             </div>
 
-            <div style={{ border: '1px dashed #CBD5E1', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
+            <div style={{ border: '1px dashed var(--navy-100)', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
               <label style={{ display: 'block', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-                🚿 {locale === 'ar' ? 'صور الحمام' : 'Bathroom Photos'}
+                {locale === 'ar' ? 'صور الحمام' : 'Bathroom Photos'}
               </label>
               <input
                 type="file"
@@ -1214,15 +1215,15 @@ export default function AddPropertyPage() {
                 style={{ fontSize: '0.85rem' }}
               />
               {bathroomPhotos.length > 0 && (
-                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#16A34A', fontWeight: 600 }}>
+                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--success)', fontWeight: 600 }}>
                   ✓ {bathroomPhotos.length} {locale === 'ar' ? 'صور محددة' : 'selected'}
                 </p>
               )}
             </div>
 
-            <div style={{ border: '1px dashed #CBD5E1', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
+            <div style={{ border: '1px dashed var(--navy-100)', borderRadius: '12px', padding: '1.25rem', backgroundColor: '#FAFAFA' }}>
               <label style={{ display: 'block', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
-                🛋️ {locale === 'ar' ? 'صور الصالة / المعيشة' : 'Living Room Photos'}
+                {locale === 'ar' ? 'صور الصالة / المعيشة' : 'Living Room Photos'}
               </label>
               <input
                 type="file"
@@ -1232,7 +1233,7 @@ export default function AddPropertyPage() {
                 style={{ fontSize: '0.85rem' }}
               />
               {livingRoomPhotos.length > 0 && (
-                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#16A34A', fontWeight: 600 }}>
+                <p style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--success)', fontWeight: 600 }}>
                   ✓ {livingRoomPhotos.length} {locale === 'ar' ? 'صور محددة' : 'selected'}
                 </p>
               )}
@@ -1247,7 +1248,7 @@ export default function AddPropertyPage() {
             style={{
               padding: '0.8rem 1.5rem',
               borderRadius: '10px',
-              backgroundColor: '#F1F5F9',
+              backgroundColor: 'var(--surface-alt)',
               color: 'var(--dary-navy)',
               fontWeight: 700,
               fontSize: '0.95rem',
@@ -1263,18 +1264,18 @@ export default function AddPropertyPage() {
             style={{
               padding: '0.85rem 2.25rem',
               borderRadius: '10px',
-              backgroundColor: submitting ? '#94A3B8' : 'var(--dary-blue)',
+              backgroundColor: submitting ? 'var(--line-strong)' : 'var(--dary-blue)',
               color: '#FFFFFF',
               fontWeight: 800,
               fontSize: '1rem',
               cursor: submitting ? 'not-allowed' : 'pointer',
-              boxShadow: '0 4px 12px rgba(47, 107, 255, 0.25)',
+              boxShadow: '0 4px 12px rgba(11, 42, 74, 0.25)',
               transition: 'all 0.2s',
             }}
           >
             {submitting
               ? (locale === 'ar' ? 'جاري رفع الصور وحفظ العقار...' : 'Uploading & Saving...')
-              : (locale === 'ar' ? 'حفظ وإرسال العقار للمراجعة 🚀' : 'Save & Submit Property 🚀')}
+              : (locale === 'ar' ? 'حفظ وإرسال العقار للمراجعة ' : 'Save & Submit Property ')}
           </button>
         </div>
       </form>

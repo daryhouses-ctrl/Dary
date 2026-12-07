@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -66,14 +67,14 @@ export default function DashboardOverviewPage() {
     if (s === 'PENDING') {
       return (
         <span className="dary-badge dary-badge-pending">
-          {locale === 'ar' ? '⏳ قيد الانتظار' : 'Pending'}
+          {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
         </span>
       );
     }
     if (s === 'CONTACTED') {
       return (
         <span className="dary-badge dary-badge-contacted">
-          {locale === 'ar' ? '📞 تم التواصل' : 'Contacted'}
+          {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
         </span>
       );
     }
@@ -81,7 +82,7 @@ export default function DashboardOverviewPage() {
       return (
         <span
           className="dary-badge"
-          style={{ backgroundColor: '#E0E7FF', color: '#3730A3', border: '1px solid #C7D2FE', fontWeight: 700 }}
+          style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-700)', border: '1px solid var(--navy-100)', fontWeight: 700 }}
         >
           {locale === 'ar' ? '✓ مؤكد ومعتمد' : 'Confirmed'}
         </span>
@@ -90,7 +91,7 @@ export default function DashboardOverviewPage() {
     if (s === 'CLOSED') {
       return (
         <span className="dary-badge dary-badge-closed">
-          {locale === 'ar' ? '🏁 مكتمل نهائياً' : 'Closed'}
+          {locale === 'ar' ? 'مكتمل نهائياً' : 'Closed'}
         </span>
       );
     }
@@ -110,7 +111,7 @@ export default function DashboardOverviewPage() {
       <div className="dary-welcome-card">
         <div>
           <h1 className="dary-welcome-title">
-            {locale === 'ar' ? `مرحبًا بك، ${firstName} 👋` : `Welcome back, ${firstName} 👋`}
+            {locale === 'ar' ? `مرحبًا بك، ${firstName} ` : `Welcome back, ${firstName} `}
           </h1>
           <p className="dary-welcome-subtitle">
             {locale === 'ar'
@@ -136,7 +137,7 @@ export default function DashboardOverviewPage() {
       {/* 2. Live Metrics Grid */}
       <div className="dary-metrics-grid">
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
@@ -153,7 +154,7 @@ export default function DashboardOverviewPage() {
         </div>
 
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF2F2', color: '#EF4444' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
@@ -169,7 +170,7 @@ export default function DashboardOverviewPage() {
         </div>
 
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#16A34A' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -186,7 +187,7 @@ export default function DashboardOverviewPage() {
         </div>
 
         <div className="dary-metric-card">
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF9C3', color: '#CA8A04' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
@@ -215,7 +216,7 @@ export default function DashboardOverviewPage() {
 
         {loadingRentals ? (
           <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '30px', height: '30px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 0.75rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '30px', height: '30px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 0.75rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'جاري تحميل الحجوزات...' : 'Loading bookings...'}</p>
           </div>
         ) : rentalsError ? (
@@ -228,7 +229,7 @@ export default function DashboardOverviewPage() {
           </div>
         ) : rentals.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">🏠</div>
+            <div className="dary-empty-icon"><DIcon name="home" /></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد حجوزات حالية' : 'No Bookings Yet'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -265,7 +266,7 @@ export default function DashboardOverviewPage() {
                   </div>
                   <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--dary-muted)' }}>
                     {item.property?.city || ''} {item.property?.address ? `• ${item.property.address}` : ''}
-                    {item.createdAt ? ` • ${new Date(item.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}` : ''}
+                    {item.createdAt ? ` • ${new Date(item.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}` : ''}
                   </p>
                 </div>
 
@@ -280,7 +281,7 @@ export default function DashboardOverviewPage() {
                     style={{
                       padding: '0.5rem 1rem',
                       borderRadius: '8px',
-                      backgroundColor: '#F1F5F9',
+                      backgroundColor: 'var(--surface-alt)',
                       color: 'var(--dary-navy)',
                       fontSize: '0.85rem',
                       fontWeight: 600,
@@ -301,7 +302,7 @@ export default function DashboardOverviewPage() {
         <div className="dary-section-header">
           <div>
             <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--dary-navy)' }}>
-              {locale === 'ar' ? '🏢 سكنات طلابية مقترحة ومتاحة' : '🏢 Recommended Available Housing'}
+              {locale === 'ar' ? 'سكنات طلابية مقترحة ومتاحة' : 'Recommended Available Housing'}
             </h3>
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.825rem', color: 'var(--dary-muted)' }}>
               {locale === 'ar'
@@ -317,11 +318,11 @@ export default function DashboardOverviewPage() {
 
         {loadingProperties ? (
           <div style={{ padding: '2rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '28px', height: '28px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 0.5rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '28px', height: '28px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 0.5rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.85rem' }}>{locale === 'ar' ? 'جاري تحميل السكنات المتاحة...' : 'Loading available housing...'}</p>
           </div>
         ) : featuredProperties.length === 0 ? (
-          <div style={{ padding: '2rem', textAlign: 'center', backgroundColor: '#F8FAFC', borderRadius: '12px' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', backgroundColor: 'var(--surface-alt)', borderRadius: '12px' }}>
             <p style={{ margin: 0, color: 'var(--dary-muted)', fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'لا توجد سكنات معروضة حاليًا في هذه المنطقة.' : 'No housing listings available currently.'}
             </p>
@@ -389,11 +390,11 @@ export default function DashboardOverviewPage() {
                       {typeof prop.title === 'string' ? prop.title : prop.title?.[locale] || ''}
                     </h4>
                     <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--dary-muted)' }}>
-                      📍 {typeof prop.location === 'string' ? prop.location : prop.location?.[locale] || ''}
+                      {typeof prop.location === 'string' ? prop.location : prop.location?.[locale] || ''}
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid #F1F5F9' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid var(--surface-alt)' }}>
                     <div>
                       <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--dary-blue)' }}>
                         {prop.price?.toLocaleString()}
@@ -408,7 +409,7 @@ export default function DashboardOverviewPage() {
                       state={{ property: prop }}
                       style={{
                         padding: '0.45rem 0.9rem',
-                        backgroundColor: '#0B2A4A',
+                        backgroundColor: 'var(--navy-900)',
                         color: '#FFFFFF',
                         borderRadius: '8px',
                         fontSize: '0.8rem',

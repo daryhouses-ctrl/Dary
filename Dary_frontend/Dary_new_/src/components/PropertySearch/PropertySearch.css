@@ -23,8 +23,8 @@
 }
 
 .hero-search-pill:focus-within {
-  border-color: rgba(47, 107, 255, 0.45);
-  box-shadow: 0 20px 48px -10px rgba(47, 107, 255, 0.2), 0 4px 16px rgba(11, 42, 74, 0.06);
+  border-color: rgba(11, 42, 74, 0.45);
+  box-shadow: 0 20px 48px -10px rgba(11, 42, 74, 0.2), 0 4px 16px rgba(11, 42, 74, 0.06);
 }
 
 /* Leading Search Icon */
@@ -84,7 +84,7 @@
   border-radius: 9999px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(47, 107, 255, 0.32);
+  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.32);
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
   white-space: nowrap;
@@ -97,12 +97,12 @@
 .hero-search-btn:hover {
   background-color: var(--color-blue-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.42);
+  box-shadow: 0 6px 18px rgba(11, 42, 74, 0.42);
 }
 
 .hero-search-btn:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(47, 107, 255, 0.3);
+  box-shadow: 0 2px 8px rgba(11, 42, 74, 0.3);
 }
 
 /* Tablet & Mobile Responsiveness */

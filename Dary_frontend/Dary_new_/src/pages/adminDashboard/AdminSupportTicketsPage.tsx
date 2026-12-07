@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { SupportTicketService } from '../../services/supportTicketService';
@@ -170,12 +171,12 @@ export default function AdminSupportTicketsPage() {
             borderRadius: '9999px',
             fontSize: '0.75rem',
             fontWeight: 700,
-            backgroundColor: '#EFF6FF',
-            color: '#2563EB',
-            border: '1px solid #BFDBFE',
+            backgroundColor: 'var(--navy-50)',
+            color: 'var(--navy-900)',
+            border: '1px solid var(--navy-100)',
           }}
         >
-          ⏳ {getStatusLabel(s)}
+          {getStatusLabel(s)}
         </span>
       );
     }
@@ -187,12 +188,12 @@ export default function AdminSupportTicketsPage() {
             borderRadius: '9999px',
             fontSize: '0.75rem',
             fontWeight: 700,
-            backgroundColor: '#FEF3C7',
-            color: '#D97706',
+            backgroundColor: 'var(--warning-bg)',
+            color: 'var(--warning)',
             border: '1px solid #FDE68A',
           }}
         >
-          🔍 {getStatusLabel(s)}
+          {getStatusLabel(s)}
         </span>
       );
     }
@@ -204,8 +205,8 @@ export default function AdminSupportTicketsPage() {
             borderRadius: '9999px',
             fontSize: '0.75rem',
             fontWeight: 700,
-            backgroundColor: '#DCFCE7',
-            color: '#16A34A',
+            backgroundColor: 'var(--success-bg)',
+            color: 'var(--success)',
             border: '1px solid #BBF7D0',
           }}
         >
@@ -220,9 +221,9 @@ export default function AdminSupportTicketsPage() {
           borderRadius: '9999px',
           fontSize: '0.75rem',
           fontWeight: 700,
-          backgroundColor: '#F1F5F9',
-          color: '#64748B',
-          border: '1px solid #CBD5E1',
+          backgroundColor: 'var(--surface-alt)',
+          color: 'var(--ink-muted)',
+          border: '1px solid var(--navy-100)',
         }}
       >
         ✕ {getStatusLabel(s)}
@@ -292,9 +293,9 @@ export default function AdminSupportTicketsPage() {
         <div>
           <h1
             className="dary-page-title"
-            style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+            style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
-            <span>🎫</span>
+            <span><DIcon name="ticket" /></span>
             <span>{locale === 'ar' ? 'تذاكر الدعم الفني والاستفسارات' : 'Support Tickets & Help Desk'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -310,7 +311,7 @@ export default function AdminSupportTicketsPage() {
           className="dary-secondary-btn"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
         >
-          <span>🔄</span>
+          <span><DIcon name="refresh" /></span>
           <span>{locale === 'ar' ? 'تحديث التذاكر' : 'Refresh'}</span>
         </button>
       </div>
@@ -325,8 +326,8 @@ export default function AdminSupportTicketsPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: actionMessage.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-            color: actionMessage.type === 'success' ? '#15803D' : '#B91C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#86EFAC' : '#FCA5A5'}`,
             fontWeight: 600,
             fontSize: '0.9rem',
@@ -348,10 +349,10 @@ export default function AdminSupportTicketsPage() {
         <div
           className="dary-metric-card"
           onClick={() => { setStatusFilter('ALL'); setPage(1); }}
-          style={{ cursor: 'pointer', border: statusFilter === 'ALL' ? '2px solid #0B2A4A' : undefined }}
+          style={{ cursor: 'pointer', border: statusFilter === 'ALL' ? '2px solid var(--navy-900)' : undefined }}
         >
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
-            📋
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+            <DIcon name="clipboard" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -364,10 +365,10 @@ export default function AdminSupportTicketsPage() {
         <div
           className="dary-metric-card"
           onClick={() => { setStatusFilter('OPEN'); setPage(1); }}
-          style={{ cursor: 'pointer', border: statusFilter === 'OPEN' ? '2px solid #2563EB' : undefined }}
+          style={{ cursor: 'pointer', border: statusFilter === 'OPEN' ? '2px solid var(--navy-900)' : undefined }}
         >
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EFF6FF', color: '#2563EB' }}>
-            ⏳
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+            <DIcon name="clock" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -380,10 +381,10 @@ export default function AdminSupportTicketsPage() {
         <div
           className="dary-metric-card"
           onClick={() => { setStatusFilter('INVESTIGATING'); setPage(1); }}
-          style={{ cursor: 'pointer', border: statusFilter === 'INVESTIGATING' ? '2px solid #D97706' : undefined }}
+          style={{ cursor: 'pointer', border: statusFilter === 'INVESTIGATING' ? '2px solid var(--warning)' : undefined }}
         >
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF3C7', color: '#D97706' }}>
-            🔍
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="search" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -396,9 +397,9 @@ export default function AdminSupportTicketsPage() {
         <div
           className="dary-metric-card"
           onClick={() => { setStatusFilter('RESOLVED'); setPage(1); }}
-          style={{ cursor: 'pointer', border: statusFilter === 'RESOLVED' ? '2px solid #16A34A' : undefined }}
+          style={{ cursor: 'pointer', border: statusFilter === 'RESOLVED' ? '2px solid var(--success)' : undefined }}
         >
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#DCFCE7', color: '#16A34A' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
             ✓
           </div>
           <div>
@@ -430,9 +431,9 @@ export default function AdminSupportTicketsPage() {
                   padding: '0.4rem 0.85rem',
                   borderRadius: '8px',
                   border: '1px solid',
-                  borderColor: statusFilter === tab.key ? '#0B2A4A' : '#CBD5E1',
-                  backgroundColor: statusFilter === tab.key ? '#0B2A4A' : '#FFFFFF',
-                  color: statusFilter === tab.key ? '#FFFFFF' : '#475569',
+                  borderColor: statusFilter === tab.key ? 'var(--navy-900)' : 'var(--navy-100)',
+                  backgroundColor: statusFilter === tab.key ? 'var(--navy-900)' : '#FFFFFF',
+                  color: statusFilter === tab.key ? '#FFFFFF' : 'var(--ink-muted)',
                   fontSize: '0.82rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -455,9 +456,9 @@ export default function AdminSupportTicketsPage() {
                 style={{
                   padding: '0.45rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.85rem',
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   backgroundColor: '#FFFFFF',
                 }}
               >
@@ -481,7 +482,7 @@ export default function AdminSupportTicketsPage() {
               style={{
                 padding: '0.45rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.85rem',
                 minWidth: 0,
                 flex: '1 1 180px',
@@ -494,13 +495,13 @@ export default function AdminSupportTicketsPage() {
       {/* Tickets Table */}
       <div className="dary-card">
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 1rem',
@@ -516,9 +517,9 @@ export default function AdminSupportTicketsPage() {
             </button>
           </div>
         ) : filteredTickets.length === 0 ? (
-          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: '#64748B' }}>
-            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>🎫</span>
-            <p style={{ fontWeight: 600, color: '#0B2A4A' }}>
+          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="ticket" /></span>
+            <p style={{ fontWeight: 600, color: 'var(--navy-900)' }}>
               {locale === 'ar' ? 'لا توجد تذاكر دعم تطابق معايير البحث.' : 'No support tickets found.'}
             </p>
           </div>
@@ -527,14 +528,14 @@ export default function AdminSupportTicketsPage() {
             <div style={{ overflowX: 'auto' }}>
             <table className="dary-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>#</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'القسم' : 'Category'}</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الموضوع والتفاصيل' : 'Subject & Details'}</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'المستخدم' : 'Submitter'}</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'التاريخ' : 'Date'}</th>
-                  <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الإجراءات' : 'Actions'}</th>
+                <tr style={{ borderBottom: '2px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>#</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'القسم' : 'Category'}</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الموضوع والتفاصيل' : 'Subject & Details'}</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'المستخدم' : 'Submitter'}</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'التاريخ' : 'Date'}</th>
+                  <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الإجراءات' : 'Actions'}</th>
                 </tr>
               </thead>
               <tbody>
@@ -548,8 +549,8 @@ export default function AdminSupportTicketsPage() {
                   const isUpdating = updatingStatusId === t.id;
 
                   return (
-                    <tr key={t.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontSize: '0.82rem', color: '#64748B' }}>
+                    <tr key={t.id} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
+                      <td style={{ padding: '0.85rem 1rem', fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                         {t.id ? t.id.substring(0, 8) : '—'}
                       </td>
 
@@ -560,8 +561,8 @@ export default function AdminSupportTicketsPage() {
                             borderRadius: '6px',
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            backgroundColor: '#F1F5F9',
-                            color: '#334155',
+                            backgroundColor: 'var(--surface-alt)',
+                            color: 'var(--navy-900)',
                           }}
                         >
                           {t.category || 'General'}
@@ -569,14 +570,14 @@ export default function AdminSupportTicketsPage() {
                       </td>
 
                       <td style={{ padding: '0.85rem 1rem' }}>
-                        <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.9rem', marginBottom: '0.2rem' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.9rem', marginBottom: '0.2rem' }}>
                           {t.subject}
                         </div>
                         {t.description && (
                           <div
                             style={{
                               fontSize: '0.8rem',
-                              color: '#64748B',
+                              color: 'var(--ink-muted)',
                               maxWidth: '320px',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
@@ -589,19 +590,19 @@ export default function AdminSupportTicketsPage() {
                       </td>
 
                       <td style={{ padding: '0.85rem 1rem' }}>
-                        <div style={{ fontWeight: 600, color: '#0B2A4A', fontSize: '0.85rem' }}>{submitterName}</div>
+                        <div style={{ fontWeight: 600, color: 'var(--navy-900)', fontSize: '0.85rem' }}>{submitterName}</div>
                         {t.user?.email && (
-                          <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{t.user.email}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>{t.user.email}</div>
                         )}
                         {t.user?.phone && (
-                          <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{t.user.phone}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>{t.user.phone}</div>
                         )}
                       </td>
 
                       <td style={{ padding: '0.85rem 1rem' }}>{getStatusBadge(t.status)}</td>
 
-                      <td style={{ padding: '0.85rem 1rem', color: '#64748B', fontSize: '0.8rem' }}>
-                        {t.createdAt ? new Date(t.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                      <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.8rem' }}>
+                        {t.createdAt ? new Date(t.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                       </td>
 
                       <td style={{ padding: '0.85rem 1rem' }}>
@@ -612,7 +613,7 @@ export default function AdminSupportTicketsPage() {
                             style={{
                               padding: '0.35rem 0.75rem',
                               borderRadius: '6px',
-                              backgroundColor: '#0B2A4A',
+                              backgroundColor: 'var(--navy-900)',
                               color: '#FFFFFF',
                               border: 'none',
                               fontSize: '0.78rem',
@@ -623,7 +624,7 @@ export default function AdminSupportTicketsPage() {
                               gap: '4px',
                             }}
                           >
-                            <span>💬</span>
+                            <span><DIcon name="message" /></span>
                             <span>{locale === 'ar' ? 'المحادثة والرد' : 'Chat & Reply'}</span>
                           </button>
 
@@ -640,11 +641,11 @@ export default function AdminSupportTicketsPage() {
                             style={{
                               padding: '0.3rem 0.5rem',
                               borderRadius: '6px',
-                              border: '1px solid #CBD5E1',
+                              border: '1px solid var(--navy-100)',
                               fontSize: '0.75rem',
                               fontWeight: 600,
                               backgroundColor: '#FFFFFF',
-                              color: '#0B2A4A',
+                              color: 'var(--navy-900)',
                               cursor: isUpdating ? 'not-allowed' : 'pointer',
                             }}
                           >
@@ -725,21 +726,21 @@ export default function AdminSupportTicketsPage() {
             <div
               style={{
                 padding: '1.25rem 1.5rem',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid var(--navy-100)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                backgroundColor: '#F8FAFC',
+                backgroundColor: 'var(--surface-alt)',
               }}
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0B2A4A' }}>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                     {selectedTicket.subject}
                   </span>
                   {getStatusBadge(selectedTicket.status)}
                 </div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
                   <span>{locale === 'ar' ? 'القسم: ' : 'Category: '}</span>
                   <strong>{selectedTicket.category}</strong>
                   <span style={{ margin: '0 0.5rem' }}>•</span>
@@ -759,7 +760,7 @@ export default function AdminSupportTicketsPage() {
                 onClick={() => setSelectedTicket(null)}
                 style={{
                   fontSize: '1.25rem',
-                  color: '#94A3B8',
+                  color: 'var(--line-strong)',
                   cursor: 'pointer',
                   border: 'none',
                   background: 'none',
@@ -775,14 +776,14 @@ export default function AdminSupportTicketsPage() {
               <div
                 style={{
                   padding: '1rem 1.5rem',
-                  backgroundColor: '#EFF6FF',
-                  borderBottom: '1px solid #DBEAFE',
+                  backgroundColor: 'var(--navy-50)',
+                  borderBottom: '1px solid var(--navy-50)',
                   fontSize: '0.85rem',
                   color: '#1E3A8A',
                 }}
               >
                 <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>
-                  📝 {locale === 'ar' ? 'شرح المشكلة المقدم من الطالب:' : 'Original Student Description:'}
+                  {locale === 'ar' ? 'شرح المشكلة المقدم من الطالب:' : 'Original Student Description:'}
                 </div>
                 <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{selectedTicket.description}</p>
               </div>
@@ -801,11 +802,11 @@ export default function AdminSupportTicketsPage() {
               }}
             >
               {loadingMessages ? (
-                <div style={{ textAlign: 'center', padding: '2rem', color: '#64748B' }}>
+                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-muted)' }}>
                   {locale === 'ar' ? 'جاري تحميل المحادثة...' : 'Loading messages...'}
                 </div>
               ) : messages.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '2rem', color: '#94A3B8', fontSize: '0.875rem' }}>
+                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--line-strong)', fontSize: '0.875rem' }}>
                   {locale === 'ar'
                     ? 'لم يتم إرسال رسائل إضافية بعد في هذه المحادثة. يمكنك كتابة أول رد أدناه.'
                     : 'No additional messages in this thread yet. Write the first reply below.'}
@@ -824,26 +825,26 @@ export default function AdminSupportTicketsPage() {
                       style={{
                         alignSelf: isAdminMsg ? 'flex-end' : 'flex-start',
                         maxWidth: '80%',
-                        backgroundColor: isAdminMsg ? '#0B2A4A' : '#FFFFFF',
-                        color: isAdminMsg ? '#FFFFFF' : '#0B2A4A',
+                        backgroundColor: isAdminMsg ? 'var(--navy-900)' : '#FFFFFF',
+                        color: isAdminMsg ? '#FFFFFF' : 'var(--navy-900)',
                         padding: '0.75rem 1rem',
                         borderRadius: '12px',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                        border: isAdminMsg ? 'none' : '1px solid #E2E8F0',
+                        border: isAdminMsg ? 'none' : '1px solid var(--navy-100)',
                       }}
                     >
                       <div
                         style={{
                           fontSize: '0.72rem',
                           fontWeight: 700,
-                          color: isAdminMsg ? '#93C5FD' : '#64748B',
+                          color: isAdminMsg ? 'var(--navy-100)' : 'var(--ink-muted)',
                           marginBottom: '0.25rem',
                           display: 'flex',
                           justifyContent: 'space-between',
                           gap: '1rem',
                         }}
                       >
-                        <span>{isAdminMsg ? (locale === 'ar' ? '🛡️ المشرف' : '🛡️ Admin') : m.senderName || (locale === 'ar' ? '👤 الطالب' : '👤 Student')}</span>
+                        <span>{isAdminMsg ? (locale === 'ar' ? 'المشرف' : 'Admin') : m.senderName || (locale === 'ar' ? 'الطالب' : 'Student')}</span>
                         <span>{m.createdAt ? new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</span>
                       </div>
 
@@ -862,11 +863,11 @@ export default function AdminSupportTicketsPage() {
                               rel="noreferrer"
                               style={{
                                 fontSize: '0.75rem',
-                                color: isAdminMsg ? '#60A5FA' : '#2563EB',
+                                color: isAdminMsg ? '#60A5FA' : 'var(--navy-900)',
                                 textDecoration: 'underline',
                               }}
                             >
-                              📎 {locale === 'ar' ? `مرفق ${aIdx + 1}` : `Attachment ${aIdx + 1}`}
+                              {locale === 'ar' ? `مرفق ${aIdx + 1}` : `Attachment ${aIdx + 1}`}
                             </a>
                           ))}
                         </div>
@@ -881,7 +882,7 @@ export default function AdminSupportTicketsPage() {
             <div
               style={{
                 padding: '1rem 1.5rem',
-                borderTop: '1px solid #E2E8F0',
+                borderTop: '1px solid var(--navy-100)',
                 backgroundColor: '#FFFFFF',
               }}
             >
@@ -898,7 +899,7 @@ export default function AdminSupportTicketsPage() {
                   width: '100%',
                   padding: '0.75rem',
                   borderRadius: '10px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.875rem',
                   resize: 'none',
                   outline: 'none',
@@ -919,7 +920,7 @@ export default function AdminSupportTicketsPage() {
               >
                 {/* Status selector */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
                     {locale === 'ar' ? 'الحالة الحالية:' : 'Status:'}
                   </span>
                   <select
@@ -935,7 +936,7 @@ export default function AdminSupportTicketsPage() {
                     style={{
                       padding: '0.3rem 0.6rem',
                       borderRadius: '6px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.78rem',
                       fontWeight: 600,
                     }}
@@ -971,7 +972,7 @@ export default function AdminSupportTicketsPage() {
                     style={{
                       padding: '0.5rem 1.15rem',
                       borderRadius: '8px',
-                      backgroundColor: '#0B2A4A',
+                      backgroundColor: 'var(--navy-900)',
                       color: '#FFFFFF',
                       border: 'none',
                       fontSize: '0.85rem',
@@ -980,7 +981,7 @@ export default function AdminSupportTicketsPage() {
                       opacity: sendingReply || !replyText.trim() ? 0.6 : 1,
                     }}
                   >
-                    {sendingReply ? (locale === 'ar' ? 'جاري الإرسال...' : 'Sending...') : (locale === 'ar' ? 'إرسال الرد ✉️' : 'Send Reply ✉️')}
+                    {sendingReply ? (locale === 'ar' ? 'جاري الإرسال...' : 'Sending...') : (locale === 'ar' ? 'إرسال الرد ' : 'Send Reply ')}
                   </button>
 
                   <button
@@ -990,7 +991,7 @@ export default function AdminSupportTicketsPage() {
                     style={{
                       padding: '0.5rem 1.15rem',
                       borderRadius: '8px',
-                      backgroundColor: '#16A34A',
+                      backgroundColor: 'var(--success)',
                       color: '#FFFFFF',
                       border: 'none',
                       fontSize: '0.85rem',

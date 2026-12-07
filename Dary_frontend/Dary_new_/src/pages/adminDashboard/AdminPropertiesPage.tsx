@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -109,7 +110,7 @@ export function getPropertyOccupancyStatus(
   }
   const bookedUntilFormatted =
     occupiedTimestamps.length > 0
-      ? new Date(occupiedTimestamps[0]).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US', {
+      ? new Date(occupiedTimestamps[0]).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
           year: 'numeric',
           month: 'short',
           day: 'numeric',
@@ -616,8 +617,8 @@ export default function AdminPropertiesPage() {
             marginBottom: '1rem',
             padding: '0.85rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -647,8 +648,8 @@ export default function AdminPropertiesPage() {
       {/* Header */}
       <div className="dary-page-header">
         <div>
-          <h1 className="dary-page-title" style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>🏢</span>
+          <h1 className="dary-page-title" style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span><DIcon name="building" /></span>
             <span>{locale === 'ar' ? 'إدارة العقارات والوحدات' : 'Properties Management'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -663,8 +664,8 @@ export default function AdminPropertiesPage() {
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {statusMetrics.map((item, idx) => (
           <div key={idx} className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#16A34A' }}>
-              🏠
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+              <DIcon name="home" />
             </div>
             <div>
               <h3 className="dary-metric-number">
@@ -689,8 +690,8 @@ export default function AdminPropertiesPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
                   locale === 'ar'
-                    ? '🔍 ابحث بالعنوان أو المدينة أو الحي أو اسم المالك...'
-                    : '🔍 Search by title, city, district, owner...'
+                    ? 'ابحث بالعنوان أو المدينة أو الحي أو اسم المالك...'
+                    : 'Search by title, city, district, owner...'
                 }
                 className="dary-input"
                 style={{ padding: '0.55rem 0.9rem', fontSize: '0.875rem', width: '100%', margin: 0 }}
@@ -706,7 +707,7 @@ export default function AdminPropertiesPage() {
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
-                    color: '#94A3B8',
+                    color: 'var(--line-strong)',
                     cursor: 'pointer',
                     fontSize: '0.9rem',
                   }}
@@ -718,7 +719,7 @@ export default function AdminPropertiesPage() {
 
             {/* Sort Selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.85rem', color: '#64748B', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
                 {locale === 'ar' ? 'الترتيب:' : 'Sort by:'}
               </span>
               <select
@@ -732,9 +733,9 @@ export default function AdminPropertiesPage() {
                 style={{
                   padding: '0.45rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                   outline: 'none',
@@ -752,8 +753,8 @@ export default function AdminPropertiesPage() {
           </div>
 
           {/* Bottom row: Status Filter Tabs */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', borderTop: '1px solid #F1F5F9', paddingTop: '0.75rem' }}>
-            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.85rem', marginInlineEnd: '0.25rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', borderTop: '1px solid var(--surface-alt)', paddingTop: '0.75rem' }}>
+            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.85rem', marginInlineEnd: '0.25rem' }}>
               {locale === 'ar' ? 'تصفية الحالة:' : 'Filter Status:'}
             </span>
             {[
@@ -793,9 +794,9 @@ export default function AdminPropertiesPage() {
                     padding: '0.4rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid',
-                    borderColor: isActive ? 'var(--dary-navy, #0B2A4A)' : '#CBD5E1',
-                    backgroundColor: isActive ? 'var(--dary-navy, #0B2A4A)' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : '#475569',
+                    borderColor: isActive ? 'var(--dary-navy, var(--navy-900))' : 'var(--navy-100)',
+                    backgroundColor: isActive ? 'var(--dary-navy, var(--navy-900))' : '#FFFFFF',
+                    color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     fontSize: '0.82rem',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -812,8 +813,8 @@ export default function AdminPropertiesPage() {
                         fontSize: '0.72rem',
                         padding: '0.1rem 0.4rem',
                         borderRadius: '999px',
-                        backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
-                        color: isActive ? '#FFFFFF' : '#64748B',
+                        backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : 'var(--surface-alt)',
+                        color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                       }}
                     >
                       {countItem.count}
@@ -829,13 +830,13 @@ export default function AdminPropertiesPage() {
       {/* Properties Table / Cards */}
       <div className="dary-card">
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 1rem',
@@ -851,9 +852,9 @@ export default function AdminPropertiesPage() {
             </button>
           </div>
         ) : filteredProperties.length === 0 ? (
-          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: '#64748B' }}>
-            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>🏠</span>
-            <p style={{ fontWeight: 600, color: '#0B2A4A' }}>
+          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="home" /></span>
+            <p style={{ fontWeight: 600, color: 'var(--navy-900)' }}>
               {locale === 'ar' ? 'لا توجد عقارات مطابقة.' : 'No properties found.'}
             </p>
           </div>
@@ -862,14 +863,14 @@ export default function AdminPropertiesPage() {
             <div style={{ overflowX: 'auto' }}>
               <table className="dary-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'العقار' : 'Property'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'المالك' : 'Owner'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'المدينة والحي' : 'Location'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'السعر' : 'Price'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'التاريخ' : 'Created'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'إجراءات' : 'Actions'}</th>
+                  <tr style={{ borderBottom: '2px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'العقار' : 'Property'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'المالك' : 'Owner'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'المدينة والحي' : 'Location'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'السعر' : 'Price'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'التاريخ' : 'Created'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'إجراءات' : 'Actions'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -913,14 +914,14 @@ export default function AdminPropertiesPage() {
                     const statusConfig: Record<string, { label: string; bg: string; color: string; border: string }> = {
                       APPROVED: {
                         label: locale === 'ar' ? 'معتمد ومتاح' : 'Approved',
-                        bg: '#DCFCE7',
-                        color: '#15803D',
+                        bg: 'var(--success-bg)',
+                        color: 'var(--success)',
                         border: '#BBF7D0',
                       },
                       PENDING: {
                         label: locale === 'ar' ? 'بانتظار الموافقة' : 'Pending',
-                        bg: '#FEF9C3',
-                        color: '#A16207',
+                        bg: 'var(--warning-bg)',
+                        color: 'var(--warning)',
                         border: '#FEF08A',
                       },
                       SUSPENDED: {
@@ -931,17 +932,17 @@ export default function AdminPropertiesPage() {
                       },
                       REJECTED: {
                         label: locale === 'ar' ? 'مرفوض' : 'Rejected',
-                        bg: '#FEE2E2',
-                        color: '#B91C1C',
+                        bg: 'var(--danger-bg)',
+                        color: 'var(--danger)',
                         border: '#FECACA',
                       },
                     };
                     const curStatus = (p.status || 'PENDING').toUpperCase();
                     const statusInfo = statusConfig[curStatus] || {
                       label: curStatus,
-                      bg: '#F1F5F9',
-                      color: '#475569',
-                      border: '#E2E8F0',
+                      bg: 'var(--surface-alt)',
+                      color: 'var(--ink-muted)',
+                      border: 'var(--navy-100)',
                     };
 
                     const propertyTypeLabels: Record<string, string> = {
@@ -974,29 +975,29 @@ export default function AdminPropertiesPage() {
                     if (curStatus === 'APPROVED') {
                       if (occ.isFullyBooked) {
                         statusLabel = locale === 'ar' ? 'معتمد (محجوز بالكامل)' : 'Approved (Booked)';
-                        statusBg = '#FEE2E2';
-                        statusColor = '#991B1B';
+                        statusBg = 'var(--danger-bg)';
+                        statusColor = 'var(--danger)';
                         statusBorder = '#FECACA';
                       } else if (occ.isPartiallyBooked) {
                         statusLabel = locale === 'ar' ? 'معتمد (محجوز جزئياً)' : 'Approved (Partial)';
-                        statusBg = '#FEF3C7';
-                        statusColor = '#92400E';
+                        statusBg = 'var(--warning-bg)';
+                        statusColor = 'var(--warning)';
                         statusBorder = '#FDE68A';
                       } else {
                         statusLabel = locale === 'ar' ? 'معتمد ومتاح' : 'Approved & Available';
-                        statusBg = '#DCFCE7';
-                        statusColor = '#15803D';
+                        statusBg = 'var(--success-bg)';
+                        statusColor = 'var(--success)';
                         statusBorder = '#BBF7D0';
                       }
                     } else if (curStatus === 'BOOKED' || curStatus === 'RENTED' || curStatus === 'OCCUPIED') {
                       statusLabel = locale === 'ar' ? 'محجوز' : 'Booked';
-                      statusBg = '#FEE2E2';
-                      statusColor = '#991B1B';
+                      statusBg = 'var(--danger-bg)';
+                      statusColor = 'var(--danger)';
                       statusBorder = '#FECACA';
                     }
 
                     return (
-                      <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                      <tr key={p.id} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
                         <td style={{ padding: '0.85rem 1rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                             {primaryImg ? (
@@ -1008,7 +1009,7 @@ export default function AdminPropertiesPage() {
                                   height: '46px',
                                   borderRadius: '8px',
                                   objectFit: 'cover',
-                                  border: '1px solid #E2E8F0',
+                                  border: '1px solid var(--navy-100)',
                                 }}
                               />
                             ) : (
@@ -1017,8 +1018,8 @@ export default function AdminPropertiesPage() {
                                   width: '46px',
                                   height: '46px',
                                   borderRadius: '8px',
-                                  backgroundColor: '#EEF3FF',
-                                  color: '#2F6BFF',
+                                  backgroundColor: 'var(--navy-50)',
+                                  color: 'var(--navy-900)',
                                   display: 'flex',
                                   alignItems: 'center',
                                   justifyContent: 'center',
@@ -1026,21 +1027,21 @@ export default function AdminPropertiesPage() {
                                   flexShrink: 0,
                                 }}
                               >
-                                🏢
+                                <DIcon name="building" />
                               </div>
                             )}
                             <div>
-                              <div style={{ fontWeight: 600, color: '#0B2A4A', fontSize: '0.9rem' }}>{p.title}</div>
+                              <div style={{ fontWeight: 600, color: 'var(--navy-900)', fontSize: '0.9rem' }}>{p.title}</div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginTop: '0.25rem', flexWrap: 'wrap' }}>
                                 <span
                                   style={{
                                     fontSize: '0.72rem',
                                     fontWeight: 600,
-                                    color: '#475569',
-                                    backgroundColor: '#F1F5F9',
+                                    color: 'var(--ink-muted)',
+                                    backgroundColor: 'var(--surface-alt)',
                                     padding: '0.12rem 0.45rem',
                                     borderRadius: '4px',
-                                    border: '1px solid #E2E8F0',
+                                    border: '1px solid var(--navy-100)',
                                   }}
                                 >
                                   {typeDisplay}
@@ -1056,14 +1057,14 @@ export default function AdminPropertiesPage() {
                                       fontWeight: 700,
                                       padding: '0.12rem 0.5rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#FEE2E2',
-                                      color: '#991B1B',
+                                      backgroundColor: 'var(--danger-bg)',
+                                      color: 'var(--danger)',
                                       border: '1px solid #FECACA',
                                     }}
                                     title={occ.bookedUntil ? (locale === 'ar' ? `محجوز حتى ${occ.bookedUntil}` : `Booked until ${occ.bookedUntil}`) : undefined}
                                   >
-                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#DC2626' }} />
-                                    <span>🔒 {occ.detailsText}</span>
+                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--danger)' }} />
+                                    <span>{occ.detailsText}</span>
                                   </span>
                                 ) : occ.isPartiallyBooked ? (
                                   <span
@@ -1075,13 +1076,13 @@ export default function AdminPropertiesPage() {
                                       fontWeight: 700,
                                       padding: '0.12rem 0.5rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#FEF3C7',
-                                      color: '#92400E',
+                                      backgroundColor: 'var(--warning-bg)',
+                                      color: 'var(--warning)',
                                       border: '1px solid #FDE68A',
                                     }}
                                   >
-                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#D97706' }} />
-                                    <span>⚠️ {occ.detailsText}</span>
+                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--warning)' }} />
+                                    <span>{occ.detailsText}</span>
                                   </span>
                                 ) : p.status === 'SUSPENDED' || p.status === 'REJECTED' ? (
                                   <span
@@ -1093,12 +1094,12 @@ export default function AdminPropertiesPage() {
                                       fontWeight: 600,
                                       padding: '0.12rem 0.45rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#F8FAFC',
-                                      color: '#64748B',
-                                      border: '1px solid #CBD5E1',
+                                      backgroundColor: 'var(--surface-alt)',
+                                      color: 'var(--ink-muted)',
+                                      border: '1px solid var(--navy-100)',
                                     }}
                                   >
-                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#94A3B8' }} />
+                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--line-strong)' }} />
                                     <span>{locale === 'ar' ? 'غير متاح' : 'Unavailable'}</span>
                                   </span>
                                 ) : (
@@ -1111,8 +1112,8 @@ export default function AdminPropertiesPage() {
                                       fontWeight: 700,
                                       padding: '0.12rem 0.5rem',
                                       borderRadius: '4px',
-                                      backgroundColor: '#F0FDF4',
-                                      color: '#166534',
+                                      backgroundColor: 'var(--success-bg)',
+                                      color: 'var(--success)',
                                       border: '1px solid #BBF7D0',
                                     }}
                                   >
@@ -1125,12 +1126,12 @@ export default function AdminPropertiesPage() {
                           </div>
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#475569', fontSize: '0.85rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0B2A4A' }}>
-                            👤 {ownerFullName}
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
+                          <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>
+                            {ownerFullName}
                           </div>
                           {p.owner?.email && (
-                            <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.15rem' }}>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
                               {p.owner.email}
                             </div>
                           )}
@@ -1151,38 +1152,38 @@ export default function AdminPropertiesPage() {
                                   gap: '0.2rem',
                                   padding: '0.18rem 0.45rem',
                                   borderRadius: '5px',
-                                  backgroundColor: '#DCFCE7',
-                                  color: '#15803D',
+                                  backgroundColor: 'var(--success-bg)',
+                                  color: 'var(--success)',
                                   fontSize: '0.7rem',
                                   fontWeight: 700,
                                   textDecoration: 'none',
                                   border: '1px solid #BBF7D0',
                                 }}
                               >
-                                💬 {locale === 'ar' ? 'واتساب' : 'WhatsApp'}
+                                {locale === 'ar' ? 'واتساب' : 'WhatsApp'}
                               </a>
-                              <span style={{ fontSize: '0.7rem', color: '#64748B' }}>
+                              <span style={{ fontSize: '0.7rem', color: 'var(--ink-muted)' }}>
                                 {ownerPhone}
                               </span>
                             </div>
                           )}
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#475569', fontSize: '0.85rem' }}>
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                           <div>{locationDisplay}</div>
                           {p.nearestUniversity && (
-                            <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.2rem' }}>
-                              🎓 {p.nearestUniversity}
+                            <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: '0.2rem' }}>
+                              {p.nearestUniversity}
                             </div>
                           )}
                         </td>
 
                         <td style={{ padding: '0.85rem 1rem', fontSize: '0.85rem' }}>
-                          <div style={{ fontWeight: 700, color: '#0B2A4A' }}>
+                          <div style={{ fontWeight: 700, color: 'var(--navy-900)' }}>
                             {priceDisplay}
                           </div>
                           {rawPrice !== null && rawPrice !== undefined && (
-                            <div style={{ fontSize: '0.72rem', color: '#64748B' }}>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>
                               {locale === 'ar' ? 'يبدأ من / شهرياً' : 'Starting / mo'}
                             </div>
                           )}
@@ -1205,8 +1206,8 @@ export default function AdminPropertiesPage() {
                           </span>
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#64748B', fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
-                          {p.createdAt ? new Date(p.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
+                          {p.createdAt ? new Date(p.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                         </td>
 
                         <td style={{ padding: '0.85rem 1rem' }}>
@@ -1216,7 +1217,7 @@ export default function AdminPropertiesPage() {
                               style={{
                                 padding: '0.32rem 0.6rem',
                                 borderRadius: '6px',
-                                backgroundColor: '#0B2A4A',
+                                backgroundColor: 'var(--navy-900)',
                                 color: '#FFFFFF',
                                 textDecoration: 'none',
                                 fontSize: '0.76rem',
@@ -1226,7 +1227,7 @@ export default function AdminPropertiesPage() {
                                 gap: '0.2rem',
                               }}
                             >
-                              <span>👁️</span>
+                              <span><DIcon name="eye" /></span>
                               <span>{locale === 'ar' ? 'عرض' : 'View'}</span>
                             </Link>
 
@@ -1240,7 +1241,7 @@ export default function AdminPropertiesPage() {
                                   style={{
                                     padding: '0.32rem 0.6rem',
                                     borderRadius: '6px',
-                                    backgroundColor: '#16A34A',
+                                    backgroundColor: 'var(--success)',
                                     color: '#FFFFFF',
                                     fontSize: '0.76rem',
                                     fontWeight: 700,
@@ -1258,7 +1259,7 @@ export default function AdminPropertiesPage() {
                                   style={{
                                     padding: '0.32rem 0.6rem',
                                     borderRadius: '6px',
-                                    backgroundColor: '#DC2626',
+                                    backgroundColor: 'var(--danger)',
                                     color: '#FFFFFF',
                                     fontSize: '0.76rem',
                                     fontWeight: 700,
@@ -1288,7 +1289,7 @@ export default function AdminPropertiesPage() {
                                   border: 'none',
                                 }}
                               >
-                                {actionLoadingId === p.id ? '...' : (locale === 'ar' ? '⏸ تعليق' : '⏸ Suspend')}
+                                {actionLoadingId === p.id ? '...' : (locale === 'ar' ? 'تعليق' : 'Suspend')}
                               </button>
                             )}
 
@@ -1301,7 +1302,7 @@ export default function AdminPropertiesPage() {
                                 style={{
                                   padding: '0.32rem 0.6rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#16A34A',
+                                  backgroundColor: 'var(--success)',
                                   color: '#FFFFFF',
                                   fontSize: '0.76rem',
                                   fontWeight: 700,
@@ -1326,19 +1327,19 @@ export default function AdminPropertiesPage() {
                               style={{
                                 padding: '0.32rem 0.6rem',
                                 borderRadius: '6px',
-                                backgroundColor: isAvailable ? '#F8FAFC' : '#ECFDF5',
-                                color: isAvailable ? '#475569' : '#059669',
+                                backgroundColor: isAvailable ? 'var(--surface-alt)' : 'var(--success-bg)',
+                                color: isAvailable ? 'var(--ink-muted)' : '#059669',
                                 fontSize: '0.76rem',
                                 fontWeight: 700,
                                 cursor: actionLoadingId === p.id ? 'not-allowed' : 'pointer',
-                                border: `1px solid ${isAvailable ? '#CBD5E1' : '#A7F3D0'}`,
+                                border: `1px solid ${isAvailable ? 'var(--navy-100)' : '#A7F3D0'}`,
                               }}
                             >
                               {actionLoadingId === p.id
                                 ? '...'
                                 : isAvailable
-                                ? (locale === 'ar' ? '🔄 إيقاف' : '🔄 Disable')
-                                : (locale === 'ar' ? '🔄 إتاحة' : '🔄 Enable')}
+                                ? (locale === 'ar' ? 'إيقاف' : 'Disable')
+                                : (locale === 'ar' ? 'إتاحة' : 'Enable')}
                             </button>
 
                             {/* Delete Property */}
@@ -1361,7 +1362,7 @@ export default function AdminPropertiesPage() {
                                 border: '1px solid #FECDD3',
                               }}
                             >
-                              🗑️ {locale === 'ar' ? 'حذف' : 'Delete'}
+                              {locale === 'ar' ? 'حذف' : 'Delete'}
                             </button>
                           </div>
                         </td>
@@ -1396,10 +1397,10 @@ export default function AdminPropertiesPage() {
                     boxShadow: '0 20px 48px rgba(0,0,0,0.2)',
                   }}
                 >
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0B2A4A', marginBottom: '0.75rem' }}>
-                    {locale === 'ar' ? '🚫 رفض طلب إدراج العقار' : '🚫 Reject Property Listing'}
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--navy-900)', marginBottom: '0.75rem' }}>
+                    {locale === 'ar' ? 'رفض طلب إدراج العقار' : 'Reject Property Listing'}
                   </h3>
-                  <p style={{ fontSize: '0.875rem', color: '#64748B', marginBottom: '1rem', lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', marginBottom: '1rem', lineHeight: 1.5 }}>
                     {locale === 'ar'
                       ? 'يرجى كتابة سبب واضح للرفض حتى يتمكن المالك من تصحيحه وإعادة المحاولة:'
                       : 'Please specify the rejection reason for the owner:'}
@@ -1413,7 +1414,7 @@ export default function AdminPropertiesPage() {
                       width: '100%',
                       padding: '0.75rem',
                       borderRadius: '8px',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.9rem',
                       marginBottom: '1.25rem',
                       outline: 'none',
@@ -1429,8 +1430,8 @@ export default function AdminPropertiesPage() {
                       style={{
                         padding: '0.55rem 1rem',
                         borderRadius: '8px',
-                        backgroundColor: '#F1F5F9',
-                        color: '#0B2A4A',
+                        backgroundColor: 'var(--surface-alt)',
+                        color: 'var(--navy-900)',
                         fontWeight: 600,
                         fontSize: '0.875rem',
                         cursor: 'pointer',
@@ -1446,7 +1447,7 @@ export default function AdminPropertiesPage() {
                       style={{
                         padding: '0.55rem 1.25rem',
                         borderRadius: '8px',
-                        backgroundColor: '#DC2626',
+                        backgroundColor: 'var(--danger)',
                         color: '#FFFFFF',
                         fontWeight: 700,
                         fontSize: '0.875rem',
@@ -1485,10 +1486,10 @@ export default function AdminPropertiesPage() {
                     boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
                   }}
                 >
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.5rem' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.5rem' }}>
                     {locale === 'ar' ? 'تعليق العقار' : 'Suspend Property'}
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', marginBottom: '1.25rem' }}>
                     {locale === 'ar'
                       ? 'هل أنت متأكد من رغبتك في تعليق هذا العقار مؤقتاً؟ لن يظهر للطلاب في نتائج البحث.'
                       : 'Are you sure you want to suspend this property? It will be hidden from search results.'}
@@ -1501,9 +1502,9 @@ export default function AdminPropertiesPage() {
                       style={{
                         padding: '0.55rem 1rem',
                         borderRadius: '8px',
-                        border: '1px solid #CBD5E1',
+                        border: '1px solid var(--navy-100)',
                         backgroundColor: '#FFFFFF',
-                        color: '#64748B',
+                        color: 'var(--ink-muted)',
                         fontWeight: 600,
                         fontSize: '0.875rem',
                         cursor: 'pointer',
@@ -1576,27 +1577,27 @@ export default function AdminPropertiesPage() {
                       style={{
                         fontSize: '1.15rem',
                         fontWeight: 800,
-                        color: '#B91C1C',
+                        color: 'var(--danger)',
                         marginBottom: '0.6rem',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.5rem',
                       }}
                     >
-                      <span>🗑️</span>
+                      <span><DIcon name="trash" /></span>
                       <span>{locale === 'ar' ? 'تأكيد حذف العقار نهائياً' : 'Confirm Property Deletion'}</span>
                     </h3>
 
                     {modalProp && (
                       <div
                         style={{
-                          backgroundColor: '#F8FAFC',
-                          border: '1px solid #E2E8F0',
+                          backgroundColor: 'var(--surface-alt)',
+                          border: '1px solid var(--navy-100)',
                           borderRadius: '8px',
                           padding: '0.6rem 0.85rem',
                           marginBottom: '0.9rem',
                           fontWeight: 700,
-                          color: '#0B2A4A',
+                          color: 'var(--navy-900)',
                           fontSize: '0.9rem',
                           display: 'flex',
                           alignItems: 'center',
@@ -1604,9 +1605,9 @@ export default function AdminPropertiesPage() {
                           gap: '0.5rem',
                         }}
                       >
-                        <span>🏢 {modalProp.title}</span>
+                        <span>{modalProp.title}</span>
                         {modalProp.city && (
-                          <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 500 }}>
+                          <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 500 }}>
                             {modalProp.city}
                           </span>
                         )}
@@ -1616,24 +1617,24 @@ export default function AdminPropertiesPage() {
                     {hasActiveBooking && modalOcc && (
                       <div
                         style={{
-                          backgroundColor: '#FFFBEB',
+                          backgroundColor: 'var(--warning-bg)',
                           border: '1px solid #FDE68A',
                           borderRadius: '8px',
                           padding: '0.75rem 0.9rem',
                           marginBottom: '1rem',
                           fontSize: '0.83rem',
-                          color: '#92400E',
+                          color: 'var(--warning)',
                           lineHeight: 1.55,
                         }}
                       >
-                        <strong>🔒 {locale === 'ar' ? 'تنبيه حجز نشط:' : 'Active Booking Notice:'}</strong>{' '}
+                        <strong>{locale === 'ar' ? 'تنبيه حجز نشط:' : 'Active Booking Notice:'}</strong>{' '}
                         {locale === 'ar'
                           ? `هذا العقار حالياً (${modalOcc.detailsText}). بصفتك مدير النظام (Super Admin)، سيقوم الحذف بإلغاء الحجوزات المرتبطة وإيقاف وحذف العقار نهائياً من المنصة.`
                           : `This property is currently (${modalOcc.detailsText}). As an Admin, confirming deletion will cancel linked bookings and permanently remove the listing.`}
                       </div>
                     )}
 
-                    <p style={{ fontSize: '0.86rem', color: '#475569', marginBottom: '1.25rem', lineHeight: 1.55 }}>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', marginBottom: '1.25rem', lineHeight: 1.55 }}>
                       {locale === 'ar'
                         ? 'هل أنت متأكد من رغبتك في حذف هذا العقار؟ سيتم إزالته من قائمة العقارات النشطة وإخفاؤه من نتائج البحث للطلاب فوراً.'
                         : 'Are you sure you want to delete this property? It will be removed from active listings and hidden from student search immediately.'}
@@ -1642,16 +1643,16 @@ export default function AdminPropertiesPage() {
                     {deleteModalError && (
                       <div
                         style={{
-                          backgroundColor: '#FEF2F2',
+                          backgroundColor: 'var(--danger-bg)',
                           border: '1px solid #FECACA',
                           borderRadius: '8px',
                           padding: '0.65rem 0.85rem',
                           marginBottom: '1rem',
                           fontSize: '0.82rem',
-                          color: '#B91C1C',
+                          color: 'var(--danger)',
                         }}
                       >
-                        ⚠️ {deleteModalError}
+                        {deleteModalError}
                       </div>
                     )}
 
@@ -1666,9 +1667,9 @@ export default function AdminPropertiesPage() {
                         style={{
                           padding: '0.55rem 1rem',
                           borderRadius: '8px',
-                          border: '1px solid #CBD5E1',
+                          border: '1px solid var(--navy-100)',
                           backgroundColor: '#FFFFFF',
-                          color: '#475569',
+                          color: 'var(--ink-muted)',
                           fontWeight: 600,
                           fontSize: '0.85rem',
                           cursor: actionLoadingId ? 'not-allowed' : 'pointer',
@@ -1698,7 +1699,7 @@ export default function AdminPropertiesPage() {
                             cursor: actionLoadingId ? 'not-allowed' : 'pointer',
                           }}
                         >
-                          {locale === 'ar' ? '⏸ تعليق مؤقت بدل الحذف' : '⏸ Suspend Instead'}
+                          {locale === 'ar' ? 'تعليق مؤقت بدل الحذف' : 'Suspend Instead'}
                         </button>
                       )}
 
@@ -1709,7 +1710,7 @@ export default function AdminPropertiesPage() {
                         style={{
                           padding: '0.55rem 1.25rem',
                           borderRadius: '8px',
-                          backgroundColor: '#DC2626',
+                          backgroundColor: 'var(--danger)',
                           color: '#FFFFFF',
                           fontWeight: 700,
                           fontSize: '0.85rem',
@@ -1719,8 +1720,8 @@ export default function AdminPropertiesPage() {
                         }}
                       >
                         {actionLoadingId === deleteModalId
-                          ? (locale === 'ar' ? '⏳ جاري الحذف...' : '⏳ Deleting...')
-                          : (locale === 'ar' ? '🗑️ تأكيد الحذف النهائي' : '🗑️ Confirm Delete')}
+                          ? (locale === 'ar' ? 'جاري الحذف...' : 'Deleting...')
+                          : (locale === 'ar' ? 'تأكيد الحذف النهائي' : 'Confirm Delete')}
                       </button>
                     </div>
                   </div>

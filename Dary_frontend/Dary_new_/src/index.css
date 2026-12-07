@@ -1,23 +1,60 @@
-/* DARY Design Tokens */
+/* DARY Design Tokens — source of truth: the "داري — الهوية البصرية" design system */
 :root {
-  --color-navy: #0B2A4A;
+  /* Brand */
+  --navy-900: #0B2A4A;
+  --navy-700: #163D66;
+  --navy-100: #DCE3EC;
+  --navy-50: #EEF2F7;
+  --line-strong: #7D8DA2;
+  --sand-500: #B69F77;
+  --sand-700: #7E6A47;
+  --sand-100: #F4EFE6;
+
+  /* Surfaces & text */
+  --surface: #FFFFFF;
+  --surface-alt: #F7F8FA;
+  --ink: var(--navy-900);
+  --ink-muted: #5B6F86;
+  --focus: var(--navy-900);
+
+  /* Status */
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #92400E;
+  --warning-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Legacy names kept so existing CSS keeps working — they now point at the tokens */
+  --color-navy: var(--navy-900);
   --color-navy-dark: #071c32;
-  --color-navy-light: #163d66;
-  --color-blue: #2F6BFF;
-  --color-blue-hover: #1A5AE0;
-  --color-gold: #B69F77;
+  --color-navy-light: var(--navy-700);
+  --color-blue: var(--navy-900);
+  --color-blue-hover: var(--navy-700);
+  --color-gold: var(--sand-500);
   --color-gold-hover: #A58E66;
-  --color-white: #FFFFFF;
-  --color-soft-neutral: #F7F8FA;
-  --color-soft-neutral-hover: #EDEFF4;
+  --color-white: var(--surface);
+  --color-soft-neutral: var(--surface-alt);
+  --color-soft-neutral-hover: var(--navy-50);
   --color-border: rgba(11, 42, 74, 0.08);
   --color-border-subtle: rgba(11, 42, 74, 0.05);
   --color-border-hover: rgba(11, 42, 74, 0.16);
-  --color-text-primary: #0B2A4A;
-  --color-text-secondary: rgba(11, 42, 74, 0.65);
-  --color-text-muted: rgba(11, 42, 74, 0.45);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-muted);
+  --color-text-muted: var(--ink-muted);
 
-  --font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-sans: var(--font-family);
   --max-width: 1240px;
   --radius-xs: 4px;
   --radius-sm: 8px;
@@ -26,10 +63,34 @@
   --radius-xl: 28px;
   --radius-pill: 9999px;
 
-  --shadow-sm: 0 1px 3px rgba(11, 42, 74, 0.04);
-  --shadow-md: 0 4px 16px -2px rgba(11, 42, 74, 0.06), 0 2px 6px -1px rgba(11, 42, 74, 0.03);
-  --shadow-lg: 0 16px 40px -10px rgba(11, 42, 74, 0.09), 0 3px 12px -2px rgba(11, 42, 74, 0.03);
+  --shadow-sm: 0 1px 3px rgba(11, 42, 74, 0.06);
+  --shadow-md: 0 4px 16px -2px rgba(11, 42, 74, 0.08);
+  --shadow-lg: 0 20px 48px -12px rgba(11, 42, 74, 0.16);
   --shadow-floating: 0 20px 48px -12px rgba(11, 42, 74, 0.12), 0 2px 8px rgba(11, 42, 74, 0.03);
+
+  /* Shared aliases used across pages and dashboards (were only defined in Dashboard.css,
+     which is now loaded on demand) */
+  --dary-navy: var(--navy-900);
+  --dary-navy-hover: #071D33;
+  --dary-navy-light: var(--navy-700);
+  --dary-blue: var(--navy-900);
+  --dary-blue-hover: var(--navy-700);
+  --dary-blue-light: var(--navy-50);
+  --dary-gold: var(--sand-500);
+  --dary-gold-light: var(--sand-100);
+  --dary-bg: var(--surface-alt);
+  --dary-card: var(--surface);
+  --dary-text: var(--ink);
+  --dary-muted: var(--ink-muted);
+  --dary-border: var(--navy-100);
+  --dary-sidebar-width: 256px;
+  --dary-header-height: 70px;
+}
+
+/* Keyboard focus ring (brand) */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* Reset */
@@ -156,7 +217,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-blue);
-  background: rgba(47, 107, 255, 0.07);
+  background: rgba(11, 42, 74, 0.07);
   padding: 0.3rem 0.85rem;
   border-radius: var(--radius-pill);
   margin-bottom: 0.875rem;
@@ -210,4 +271,9 @@ img {
   .section-title {
     font-size: 1.4rem;
   }
+}
+
+/* Placeholder shown while a lazily-loaded page chunk downloads */
+.route-loading {
+  min-height: 60vh;
 }

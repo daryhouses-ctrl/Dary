@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { propertyService } from '../../services/propertyService';
@@ -137,23 +138,23 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
         <div
           style={{
             padding: '1.25rem 1.75rem',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--navy-100)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#F8FAFC',
+            backgroundColor: 'var(--surface-alt)',
           }}
         >
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A' }}>
-              🖼️ {locale === 'ar' ? 'إدارة صور العقار' : 'Manage Property Images'}
+            <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)' }}>
+              {locale === 'ar' ? 'إدارة صور العقار' : 'Manage Property Images'}
             </h3>
-            <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: '#64748B' }}>{propertyTitle}</p>
+            <p style={{ margin: '0.2rem 0 0', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>{propertyTitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.4rem', color: '#94A3B8', padding: '0.25rem' }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.4rem', color: 'var(--line-strong)', padding: '0.25rem' }}
           >
             ✕
           </button>
@@ -167,8 +168,8 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                 padding: '0.75rem 1rem',
                 borderRadius: '8px',
                 marginBottom: '1.25rem',
-                backgroundColor: actionMessage.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-                color: actionMessage.type === 'success' ? '#15803D' : '#B91C1C',
+                backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+                color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
                 border: `1px solid ${actionMessage.type === 'success' ? '#86EFAC' : '#FECACA'}`,
                 fontWeight: 600,
                 fontSize: '0.875rem',
@@ -192,8 +193,8 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
               marginBottom: '1.5rem',
             }}
           >
-            <p style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
-              📤 {locale === 'ar' ? 'رفع صور جديدة' : 'Upload New Images'}
+            <p style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+              {locale === 'ar' ? 'رفع صور جديدة' : 'Upload New Images'}
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
               <input
@@ -213,7 +214,7 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                   backgroundColor: '#FFFFFF',
                   fontSize: '0.85rem',
                   fontWeight: 600,
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   outline: 'none',
                 }}
               >
@@ -231,7 +232,7 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                   padding: '0.55rem 1.25rem',
                   borderRadius: '8px',
                   border: 'none',
-                  backgroundColor: uploading || uploadFiles.length === 0 ? '#CBD5E1' : '#0B2A4A',
+                  backgroundColor: uploading || uploadFiles.length === 0 ? 'var(--navy-100)' : 'var(--navy-900)',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '0.875rem',
@@ -253,27 +254,27 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
 
           {/* Images Grid */}
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '2rem', color: '#64748B' }}>
-              <div style={{ width: '32px', height: '32px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 0.75rem' }} />
+            <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-muted)' }}>
+              <div style={{ width: '32px', height: '32px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 0.75rem' }} />
               <p style={{ margin: 0, fontSize: '0.875rem' }}>{locale === 'ar' ? 'جاري تحميل الصور...' : 'Loading images...'}</p>
             </div>
           ) : error ? (
             <div style={{ textAlign: 'center', padding: '2rem' }}>
-              <p style={{ color: '#DC2626', fontWeight: 600, marginBottom: '0.75rem' }}>{error}</p>
-              <button type="button" onClick={fetchImages} style={{ padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#F8FAFC', cursor: 'pointer' }}>
+              <p style={{ color: 'var(--danger)', fontWeight: 600, marginBottom: '0.75rem' }}>{error}</p>
+              <button type="button" onClick={fetchImages} style={{ padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid var(--navy-100)', background: 'var(--surface-alt)', cursor: 'pointer' }}>
                 {locale === 'ar' ? 'إعادة المحاولة' : 'Retry'}
               </button>
             </div>
           ) : images.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '2.5rem', color: '#94A3B8' }}>
-              <span style={{ fontSize: '3rem', display: 'block', marginBottom: '0.75rem' }}>🖼️</span>
-              <p style={{ fontWeight: 600, color: '#64748B' }}>
+            <div style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--line-strong)' }}>
+              <span style={{ fontSize: '3rem', display: 'block', marginBottom: '0.75rem' }}><DIcon name="image" /></span>
+              <p style={{ fontWeight: 600, color: 'var(--ink-muted)' }}>
                 {locale === 'ar' ? 'لا توجد صور مرفوعة لهذا العقار بعد.' : 'No images uploaded for this property yet.'}
               </p>
             </div>
           ) : (
             <>
-              <p style={{ fontSize: '0.85rem', fontWeight: 600, color: '#475569', marginBottom: '0.85rem' }}>
+              <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.85rem' }}>
                 {locale === 'ar' ? `${images.length} صورة مرفوعة` : `${images.length} image(s) uploaded`}
               </p>
               <div
@@ -289,9 +290,9 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                     style={{
                       borderRadius: '12px',
                       overflow: 'hidden',
-                      border: img.isPrimary ? '3px solid #2F6BFF' : '2px solid #E2E8F0',
+                      border: img.isPrimary ? '3px solid var(--navy-900)' : '2px solid var(--navy-100)',
                       position: 'relative',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                     }}
                   >
                     {/* Primary Badge */}
@@ -302,7 +303,7 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                           top: '6px',
                           insetInlineStart: '6px',
                           zIndex: 1,
-                          backgroundColor: '#2F6BFF',
+                          backgroundColor: 'var(--navy-900)',
                           color: '#FFFFFF',
                           fontSize: '0.68rem',
                           fontWeight: 800,
@@ -310,7 +311,7 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                           borderRadius: '999px',
                         }}
                       >
-                        ⭐ {locale === 'ar' ? 'رئيسية' : 'Primary'}
+                        {locale === 'ar' ? 'رئيسية' : 'Primary'}
                       </div>
                     )}
 
@@ -334,16 +335,16 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                           style={{
                             padding: '0.3rem 0.5rem',
                             borderRadius: '6px',
-                            border: '1px solid #93C5FD',
-                            backgroundColor: '#EFF6FF',
-                            color: '#1D4ED8',
+                            border: '1px solid var(--navy-100)',
+                            backgroundColor: 'var(--navy-50)',
+                            color: 'var(--navy-700)',
                             fontSize: '0.72rem',
                             fontWeight: 700,
                             cursor: settingPrimaryId === img.id ? 'not-allowed' : 'pointer',
                             textAlign: 'center',
                           }}
                         >
-                          {settingPrimaryId === img.id ? '...' : (locale === 'ar' ? '⭐ تعيين كرئيسية' : '⭐ Set Primary')}
+                          {settingPrimaryId === img.id ? '...' : (locale === 'ar' ? 'تعيين كرئيسية' : 'Set Primary')}
                         </button>
                       )}
                       <button
@@ -355,14 +356,14 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
                           borderRadius: '6px',
                           border: '1px solid #FECACA',
                           backgroundColor: '#FFF1F2',
-                          color: '#DC2626',
+                          color: 'var(--danger)',
                           fontSize: '0.72rem',
                           fontWeight: 700,
                           cursor: deletingId === img.id ? 'not-allowed' : 'pointer',
                           textAlign: 'center',
                         }}
                       >
-                        {deletingId === img.id ? '...' : (locale === 'ar' ? '🗑️ حذف' : '🗑️ Delete')}
+                        {deletingId === img.id ? '...' : (locale === 'ar' ? 'حذف' : 'Delete')}
                       </button>
                     </div>
                   </div>
@@ -379,9 +380,9 @@ export default function ImageManagerModal({ propertyId, propertyTitle, onClose }
               style={{
                 padding: '0.65rem 1.5rem',
                 borderRadius: '10px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 backgroundColor: '#FFFFFF',
-                color: '#475569',
+                color: 'var(--ink-muted)',
                 fontWeight: 700,
                 fontSize: '0.9rem',
                 cursor: 'pointer',

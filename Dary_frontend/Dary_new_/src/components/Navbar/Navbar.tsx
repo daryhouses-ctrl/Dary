@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
 import { useAuth } from '../../context/AuthContext';
 import { useUnreadNotificationsCount } from '../../hooks/useDashboardQueries';
-import logo from '../../assets/branding/FINAL-LOGO1.png';
+import logo from '../../assets/branding/dary-logo-gold.png';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -16,127 +16,28 @@ export default function Navbar() {
   const { data: rawUnreadCount } = useUnreadNotificationsCount();
   const unreadCount = isAuthenticated ? (rawUnreadCount ?? 0) : 0;
 
-  // We set inline styles directly on the bar element to guarantee
-  // that CSS specificity never overrides the scroll-driven values.
+  // "Dynamic island": at the top of the page the bar is docked to the top edge;
+  // once the user scrolls it detaches and morphs into a compact floating pill.
+  // A little hysteresis (on at 40px, off at 16px) stops it flickering at the edge.
   const barRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
   const btnRef = useRef<HTMLAnchorElement>(null);
+  const [isIsland, setIsIsland] = useState(false);
 
   const dashboardPath = isAdmin ? '/admin' : isOwner ? '/owner-dashboard' : '/dashboard';
 
   useEffect(() => {
-    let ticking = false;
-
-    function applyProgress() {
-      const scrollY = window.scrollY ?? document.documentElement.scrollTop ?? 0;
-      const progress = Math.min(Math.max(scrollY / 120, 0), 1);
-
-      const bar = barRef.current;
-      if (!bar) return;
-
-      const vw = window.innerWidth;
-
-      // ─── Desktop (> 1024px) ───────────────────────────────────────────────
-      if (vw > 1024) {
-        // Top state:   calc(100% - 380px)  →  compact state: min(1140, vw-48)
-        // Compact (progress=1) values are unchanged.
-        const topWidth = vw - 380;          // ~190px margin each side
-        const compactWidth = Math.min(1140, vw - 48);
-        const width = Math.round(topWidth - (topWidth - compactWidth) * progress);
-
-        const height = Math.round(62 - 2 * progress);          // 62px → 60px
-        const radius = Math.round(31 - 1 * progress);          // 31px → 30px
-        const paddingInline = +(20 + 2 * progress).toFixed(1); // 20px → 22px
-
-        bar.style.width = `${width}px`;
-        bar.style.maxWidth = `${width}px`;
-        bar.style.height = `${height}px`;
-        bar.style.borderRadius = `${radius}px`;
-        bar.style.paddingLeft = `${paddingInline}px`;
-        bar.style.paddingRight = `${paddingInline}px`;
-
-        if (logoRef.current) {
-          // 36px at top, 36px compact — same both states
-          logoRef.current.style.height = '36px';
-        }
-        if (btnRef.current) {
-          const btnH = Math.round(38 - 2 * progress);          // 38px → 36px
-          // Button padding same both states: 1.15rem
-          btnRef.current.style.height = `${btnH}px`;
-          btnRef.current.style.paddingLeft = '1.15rem';
-          btnRef.current.style.paddingRight = '1.15rem';
-        }
-
-      // ─── Tablet (769px – 1024px) ─────────────────────────────────────────
-      } else if (vw > 768) {
-        const height = Math.round(68 - 12 * progress);         // 68px → 56px
-        const radius = Math.round(34 - 6 * progress);          // 34px → 28px
-
-        bar.style.width = '100%';
-        bar.style.maxWidth = '100%';
-        bar.style.height = `${height}px`;
-        bar.style.borderRadius = `${radius}px`;
-        bar.style.paddingLeft = '';
-        bar.style.paddingRight = '';
-
-        if (logoRef.current) {
-          const logoH = Math.round(40 - 8 * progress);         // 40px → 32px
-          logoRef.current.style.height = `${logoH}px`;
-        }
-        if (btnRef.current) {
-          btnRef.current.style.height = '';
-          btnRef.current.style.paddingLeft = '';
-          btnRef.current.style.paddingRight = '';
-        }
-
-      // ─── Mobile (≤ 768px) ─────────────────────────────────────────────────
-      } else {
-        const height = Math.round(62 - 10 * progress);         // 62px → 52px
-
-        bar.style.width = '100%';
-        bar.style.maxWidth = '100%';
-        bar.style.height = `${height}px`;
-        bar.style.borderRadius = '';
-        bar.style.paddingLeft = '';
-        bar.style.paddingRight = '';
-
-        if (logoRef.current) {
-          const logoH = Math.round(34 - 6 * progress);         // 34px → 28px
-          logoRef.current.style.height = `${logoH}px`;
-        }
-        if (btnRef.current) {
-          btnRef.current.style.height = '';
-          btnRef.current.style.paddingLeft = '';
-          btnRef.current.style.paddingRight = '';
-        }
-      }
-
-      // Shadow opacity — always update regardless of breakpoint
-      bar.style.setProperty('--nav-shadow-progress', progress.toFixed(4));
-
-      ticking = false;
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        window.requestAnimationFrame(applyProgress);
-        ticking = true;
-      }
-    }
-
-    // Apply immediately on mount so initial state is correct
-    applyProgress();
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', applyProgress, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', applyProgress);
+    // Cheap enough to run on every scroll event: React skips the render when
+    // the value does not change.
+    const update = () => {
+      const y = window.scrollY ?? document.documentElement.scrollTop ?? 0;
+      setIsIsland((prev) => (prev ? y > 16 : y > 40));
     };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
@@ -157,7 +58,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="navbar-wrapper">
+    <header className={`navbar-wrapper${isIsland ? ' is-island' : ''}`}>
       <nav ref={barRef as React.RefObject<HTMLElement>} className="navbar-bar" aria-label="Main Navigation">
         {/* Brand Logo */}
         <div className="navbar-side navbar-brand-wrap">
@@ -260,9 +161,9 @@ export default function Navbar() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '50%',
-                    backgroundColor: unreadCount > 0 ? '#EFF6FF' : '#F1F5F9',
-                    border: `1px solid ${unreadCount > 0 ? '#BFDBFE' : '#E2E8F0'}`,
-                    color: unreadCount > 0 ? '#2563EB' : '#475569',
+                    backgroundColor: unreadCount > 0 ? 'var(--navy-50)' : 'var(--surface-alt)',
+                    border: `1px solid ${unreadCount > 0 ? 'var(--navy-100)' : 'var(--navy-100)'}`,
+                    color: unreadCount > 0 ? 'var(--navy-900)' : 'var(--ink-muted)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
                     textDecoration: 'none',
@@ -282,7 +183,7 @@ export default function Navbar() {
                         height: '17px',
                         padding: '0 3px',
                         borderRadius: '9999px',
-                        backgroundColor: '#EF4444',
+                        backgroundColor: 'var(--danger)',
                         color: '#FFFFFF',
                         fontSize: '0.625rem',
                         fontWeight: 800,
@@ -314,17 +215,17 @@ export default function Navbar() {
                     width: '36px',
                     height: '36px',
                     borderRadius: '50%',
-                    backgroundColor: '#F1F5F9',
-                    border: '1px solid #E2E8F0',
-                    color: '#DC2626',
+                    backgroundColor: 'var(--surface-alt)',
+                    border: '1px solid var(--navy-100)',
+                    color: 'var(--danger)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#FEE2E2';
+                    e.currentTarget.style.backgroundColor = 'var(--danger-bg)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = '#F1F5F9';
+                    e.currentTarget.style.backgroundColor = 'var(--surface-alt)';
                   }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -419,9 +320,9 @@ export default function Navbar() {
                     justifyContent: 'space-between',
                     padding: '0.75rem 1rem',
                     borderRadius: '12px',
-                    backgroundColor: unreadCount > 0 ? '#EFF6FF' : '#F8FAFC',
-                    color: unreadCount > 0 ? '#1D4ED8' : '#334155',
-                    border: `1px solid ${unreadCount > 0 ? '#BFDBFE' : '#E2E8F0'}`,
+                    backgroundColor: unreadCount > 0 ? 'var(--navy-50)' : 'var(--surface-alt)',
+                    color: unreadCount > 0 ? 'var(--navy-700)' : 'var(--navy-900)',
+                    border: `1px solid ${unreadCount > 0 ? 'var(--navy-100)' : 'var(--navy-100)'}`,
                     fontWeight: 700,
                     fontSize: '0.9rem',
                     textDecoration: 'none',
@@ -434,7 +335,7 @@ export default function Navbar() {
                   {unreadCount > 0 && (
                     <span
                       style={{
-                        backgroundColor: '#EF4444',
+                        backgroundColor: 'var(--danger)',
                         color: '#FFFFFF',
                         fontSize: '0.75rem',
                         fontWeight: 800,
@@ -457,8 +358,8 @@ export default function Navbar() {
                     width: '100%',
                     padding: '0.75rem',
                     borderRadius: '12px',
-                    backgroundColor: '#FEE2E2',
-                    color: '#DC2626',
+                    backgroundColor: 'var(--danger-bg)',
+                    color: 'var(--danger)',
                     border: 'none',
                     fontWeight: 700,
                     fontSize: '0.9rem',

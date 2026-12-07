@@ -1,7 +1,7 @@
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLocale } from '../../utils/LocaleContext';
-import logo from '../../assets/branding/FINAL-LOGO1.png';
+import logo from '../../assets/branding/dary-logo-gold.png';
 
 interface DashboardSidebarProps {
   basePath?: string;

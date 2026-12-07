@@ -14,15 +14,15 @@ export default function AdminRoute({ children }: { children?: ReactNode }) {
           alignItems: 'center',
           justifyContent: 'center',
           minHeight: '100vh',
-          backgroundColor: '#F7F8FA',
+          backgroundColor: 'var(--surface-alt)',
         }}
       >
         <div
           style={{
             width: '36px',
             height: '36px',
-            border: '3px solid #E2E8F0',
-            borderTopColor: '#0B2A4A',
+            border: '3px solid var(--navy-100)',
+            borderTopColor: 'var(--navy-900)',
             borderRadius: '50%',
             animation: 'spin 0.8s linear infinite',
           }}

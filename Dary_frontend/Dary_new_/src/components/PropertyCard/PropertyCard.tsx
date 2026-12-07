@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
 import type { Property } from '../../types/property';
 import { getPropertyOccupancySummary } from '../../services/occupancyService';
+import { formatCount } from '../../utils/i18n';
 import './PropertyCard.css';
 
 interface PropertyCardProps {
@@ -61,8 +62,8 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
           {occ.badgeType === 'partial' && (
             <span className="property-badge-availability badge-partial">
               {locale === 'ar'
-                ? (occ.totalBeds > 1 ? `متاح من ${occ.availableBeds} أسرة` : 'متاح للحجز')
-                : `${occ.availableBeds} beds available`}
+                ? (occ.totalBeds > 1 ? `${occ.availableBeds} من ${occ.totalBeds} أسرّة متاحة` : 'متاح للحجز')
+                : `${occ.availableBeds} of ${occ.totalBeds} beds available`}
             </span>
           )}
 
@@ -102,11 +103,11 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
           {/* 3. Property Details (Bedrooms & Bathrooms) */}
           <div className="property-card-specs">
             <span className="property-spec-item">
-              {property.bedrooms} {t.bedrooms_label || (locale === 'ar' ? 'غرفة' : 'Bedrooms')}
+              {formatCount(property.bedrooms, 'room', locale)}
             </span>
             <span className="property-spec-dot">•</span>
             <span className="property-spec-item">
-              {property.bathrooms} {t.bathrooms_label || (locale === 'ar' ? 'حمام' : 'Bathrooms')}
+              {formatCount(property.bathrooms, 'bath', locale)}
             </span>
           </div>
 
@@ -126,7 +127,7 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
               <div className="property-avail-content">
                 <span className="property-avail-status text-partial">
                   {locale === 'ar'
-                    ? (occ.totalBeds > 1 ? `متاح من ${occ.availableBeds} أسرة` : 'متاح للحجز')
+                    ? (occ.totalBeds > 1 ? `${occ.availableBeds} من ${occ.totalBeds} أسرّة متاحة` : 'متاح للحجز')
                     : `${occ.availableBeds} of ${occ.totalBeds} beds available`}
                 </span>
                 {(occ.rangeDisplay || (occ.startFormatted && occ.endFormatted)) && (
@@ -159,7 +160,7 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
                 {currencyLabel}
               </span>
               <span className="property-card-period">
-                /{t.per_month || (locale === 'ar' ? 'شهر' : 'mo')}
+                {t.per_month || (locale === 'ar' ? '/شهر' : '/mo')}
               </span>
             </div>
 

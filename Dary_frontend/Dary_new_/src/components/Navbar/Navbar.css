@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DARY Floating Navbar
-   Dimensions (width, height, border-radius, padding) are driven by inline
-   styles set in Navbar.tsx via RAF on scroll — these have the highest CSS
-   specificity and cannot be overridden by any rule below.
+   DARY Navbar — "dynamic island"
+   Top of page: docked to the top edge, flat top, rounded bottom corners.
+   Scrolled (.is-island on the wrapper, set in Navbar.tsx): it lifts off the
+   edge and morphs into a compact navy pill. Everything animates in CSS.
    ========================================================================== */
 
-/* Floating Navbar Wrapper — positions the bar at the top of the viewport */
 .navbar-wrapper {
+  --island-ease: cubic-bezier(0.32, 0.72, 0, 1);
   position: fixed;
-  top: 14px;
+  top: 0;
   inset-inline: 0;
   z-index: 1000;
   display: flex;
@@ -17,47 +17,35 @@
   padding-inline: 20px;
   pointer-events: none;
   box-sizing: border-box;
+  transition: top 0.45s var(--island-ease);
 }
 
-/* Navbar Bar — the visible white pill */
 .navbar-bar {
   pointer-events: auto;
   position: relative;
-  /* CSS fallback defaults — JS inline styles override these immediately on mount */
-  width: calc(100% - 380px);
-  max-width: calc(100% - 380px);
-  height: 62px;
-  padding-inline: 20px;
-  border-radius: 31px;
-  background-color: #FFFFFF;
-  border: 1px solid rgba(11, 42, 74, 0.08);
+  width: min(1240px, 100%);
+  max-width: 100%;
+  height: 68px;
+  padding-inline: 24px;
+  border-radius: 0 0 24px 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--navy-100);
+  border-top: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
   gap: 2.2rem;
-  box-shadow: 0 8px 28px -6px rgba(11, 42, 74, 0.07), 0 2px 8px rgba(11, 42, 74, 0.03);
-  /* Smooth transition so the bar visually animates between values */
+  box-shadow: 0 4px 16px -6px rgba(11, 42, 74, 0.08);
   transition:
-    width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    max-width 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    border-radius 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 0.22s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.22s ease;
-  will-change: width, height, border-radius;
-}
-
-/* Elevated shadow when scrolled — driven by --nav-shadow-progress CSS var */
-.navbar-bar::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  box-shadow: 0 14px 34px -6px rgba(11, 42, 74, 0.15), 0 3px 10px rgba(11, 42, 74, 0.05);
-  opacity: var(--nav-shadow-progress, 0);
-  pointer-events: none;
-  transition: opacity 0.22s ease;
+    width 0.45s var(--island-ease),
+    height 0.45s var(--island-ease),
+    border-radius 0.45s var(--island-ease),
+    padding 0.45s var(--island-ease),
+    gap 0.45s var(--island-ease),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* ── Side sections (Brand & Actions) ───────────────────────────────────── */
@@ -79,11 +67,10 @@
 }
 
 .navbar-logo {
-  /* Initial height — overridden by JS inline styles on scroll */
-  height: 46px;
+  height: 38px;
   width: auto;
   object-fit: contain;
-  transition: height 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  transition: height 0.45s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
 }
 
 .navbar-brand:hover .navbar-logo {
@@ -234,16 +221,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Initial height — overridden by JS inline styles on scroll */
-  height: 44px;
-  padding-inline: 1.45rem;
+  height: 42px;
+  padding-inline: 1.35rem;
   background-color: var(--color-blue);
   color: #FFFFFF;
   font-size: 0.925rem;
   font-weight: 600;
   border-radius: var(--radius-pill);
   text-decoration: none;
-  box-shadow: 0 3px 10px rgba(47, 107, 255, 0.28);
+  box-shadow: 0 3px 10px rgba(11, 42, 74, 0.28);
   transition:
     height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
     padding 0.22s cubic-bezier(0.4, 0, 0.2, 1),
@@ -257,7 +243,7 @@
 .navbar-auth-register:hover {
   background-color: var(--color-blue-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(47, 107, 255, 0.36);
+  box-shadow: 0 4px 14px rgba(11, 42, 74, 0.36);
 }
 
 /* ── Hamburger Trigger ──────────────────────────────────────────────────── */
@@ -327,7 +313,7 @@
 }
 
 .navbar-mobile-link--active {
-  background-color: rgba(47, 107, 255, 0.08);
+  background-color: rgba(11, 42, 74, 0.08);
   color: var(--color-blue);
 }
 
@@ -375,7 +361,7 @@
   background-color: var(--color-blue);
   border-radius: var(--radius-sm);
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(47, 107, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(11, 42, 74, 0.25);
   transition: background-color 0.15s ease;
 }
 
@@ -415,20 +401,11 @@
 /* Tablet (≤ 1024px): full-width bar, JS still drives height */
 @media (max-width: 1024px) {
   .navbar-wrapper {
-    top: 14px;
     padding-inline: 16px;
   }
 
   .navbar-bar {
-    width: 100%;
-    max-width: 100%;
-    /* height driven by JS inline style */
-    height: 68px;
-    border-radius: 34px;
-  }
-
-  .navbar-logo {
-    height: 40px;
+    gap: 1.5rem;
   }
 }
 
@@ -451,16 +428,13 @@
 /* Mobile (≤ 768px) */
 @media (max-width: 768px) {
   .navbar-wrapper {
-    top: 10px;
-    padding-inline: 10px;
+    padding-inline: 8px;
   }
 
   .navbar-bar {
-    width: 100%;
-    max-width: 100%;
     height: 60px;
     padding-inline: 0.85rem;
-    border-radius: var(--radius-pill);
+    border-radius: 0 0 20px 20px;
     gap: 0.75rem;
   }
 
@@ -494,11 +468,6 @@
 
 /* Small Mobile (≤ 440px) */
 @media (max-width: 440px) {
-  .navbar-wrapper {
-    top: 8px;
-    padding-inline: 8px;
-  }
-
   .navbar-bar {
     height: 56px;
     padding-inline: 0.65rem;
@@ -523,10 +492,101 @@
   }
 }
 
+
+/* ── Island state (after scrolling) ─────────────────────────────────────── */
+.navbar-wrapper.is-island {
+  top: 12px;
+}
+
+.is-island .navbar-bar {
+  width: min(840px, 100%);
+  height: 56px;
+  padding-inline: 18px 8px;
+  gap: 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  border-top: 1px solid var(--navy-900);
+  box-shadow: 0 20px 48px -12px rgba(11, 42, 74, 0.35);
+}
+
+.is-island .navbar-logo {
+  height: 30px;
+}
+
+.is-island .navbar-links {
+  gap: 1.6rem;
+}
+
+.is-island .navbar-link,
+.is-island .navbar-locale-pill,
+.is-island .navbar-globe-icon,
+.is-island .navbar-auth-login,
+.is-island .navbar-hamburger {
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 1;
+}
+
+.is-island .navbar-link:hover,
+.is-island .navbar-link--active,
+.is-island .navbar-locale-pill:hover,
+.is-island .navbar-auth-login:hover,
+.is-island .navbar-auth-login--active {
+  color: #FFFFFF;
+  background-color: transparent;
+}
+
+.is-island .navbar-link-indicator {
+  background-color: var(--sand-500);
+}
+
+.is-island .navbar-auth-divider {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.is-island .navbar-auth-register {
+  height: 40px;
+  background-color: var(--sand-500);
+  color: var(--navy-900);
+  box-shadow: none;
+}
+
+.is-island .navbar-auth-register:hover {
+  background-color: #C4AF8A;
+  transform: none;
+  box-shadow: none;
+}
+
+.is-island .navbar-hamburger:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 900px) {
+  .is-island .navbar-bar {
+    width: min(520px, 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrapper.is-island {
+    top: 8px;
+  }
+
+  .is-island .navbar-bar {
+    width: 100%;
+    height: 52px;
+    padding-inline: 14px 6px;
+  }
+
+  .is-island .navbar-logo {
+    height: 26px;
+  }
+}
+
 /* ── Accessibility: Respect prefers-reduced-motion ──────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .navbar-wrapper,
   .navbar-bar,
-  .navbar-bar::after,
   .navbar-logo,
   .navbar-auth-register {
     transition: none !important;

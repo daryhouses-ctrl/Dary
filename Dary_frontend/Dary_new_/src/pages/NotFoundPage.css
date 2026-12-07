@@ -1,0 +1,55 @@
+.not-found-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 60px;
+}
+
+.not-found-card {
+  max-width: 480px;
+  text-align: center;
+}
+
+.not-found-code {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy-900);
+  margin: 0 0 12px;
+}
+
+.not-found-title {
+  font-size: 1.6rem;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.not-found-text {
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+  line-height: 1.7;
+}
+
+.not-found-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.not-found-btn {
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--navy-100);
+  color: #0f172a;
+  background: #fff;
+}
+
+.not-found-btn-primary {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}

@@ -40,10 +40,10 @@ export default function OwnerRevenuePage() {
       <div className="dary-section-card" style={{ marginBottom: '1.5rem' }}>
         <div className="dary-section-header" style={{ marginBottom: '1.5rem' }}>
           <div>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              {locale === 'ar' ? '📊 تقرير الإيرادات والأداء المالي' : '📊 Revenue & Financial Performance'}
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'تقرير الإيرادات والأداء المالي' : 'Revenue & Financial Performance'}
             </h2>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'متابعة تفصيلية للإيرادات النهائية المحصلة (CLOSED) والمبالغ المعلقة (PENDING, CONTACTED, CONFIRMED).'
                 : 'Track finalized student booking earnings (CLOSED) and pending revenue in progress.'}
@@ -52,8 +52,8 @@ export default function OwnerRevenuePage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem 0', textAlign: 'center', color: '#64748B' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+          <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل مؤشرات الإيرادات...' : 'Loading financial metrics...'}
             </p>
@@ -71,8 +71,8 @@ export default function OwnerRevenuePage() {
             {/* Main Highlight Hero Card */}
             <div
               style={{
-                background: 'linear-gradient(135deg, #0B2A4A 0%, #1E3A8A 100%)',
-                borderRadius: '16px',
+                background: 'var(--navy-900)',
+                borderRadius: '12px',
                 padding: '2rem',
                 color: '#FFFFFF',
                 marginBottom: '1.5rem',
@@ -81,11 +81,11 @@ export default function OwnerRevenuePage() {
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: '1.5rem',
-                boxShadow: '0 10px 25px -5px rgba(11, 42, 74, 0.25)',
+                boxShadow: 'none',
               }}
             >
               <div>
-                <span style={{ fontSize: '0.9rem', color: '#CBD5E1', display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.9rem', color: 'var(--navy-100)', display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>
                   {locale === 'ar' ? 'إجمالي الإيرادات النهائية المحصلة (CLOSED)' : 'Total Finalized Revenue (Closed)'}
                 </span>
                 <div style={{ fontSize: '2.75rem', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.5px', lineHeight: 1 }}>
@@ -94,7 +94,7 @@ export default function OwnerRevenuePage() {
                     {currency}
                   </span>
                 </div>
-                <p style={{ margin: '0.75rem 0 0', fontSize: '0.85rem', color: '#93C5FD' }}>
+                <p style={{ margin: '0.75rem 0 0', fontSize: '0.85rem', color: 'var(--navy-100)' }}>
                   {locale === 'ar'
                     ? 'الأرباح النهائية الناتجة من الحجوزات التي وصلت لمرحلة الانتهاء وتفعيل العقد (CLOSED) فقط'
                     : 'Final revenue generated from completed and contract-activated bookings (CLOSED) only.'}
@@ -112,12 +112,12 @@ export default function OwnerRevenuePage() {
                 }}
               >
                 <div style={{ fontSize: '0.8rem', color: '#FDE68A', fontWeight: 700, marginBottom: '0.3rem' }}>
-                  ⏳ {locale === 'ar' ? 'إيرادات معلقة قيد التعاقد (Pending Revenue)' : 'Pending Revenue'}
+                  {locale === 'ar' ? 'إيرادات معلقة قيد التعاقد (Pending Revenue)' : 'Pending Revenue'}
                 </div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#FDE047' }}>
                   <AnimatedCounter value={Number(pendingRevenue)} suffix={` ${currency}`} />
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#E2E8F0', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--navy-100)', marginTop: '0.25rem' }}>
                   {locale === 'ar' ? 'تشمل مراحل (PENDING, CONTACTED, CONFIRMED)' : 'Includes PENDING, CONTACTED, CONFIRMED'}
                 </div>
               </div>
@@ -125,59 +125,59 @@ export default function OwnerRevenuePage() {
 
             {/* Performance Metric Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-              <div style={{ padding: '1.25rem', backgroundColor: '#FFFBEB', borderRadius: '12px', border: '1px solid #FDE68A' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#92400E', display: 'block', marginBottom: '0.35rem' }}>
-                  ⏳ {locale === 'ar' ? 'المبالغ المعلقة (Pending Revenue)' : 'Pending Revenue'}
+              <div style={{ padding: '1.25rem', backgroundColor: 'var(--warning-bg)', borderRadius: '12px', border: '1px solid #FDE68A' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--warning)', display: 'block', marginBottom: '0.35rem' }}>
+                  {locale === 'ar' ? 'المبالغ المعلقة (Pending Revenue)' : 'Pending Revenue'}
                 </span>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#B45309' }}>
+                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--warning)' }}>
                   <AnimatedCounter value={Number(pendingRevenue)} suffix={` ${currency}`} />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#D97706' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--warning)' }}>
                   {locale === 'ar' ? 'تسمّع في الإيرادات فور إتمام العقد (CLOSED)' : 'Collected once booking reaches CLOSED'}
                 </span>
               </div>
 
-              <div style={{ padding: '1.25rem', backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '0.35rem' }}>
-                  🏁 {locale === 'ar' ? 'الحجوزات المكتملة والمحصلة (CLOSED)' : 'Completed Bookings (Closed)'}
+              <div style={{ padding: '1.25rem', backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', display: 'block', marginBottom: '0.35rem' }}>
+                  {locale === 'ar' ? 'الحجوزات المكتملة والمحصلة (CLOSED)' : 'Completed Bookings (Closed)'}
                 </span>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B2A4A' }}>
+                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                   <AnimatedCounter value={completedBookings} />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#16A34A' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--success)' }}>
                   {locale === 'ar' ? 'حجوزات تم إتمامها وتحصيل مبالغها' : 'Fully completed & collected bookings'}
                 </span>
               </div>
 
-              <div style={{ padding: '1.25rem', backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '0.35rem' }}>
-                  📋 {locale === 'ar' ? 'حجوزات معلقة (شاملة المؤكدة CONFIRMED)' : 'Pending Bookings (incl. Confirmed)'}
+              <div style={{ padding: '1.25rem', backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', display: 'block', marginBottom: '0.35rem' }}>
+                  {locale === 'ar' ? 'حجوزات معلقة (شاملة المؤكدة CONFIRMED)' : 'Pending Bookings (incl. Confirmed)'}
                 </span>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B2A4A' }}>
+                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                   <AnimatedCounter value={pendingBookings} />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#CA8A04' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--warning)' }}>
                   {locale === 'ar' ? 'في مراحل الانتظار، التواصل، أو التأكيد المبدئي' : 'In Pending, Contacted, or Confirmed stages'}
                 </span>
               </div>
 
-              <div style={{ padding: '1.25rem', backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '0.35rem' }}>
-                  🏢 {locale === 'ar' ? 'العقارات المؤجرة' : 'Total Properties'}
+              <div style={{ padding: '1.25rem', backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', display: 'block', marginBottom: '0.35rem' }}>
+                  {locale === 'ar' ? 'العقارات المؤجرة' : 'Total Properties'}
                 </span>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B2A4A' }}>
+                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                   <AnimatedCounter value={totalProperties} />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#2563EB' }}>
+                <span style={{ fontSize: '0.75rem', color: 'var(--navy-900)' }}>
                   {locale === 'ar' ? 'عقارات مسجلة بحسابك' : 'Active listings'}
                 </span>
               </div>
 
-              <div style={{ padding: '1.25rem', backgroundColor: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '0.35rem' }}>
-                  📈 {locale === 'ar' ? 'متوسط الإيراد لكل سكن' : 'Avg Revenue / Property'}
+              <div style={{ padding: '1.25rem', backgroundColor: 'var(--surface-alt)', borderRadius: '12px', border: '1px solid var(--navy-100)' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-muted)', display: 'block', marginBottom: '0.35rem' }}>
+                  {locale === 'ar' ? 'متوسط الإيراد لكل سكن' : 'Avg Revenue / Property'}
                 </span>
-                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B2A4A' }}>
+                <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-900)' }}>
                   <AnimatedCounter value={avgRevenuePerProperty} suffix={` ${currency}`} />
                 </div>
                 <span style={{ fontSize: '0.75rem', color: '#9333EA' }}>
@@ -187,11 +187,11 @@ export default function OwnerRevenuePage() {
             </div>
 
             {/* Financial Guidelines / Best Practices */}
-            <div style={{ padding: '1.5rem', backgroundColor: '#F0FDF4', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#166534', margin: '0 0 0.5rem' }}>
-                💡 {locale === 'ar' ? 'نصائح لزيادة عوائد وإشغال سكن الطلاب' : 'Tips to Maximize Student Housing Returns'}
+            <div style={{ padding: '1.5rem', backgroundColor: 'var(--success-bg)', borderRadius: '12px', border: '1px solid #BBF7D0' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--success)', margin: '0 0 0.5rem' }}>
+                {locale === 'ar' ? 'نصائح لزيادة عوائد وإشغال سكن الطلاب' : 'Tips to Maximize Student Housing Returns'}
               </h3>
-              <ul style={{ margin: 0, paddingInlineStart: '1.25rem', color: '#15803D', fontSize: '0.85rem', lineHeight: 1.8 }}>
+              <ul style={{ margin: 0, paddingInlineStart: '1.25rem', color: 'var(--success)', fontSize: '0.85rem', lineHeight: 1.8 }}>
                 <li>{locale === 'ar' ? 'تأكد من تحديث أسعار الغرف والأسرة بما يواكب بداية الفصول والمواسم الدراسية للجامعات.' : 'Keep room and bed pricing competitive around university academic semester start dates.'}</li>
                 <li>{locale === 'ar' ? 'إضافة صور واضحة ومرافق تشمل الإنترنت السريع والتكييف يرفع معدل الحجز المباشر بنسبة تفوق 45%.' : 'Clear photos and inclusions like high-speed Wi-Fi and AC boost student bookings by over 45%.'}</li>
                 <li>{locale === 'ar' ? 'سرعة التنسيق والتواصل مع الطلاب فور وصول طلب الحجز تضمن إتمام العقد وتفادي إلغاء الطلبات.' : 'Prompt communication with students upon booking request ensures smooth contract completion.'}</li>

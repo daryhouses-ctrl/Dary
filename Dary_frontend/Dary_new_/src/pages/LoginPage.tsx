@@ -364,7 +364,7 @@ export default function LoginPage() {
                     style={{
                       padding: '0.45rem 0.95rem',
                       borderRadius: '8px',
-                      backgroundColor: '#0B2A4A',
+                      backgroundColor: 'var(--navy-900)',
                       color: '#FFFFFF',
                       border: 'none',
                       fontSize: '0.82rem',
@@ -383,8 +383,8 @@ export default function LoginPage() {
                       padding: '0.45rem 0.95rem',
                       borderRadius: '8px',
                       backgroundColor: '#FFFFFF',
-                      color: '#0B2A4A',
-                      border: '1px solid #CBD5E1',
+                      color: 'var(--navy-900)',
+                      border: '1px solid var(--navy-100)',
                       fontSize: '0.82rem',
                       fontWeight: 600,
                       cursor: resendSending || resendCooldown > 0 ? 'not-allowed' : 'pointer',
@@ -522,9 +522,9 @@ export default function LoginPage() {
 
             {/* Google Sign In Divider & Button */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', margin: '1rem 0' }}>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
-              <span style={{ fontSize: '0.8rem', color: '#94A3B8', fontWeight: 600 }}>{locale === 'ar' ? 'أو' : 'OR'}</span>
-              <div style={{ flex: 1, height: '1px', backgroundColor: '#E2E8F0' }} />
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--navy-100)' }} />
+              <span style={{ fontSize: '0.8rem', color: 'var(--line-strong)', fontWeight: 600 }}>{locale === 'ar' ? 'أو' : 'OR'}</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--navy-100)' }} />
             </div>
 
             <a
@@ -542,9 +542,9 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '0.75rem 1rem',
                 borderRadius: '12px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--navy-100)',
                 backgroundColor: '#FFFFFF',
-                color: '#1E293B',
+                color: 'var(--navy-900)',
                 fontSize: '0.9rem',
                 fontWeight: 700,
                 textDecoration: 'none',

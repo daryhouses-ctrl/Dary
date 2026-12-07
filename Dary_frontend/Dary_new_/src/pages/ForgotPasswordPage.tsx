@@ -149,7 +149,7 @@ export default function ForgotPasswordPage() {
                 >
                   ✓
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#065F46' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--success)' }}>
                   {t.auth_forgot_success_title}
                 </div>
                 <div style={{ color: '#047857', fontSize: '0.92rem', maxWidth: '440px', lineHeight: 1.6 }}>

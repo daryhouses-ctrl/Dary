@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLocale } from '../../utils/LocaleContext';
@@ -162,46 +163,32 @@ export default function AdminOverviewPage() {
   return (
     <div className="dary-page-container">
       {/* 1. Welcome Banner */}
-      <div className="dary-welcome-card" style={{ background: 'linear-gradient(135deg, #0B2A4A 0%, #153E6B 100%)', border: '1px solid #B69F77' }}>
+      <div className="dary-welcome-card">
         <div className="dary-welcome-content">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(182, 159, 119, 0.2)', border: '1px solid #B69F77', padding: '0.2rem 0.6rem', borderRadius: '4px', color: '#B69F77', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-            <span>🛡️</span>
-            <span>{locale === 'ar' ? 'لوحة القيادة المركزية' : 'CENTRAL COMMAND DASHBOARD'}</span>
-          </div>
           <h1 className="dary-welcome-title">
             {locale === 'ar' ? `مرحبًا بك، ${firstName}` : `Welcome, ${firstName}`}
           </h1>
           <p className="dary-welcome-subtitle">
             {locale === 'ar'
-              ? 'مراقبة مركزية لعمليات سكن الطلاب، نشاط المستخدمين، العقارات المسجلة، الحجوزات، والبلاغات.'
-              : 'Platform oversight for student housing, user activity, properties, bookings, and customer tickets.'}
+              ? 'نظرة سريعة على المستخدمين والعقارات والحجوزات والبلاغات.'
+              : 'Users, properties, bookings and reports at a glance.'}
           </p>
         </div>
 
         <div className="dary-welcome-actions">
           {hasAdminModuleAccess(user, 'properties') && (
-            <Link to={`${basePath}/properties`} className="dary-primary-btn" style={{ backgroundColor: '#16A34A' }}>
+            <Link to={`${basePath}/properties`} className="dary-primary-btn">
               <span>{locale === 'ar' ? 'معاينة السكنات' : 'Review Properties'}</span>
             </Link>
           )}
-          {hasAdminModuleAccess(user, 'users') && (
-            <Link to={`${basePath}/users`} className="dary-primary-btn" style={{ backgroundColor: '#2F6BFF' }}>
-              <span>{locale === 'ar' ? 'إدارة المستخدمين' : 'Manage Users'}</span>
-            </Link>
-          )}
           {hasAdminModuleAccess(user, 'bookings') && (
-            <Link to={`${basePath}/bookings`} className="dary-secondary-btn" style={{ borderColor: '#B69F77', color: '#FFFFFF' }}>
+            <Link to={`${basePath}/bookings`} className="dary-secondary-btn">
               <span>{locale === 'ar' ? 'إدارة الحجوزات' : 'Bookings'}</span>
             </Link>
           )}
           {hasAdminModuleAccess(user, 'reports') && (
-            <Link to={`${basePath}/reports`} className="dary-secondary-btn" style={{ borderColor: '#B69F77', color: '#FFFFFF' }}>
+            <Link to={`${basePath}/reports`} className="dary-secondary-btn">
               <span>{locale === 'ar' ? 'معالجة البلاغات' : 'Triage Reports'}</span>
-            </Link>
-          )}
-          {hasAdminModuleAccess(user, 'tickets') && (
-            <Link to={`${basePath}/tickets`} className="dary-secondary-btn" style={{ borderColor: '#B69F77', color: '#FFFFFF' }}>
-              <span>{locale === 'ar' ? 'تذاكر الدعم' : 'Support Tickets'}</span>
             </Link>
           )}
         </div>
@@ -212,7 +199,7 @@ export default function AdminOverviewPage() {
         {/* Total Users */}
         {hasAdminModuleAccess(user, 'users') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
@@ -238,7 +225,7 @@ export default function AdminOverviewPage() {
         {/* Total Properties */}
         {hasAdminModuleAccess(user, 'properties') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#F0FDF4', color: '#16A34A' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 <polyline points="9 22 9 12 15 12 15 22" />
@@ -262,7 +249,7 @@ export default function AdminOverviewPage() {
         {/* Total Bookings */}
         {hasAdminModuleAccess(user, 'bookings') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF9C3', color: '#CA8A04' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
                 <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
@@ -286,7 +273,7 @@ export default function AdminOverviewPage() {
         {/* Total Revenue (Final / CLOSED) */}
         {hasAdminModuleAccess(user, 'analytics') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="12" y1="1" x2="12" y2="23" />
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
@@ -311,7 +298,7 @@ export default function AdminOverviewPage() {
         {/* Pending Revenue (PENDING, CONTACTED, CONFIRMED) */}
         {hasAdminModuleAccess(user, 'analytics') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF3C7', color: '#D97706' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
@@ -336,7 +323,7 @@ export default function AdminOverviewPage() {
         {/* Reports / Triage */}
         {hasAdminModuleAccess(user, 'reports') && (
           <div className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEE2E2', color: '#DC2626' }}>
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
                 <line x1="12" y1="9" x2="12" y2="13" />
@@ -366,13 +353,13 @@ export default function AdminOverviewPage() {
           <div className="dary-card">
             <div className="dary-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 className="dary-card-title">{locale === 'ar' ? 'حالة العقارات المسجلة' : 'Properties by Status'}</h2>
-              <Link to={`${basePath}/properties`} style={{ color: '#2F6BFF', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
+              <Link to={`${basePath}/properties`} style={{ color: 'var(--navy-900)', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
                 {locale === 'ar' ? 'عرض الكل ←' : 'View All →'}
               </Link>
             </div>
 
             {loadingProps ? (
-              <p style={{ color: '#64748B', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
+              <p style={{ color: 'var(--ink-muted)', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
             ) : propsError ? (
               <div className="dary-error-alert">
                 <span>{propsError}</span>
@@ -381,7 +368,7 @@ export default function AdminOverviewPage() {
                 </button>
               </div>
             ) : propsStatusList.length === 0 ? (
-              <p style={{ color: '#64748B', padding: '1rem 0', textAlign: 'center' }}>
+              <p style={{ color: 'var(--ink-muted)', padding: '1rem 0', textAlign: 'center' }}>
                 {locale === 'ar' ? 'لا توجد بيانات متاحة حالياً.' : 'No property status records found.'}
               </p>
             ) : (
@@ -394,12 +381,12 @@ export default function AdminOverviewPage() {
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '0.75rem 1rem',
-                      backgroundColor: '#F8FAFC',
+                      backgroundColor: 'var(--surface-alt)',
                       borderRadius: '8px',
-                      border: '1px solid #E2E8F0',
+                      border: '1px solid var(--navy-100)',
                     }}
                   >
-                    <span style={{ fontWeight: 600, color: '#0B2A4A' }}>{item.status}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{item.status}</span>
                     <span
                       style={{
                         padding: '0.25rem 0.65rem',
@@ -407,9 +394,9 @@ export default function AdminOverviewPage() {
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         backgroundColor:
-                          item.status === 'APPROVED' ? '#DCFCE7' : item.status === 'PENDING' ? '#FEF9C3' : '#F1F5F9',
+                          item.status === 'APPROVED' ? 'var(--success-bg)' : item.status === 'PENDING' ? 'var(--warning-bg)' : 'var(--surface-alt)',
                         color:
-                          item.status === 'APPROVED' ? '#15803D' : item.status === 'PENDING' ? '#A16207' : '#475569',
+                          item.status === 'APPROVED' ? 'var(--success)' : item.status === 'PENDING' ? 'var(--warning)' : 'var(--ink-muted)',
                       }}
                     >
                       {item.count}
@@ -426,13 +413,13 @@ export default function AdminOverviewPage() {
           <div className="dary-card">
             <div className="dary-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 className="dary-card-title">{locale === 'ar' ? 'حالة الحجوزات' : 'Bookings by Status'}</h2>
-              <Link to={`${basePath}/bookings`} style={{ color: '#2F6BFF', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
+              <Link to={`${basePath}/bookings`} style={{ color: 'var(--navy-900)', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
                 {locale === 'ar' ? 'عرض الكل ←' : 'View All →'}
               </Link>
             </div>
 
             {loadingBookings ? (
-              <p style={{ color: '#64748B', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
+              <p style={{ color: 'var(--ink-muted)', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
             ) : bookingsError ? (
               <div className="dary-error-alert">
                 <span>{bookingsError}</span>
@@ -441,7 +428,7 @@ export default function AdminOverviewPage() {
                 </button>
               </div>
             ) : bookingsStatusList.length === 0 ? (
-              <p style={{ color: '#64748B', padding: '1rem 0', textAlign: 'center' }}>
+              <p style={{ color: 'var(--ink-muted)', padding: '1rem 0', textAlign: 'center' }}>
                 {locale === 'ar' ? 'لا توجد بيانات متاحة حالياً.' : 'No booking status records found.'}
               </p>
             ) : (
@@ -450,13 +437,13 @@ export default function AdminOverviewPage() {
                   const st = (item.status || '').toUpperCase();
                   const label =
                     st === 'CLOSED'
-                      ? (locale === 'ar' ? '🏁 تم الانتهاء والتعاقد (CLOSED)' : '🏁 Closed (Completed)')
+                      ? (locale === 'ar' ? 'تم الانتهاء والتعاقد (CLOSED)' : 'Closed (Completed)')
                       : st === 'CONFIRMED'
                       ? (locale === 'ar' ? '✓ مؤكد - مبلغ معلق (CONFIRMED)' : '✓ Confirmed (Pending Revenue)')
                       : st === 'CONTACTED'
-                      ? (locale === 'ar' ? '📞 تم التواصل (CONTACTED)' : '📞 Contacted')
+                      ? (locale === 'ar' ? 'تم التواصل (CONTACTED)' : 'Contacted')
                       : st === 'PENDING'
-                      ? (locale === 'ar' ? '⏳ قيد الانتظار (PENDING)' : '⏳ Pending')
+                      ? (locale === 'ar' ? 'قيد الانتظار (PENDING)' : 'Pending')
                       : st === 'CANCELLED'
                       ? (locale === 'ar' ? '✕ ملغي (CANCELLED)' : '✕ Cancelled')
                       : item.status;
@@ -469,12 +456,12 @@ export default function AdminOverviewPage() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '0.75rem 1rem',
-                        backgroundColor: '#F8FAFC',
+                        backgroundColor: 'var(--surface-alt)',
                         borderRadius: '8px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--navy-100)',
                       }}
                     >
-                      <span style={{ fontWeight: 600, color: '#0B2A4A', fontSize: '0.85rem' }}>{label}</span>
+                      <span style={{ fontWeight: 600, color: 'var(--navy-900)', fontSize: '0.85rem' }}>{label}</span>
                       <span
                         style={{
                           padding: '0.25rem 0.65rem',
@@ -483,24 +470,24 @@ export default function AdminOverviewPage() {
                           fontWeight: 700,
                           backgroundColor:
                             st === 'CLOSED'
-                              ? '#DCFCE7'
+                              ? 'var(--success-bg)'
                               : st === 'CONFIRMED'
-                              ? '#E0E7FF'
+                              ? 'var(--navy-50)'
                               : st === 'CONTACTED'
                               ? '#E0F2FE'
                               : st === 'PENDING'
-                              ? '#FEF9C3'
-                              : '#FEE2E2',
+                              ? 'var(--warning-bg)'
+                              : 'var(--danger-bg)',
                           color:
                             st === 'CLOSED'
-                              ? '#15803D'
+                              ? 'var(--success)'
                               : st === 'CONFIRMED'
-                              ? '#3730A3'
+                              ? 'var(--navy-700)'
                               : st === 'CONTACTED'
                               ? '#0369A1'
                               : st === 'PENDING'
-                              ? '#A16207'
-                              : '#B91C1C',
+                              ? 'var(--warning)'
+                              : 'var(--danger)',
                         }}
                       >
                         {item.count}
@@ -518,13 +505,13 @@ export default function AdminOverviewPage() {
           <div className="dary-card">
             <div className="dary-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 className="dary-card-title">{locale === 'ar' ? 'نشاط المنصة (7 أيام)' : '7-Day Platform Activity'}</h2>
-              <Link to={`${basePath}/analytics`} style={{ color: '#2F6BFF', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
+              <Link to={`${basePath}/analytics`} style={{ color: 'var(--navy-900)', fontSize: '0.85rem', fontWeight: 600, textDecoration: 'none' }}>
                 {locale === 'ar' ? 'التحليلات التفصيلية ←' : 'Full Analytics →'}
               </Link>
             </div>
 
             {loadingAnalytics ? (
-              <p style={{ color: '#64748B', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
+              <p style={{ color: 'var(--ink-muted)', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
             ) : analyticsError ? (
               <div className="dary-error-alert">
                 <span>{analyticsError}</span>
@@ -534,9 +521,9 @@ export default function AdminOverviewPage() {
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '1rem' }}>
-                <div style={{ padding: '0.85rem', background: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '0.82rem', color: '#64748B' }}>{locale === 'ar' ? 'معدل الإشغال الإجمالي' : 'Occupancy Rate'}</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0B2A4A', marginTop: '0.25rem' }}>
+                <div style={{ padding: '0.85rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--navy-100)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'معدل الإشغال الإجمالي' : 'Occupancy Rate'}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy-900)', marginTop: '0.25rem' }}>
                     {analyticsData?.occupancyRate !== undefined ? (
                       <AnimatedCounter value={analyticsData.occupancyRate} suffix="%" />
                     ) : (
@@ -545,9 +532,9 @@ export default function AdminOverviewPage() {
                   </div>
                 </div>
 
-                <div style={{ padding: '0.85rem', background: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '0.82rem', color: '#64748B' }}>{locale === 'ar' ? 'النشاط اليومي (Daily Active Users)' : 'Daily Active Users'}</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0B2A4A', marginTop: '0.25rem' }}>
+                <div style={{ padding: '0.85rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--navy-100)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'النشاط اليومي (Daily Active Users)' : 'Daily Active Users'}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy-900)', marginTop: '0.25rem' }}>
                     {analyticsData?.dailyActiveUsers !== undefined ? (
                       <AnimatedCounter value={analyticsData.dailyActiveUsers} />
                     ) : (
@@ -556,9 +543,9 @@ export default function AdminOverviewPage() {
                   </div>
                 </div>
 
-                <div style={{ padding: '0.85rem', background: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: '0.82rem', color: '#64748B' }}>{locale === 'ar' ? 'حجم الحجوزات المسجلة' : 'Booking Volume'}</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0B2A4A', marginTop: '0.25rem' }}>
+                <div style={{ padding: '0.85rem', background: 'var(--surface-alt)', borderRadius: '8px', border: '1px solid var(--navy-100)' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'حجم الحجوزات المسجلة' : 'Booking Volume'}</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy-900)', marginTop: '0.25rem' }}>
                     {analyticsData?.bookingVolume !== undefined ? (
                       <AnimatedCounter value={analyticsData.bookingVolume} />
                     ) : (
@@ -578,7 +565,7 @@ export default function AdminOverviewPage() {
         <div className="dary-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h2 className="dary-card-title">{locale === 'ar' ? 'أحدث البلاغات والشكاوى الواردة' : 'Recent Reports & Inquiries'}</h2>
-            <p style={{ color: '#64748B', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '0.85rem', margin: '0.25rem 0 0' }}>
               {locale === 'ar' ? 'متابعة شكاوى الطلاب والملاك واتخاذ الإجراءات اللازمة' : 'Track tenant and owner reports for swift resolution'}
             </p>
           </div>
@@ -588,7 +575,7 @@ export default function AdminOverviewPage() {
         </div>
 
         {loadingReports ? (
-          <p style={{ color: '#64748B', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
+          <p style={{ color: 'var(--ink-muted)', padding: '1.5rem 0' }}>{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
         ) : reportsError ? (
           <div className="dary-error-alert">
             <span>{reportsError}</span>
@@ -597,22 +584,22 @@ export default function AdminOverviewPage() {
             </button>
           </div>
         ) : recentReports.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#64748B' }}>
-            <span style={{ fontSize: '2rem', display: 'block', marginBottom: '0.5rem' }}>🛡️</span>
+          <div style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="shield" /></span>
             <p>{locale === 'ar' ? 'لا توجد بلاغات معلقة حالياً.' : 'No active reports at this time.'}</p>
           </div>
         ) : (
           <div style={{ overflowX: 'auto', marginTop: '1rem' }}>
             <table className="dary-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>#</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'العنوان / السبب' : 'Title / Reason'}</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الأولوية' : 'Priority'}</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'مقدم البلاغ' : 'Reporter'}</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'التاريخ' : 'Date'}</th>
-                  <th style={{ padding: '0.75rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الإجراء' : 'Action'}</th>
+                <tr style={{ borderBottom: '2px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>#</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'العنوان / السبب' : 'Title / Reason'}</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الأولوية' : 'Priority'}</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'مقدم البلاغ' : 'Reporter'}</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'التاريخ' : 'Date'}</th>
+                  <th style={{ padding: '0.75rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الإجراء' : 'Action'}</th>
                 </tr>
               </thead>
               <tbody>
@@ -633,11 +620,11 @@ export default function AdminOverviewPage() {
                   const rawPriority = (report.priority || 'medium').toUpperCase();
 
                   return (
-                    <tr key={report.id || idx} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '0.75rem', color: '#64748B', fontSize: '0.85rem' }}>
+                    <tr key={report.id || idx} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
+                      <td style={{ padding: '0.75rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                         {report.id ? report.id.substring(0, 8) : `#${idx + 1}`}
                       </td>
-                      <td style={{ padding: '0.75rem', fontWeight: 600, color: '#0B2A4A' }}>
+                      <td style={{ padding: '0.75rem', fontWeight: 600, color: 'var(--navy-900)' }}>
                         {title}
                       </td>
                       <td style={{ padding: '0.75rem' }}>
@@ -649,16 +636,16 @@ export default function AdminOverviewPage() {
                             fontWeight: 700,
                             backgroundColor:
                               rawPriority === 'URGENT' || rawPriority === 'HIGH'
-                                ? '#FEE2E2'
+                                ? 'var(--danger-bg)'
                                 : rawPriority === 'MEDIUM'
-                                ? '#FEF9C3'
-                                : '#F1F5F9',
+                                ? 'var(--warning-bg)'
+                                : 'var(--surface-alt)',
                             color:
                               rawPriority === 'URGENT' || rawPriority === 'HIGH'
-                                ? '#DC2626'
+                                ? 'var(--danger)'
                                 : rawPriority === 'MEDIUM'
-                                ? '#CA8A04'
-                                : '#475569',
+                                ? 'var(--warning)'
+                                : 'var(--ink-muted)',
                           }}
                         >
                           {rawPriority}
@@ -671,18 +658,18 @@ export default function AdminOverviewPage() {
                             borderRadius: '6px',
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            backgroundColor: report.status === 'RESOLVED' ? '#DCFCE7' : '#FEF9C3',
-                            color: report.status === 'RESOLVED' ? '#15803D' : '#A16207',
+                            backgroundColor: report.status === 'RESOLVED' ? 'var(--success-bg)' : 'var(--warning-bg)',
+                            color: report.status === 'RESOLVED' ? 'var(--success)' : 'var(--warning)',
                           }}
                         >
                           {report.status || 'PENDING'}
                         </span>
                       </td>
-                      <td style={{ padding: '0.75rem', color: '#475569', fontSize: '0.85rem' }}>
+                      <td style={{ padding: '0.75rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                         {reporter}
                       </td>
-                      <td style={{ padding: '0.75rem', color: '#64748B', fontSize: '0.82rem' }}>
-                        {report.createdAt ? new Date(report.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                      <td style={{ padding: '0.75rem', color: 'var(--ink-muted)', fontSize: '0.82rem' }}>
+                        {report.createdAt ? new Date(report.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                       </td>
                       <td style={{ padding: '0.75rem' }}>
                         <Link
@@ -690,7 +677,7 @@ export default function AdminOverviewPage() {
                           style={{
                             padding: '0.35rem 0.75rem',
                             borderRadius: '6px',
-                            backgroundColor: '#0B2A4A',
+                            backgroundColor: 'var(--navy-900)',
                             color: '#FFFFFF',
                             textDecoration: 'none',
                             fontSize: '0.8rem',

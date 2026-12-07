@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -268,7 +269,7 @@ export default function SupportTicketsPage() {
               className="dary-primary-btn"
               style={{ padding: '0.6rem 1.15rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
-              <span>🏠</span>
+              <span><DIcon name="home" /></span>
               <span>{locale === 'ar' ? 'تصفح العقارات للإبلاغ' : 'Browse Properties'}</span>
             </Link>
           )}
@@ -279,7 +280,7 @@ export default function SupportTicketsPage() {
           style={{
             display: 'flex',
             gap: '0.75rem',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--navy-100)',
             paddingBottom: '0.85rem',
             marginBottom: '1.5rem',
             flexWrap: 'wrap',
@@ -295,19 +296,19 @@ export default function SupportTicketsPage() {
               padding: '0.6rem 1.15rem',
               borderRadius: '10px',
               border: 'none',
-              backgroundColor: activeTab === 'tickets' ? 'var(--dary-navy)' : '#F1F5F9',
-              color: activeTab === 'tickets' ? '#FFFFFF' : '#475569',
+              backgroundColor: activeTab === 'tickets' ? 'var(--dary-navy)' : 'var(--surface-alt)',
+              color: activeTab === 'tickets' ? '#FFFFFF' : 'var(--ink-muted)',
               fontWeight: 700,
               fontSize: '0.88rem',
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
           >
-            <span>🎫</span>
+            <span><DIcon name="ticket" /></span>
             <span>{locale === 'ar' ? 'تذاكر الدعم الفني والمحادثات' : 'Support Tickets'}</span>
             <span
               style={{
-                backgroundColor: activeTab === 'tickets' ? 'rgba(255,255,255,0.25)' : '#E2E8F0',
+                backgroundColor: activeTab === 'tickets' ? 'rgba(255,255,255,0.25)' : 'var(--navy-100)',
                 padding: '0.15rem 0.5rem',
                 borderRadius: '999px',
                 fontSize: '0.75rem',
@@ -327,20 +328,20 @@ export default function SupportTicketsPage() {
               padding: '0.6rem 1.15rem',
               borderRadius: '10px',
               border: 'none',
-              backgroundColor: activeTab === 'reports' ? '#DC2626' : '#F1F5F9',
-              color: activeTab === 'reports' ? '#FFFFFF' : '#475569',
+              backgroundColor: activeTab === 'reports' ? 'var(--danger)' : 'var(--surface-alt)',
+              color: activeTab === 'reports' ? '#FFFFFF' : 'var(--ink-muted)',
               fontWeight: 700,
               fontSize: '0.88rem',
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
           >
-            <span>⚠️</span>
+            <span><DIcon name="alert" /></span>
             <span>{locale === 'ar' ? 'بلاغاتي وشكاوى العقارات' : 'My Reports & Disputes'}</span>
             {reports.length > 0 && (
               <span
                 style={{
-                  backgroundColor: activeTab === 'reports' ? 'rgba(255,255,255,0.25)' : '#E2E8F0',
+                  backgroundColor: activeTab === 'reports' ? 'rgba(255,255,255,0.25)' : 'var(--navy-100)',
                   padding: '0.15rem 0.5rem',
                   borderRadius: '999px',
                   fontSize: '0.75rem',
@@ -357,7 +358,7 @@ export default function SupportTicketsPage() {
           <>
             {loading ? (
               <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-                <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+                <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
                 <p style={{ margin: 0, fontSize: '0.9rem' }}>
                   {locale === 'ar' ? 'جاري تحميل التذاكر...' : 'Loading tickets...'}
                 </p>
@@ -372,7 +373,7 @@ export default function SupportTicketsPage() {
               </div>
             ) : tickets.length === 0 ? (
               <div className="dary-empty-state">
-                <div className="dary-empty-icon">🎧</div>
+                <div className="dary-empty-icon"></div>
                 <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد تذاكر دعم سابقة' : 'No Support Tickets'}</h4>
                 <p className="dary-empty-desc">
                   {locale === 'ar'
@@ -415,14 +416,14 @@ export default function SupportTicketsPage() {
                           </h3>
                           {getStatusBadge(ticket.status)}
                           {ticket.category && (
-                            <span style={{ fontSize: '0.75rem', backgroundColor: '#F1F5F9', color: '#475569', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
+                            <span style={{ fontSize: '0.75rem', backgroundColor: 'var(--surface-alt)', color: 'var(--ink-muted)', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
                               {ticket.category}
                             </span>
                           )}
                         </div>
                         <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--dary-muted)' }}>
                           {ticket.description?.slice(0, 100) || ''}
-                          {ticket.createdAt ? ` • ${new Date(ticket.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}` : ''}
+                          {ticket.createdAt ? ` • ${new Date(ticket.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}` : ''}
                         </p>
                       </div>
 
@@ -461,7 +462,7 @@ export default function SupportTicketsPage() {
           <>
             {loadingReports ? (
               <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-                <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#DC2626', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+                <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--danger)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
                 <p style={{ margin: 0, fontSize: '0.9rem' }}>
                   {locale === 'ar' ? 'جاري تحميل البلاغات...' : 'Loading reports...'}
                 </p>
@@ -476,7 +477,7 @@ export default function SupportTicketsPage() {
               </div>
             ) : reports.length === 0 ? (
               <div className="dary-empty-state">
-                <div className="dary-empty-icon">🛡️</div>
+                <div className="dary-empty-icon"><DIcon name="shield" /></div>
                 <h4 className="dary-empty-title">{locale === 'ar' ? 'لا توجد بلاغات مرفوعة' : 'No Reports Submitted'}</h4>
                 <p className="dary-empty-desc">
                   {locale === 'ar'
@@ -517,7 +518,7 @@ export default function SupportTicketsPage() {
                         {/* Report Card Header */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                            <span style={{ fontSize: '0.78rem', fontFamily: 'monospace', backgroundColor: '#F1F5F9', color: '#64748B', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
+                            <span style={{ fontSize: '0.78rem', fontFamily: 'monospace', backgroundColor: 'var(--surface-alt)', color: 'var(--ink-muted)', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
                               #{report.id?.slice(0, 8)}
                             </span>
 
@@ -527,13 +528,13 @@ export default function SupportTicketsPage() {
                                 fontWeight: 700,
                                 padding: '0.2rem 0.65rem',
                                 borderRadius: '999px',
-                                backgroundColor: isResolved ? '#DCFCE7' : '#FEF3C7',
-                                color: isResolved ? '#166534' : '#B45309',
+                                backgroundColor: isResolved ? 'var(--success-bg)' : 'var(--warning-bg)',
+                                color: isResolved ? 'var(--success)' : 'var(--warning)',
                               }}
                             >
                               {isResolved
                                 ? (locale === 'ar' ? '✓ تم حل البلاغ' : 'Resolved')
-                                : (locale === 'ar' ? '⏳ قيد المراجعة والمعالجة' : 'Pending Review')}
+                                : (locale === 'ar' ? 'قيد المراجعة والمعالجة' : 'Pending Review')}
                             </span>
 
                             <span
@@ -542,8 +543,8 @@ export default function SupportTicketsPage() {
                                 fontWeight: 700,
                                 padding: '0.2rem 0.55rem',
                                 borderRadius: '6px',
-                                backgroundColor: isHigh ? '#FEE2E2' : isMed ? '#FEF3C7' : '#EFF6FF',
-                                color: isHigh ? '#B91C1C' : isMed ? '#D97706' : '#1D4ED8',
+                                backgroundColor: isHigh ? 'var(--danger-bg)' : isMed ? 'var(--warning-bg)' : 'var(--navy-50)',
+                                color: isHigh ? 'var(--danger)' : isMed ? 'var(--warning)' : 'var(--navy-700)',
                               }}
                             >
                               {isHigh
@@ -555,8 +556,8 @@ export default function SupportTicketsPage() {
                           </div>
 
                           {report.createdAt && (
-                            <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>
-                              📅 {new Date(report.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}
+                            <span style={{ fontSize: '0.8rem', color: 'var(--line-strong)' }}>
+                              {new Date(report.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}
                             </span>
                           )}
                         </div>
@@ -564,7 +565,7 @@ export default function SupportTicketsPage() {
                         {/* Property info */}
                         {report.reportedProperty?.title && (
                           <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--dary-navy)' }}>
-                            <span>🏠 {locale === 'ar' ? 'العقار المبلغ عنه:' : 'Reported Property:'} </span>
+                            <span>{locale === 'ar' ? 'العقار المبلغ عنه:' : 'Reported Property:'} </span>
                             {report.reportedPropertyId ? (
                               <Link
                                 to={`/properties/${report.reportedPropertyId}`}
@@ -579,8 +580,8 @@ export default function SupportTicketsPage() {
                         )}
 
                         {/* Reason and details */}
-                        <div style={{ fontSize: '0.88rem', color: '#334155', lineHeight: 1.6, backgroundColor: '#F8FAFC', padding: '0.75rem 1rem', borderRadius: '8px' }}>
-                          <span style={{ fontWeight: 700, color: '#DC2626' }}>
+                        <div style={{ fontSize: '0.88rem', color: 'var(--navy-900)', lineHeight: 1.6, backgroundColor: 'var(--surface-alt)', padding: '0.75rem 1rem', borderRadius: '8px' }}>
+                          <span style={{ fontWeight: 700, color: 'var(--danger)' }}>
                             {locale === 'ar' ? 'تفاصيل البلاغ:' : 'Report Details:'}{' '}
                           </span>
                           <span>{report.description || (locale === 'ar' ? 'بدون تفاصيل إضافية' : 'No description')}</span>
@@ -592,15 +593,15 @@ export default function SupportTicketsPage() {
                             style={{
                               padding: '0.85rem 1rem',
                               borderRadius: '10px',
-                              backgroundColor: '#F0FDF4',
+                              backgroundColor: 'var(--success-bg)',
                               border: '1px solid #BBF7D0',
                               fontSize: '0.86rem',
-                              color: '#166534',
+                              color: 'var(--success)',
                               lineHeight: 1.6,
                             }}
                           >
                             <div style={{ fontWeight: 800, marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <span>🛡️</span>
+                              <span><DIcon name="shield" /></span>
                               <span>{locale === 'ar' ? 'إجراء وقرار إدارة داري:' : 'Dary Admin Resolution:'}</span>
                             </div>
                             <div>
@@ -676,10 +677,10 @@ export default function SupportTicketsPage() {
               <div
                 style={{
                   padding: '0.65rem 0.9rem',
-                  backgroundColor: '#FEF2F2',
+                  backgroundColor: 'var(--danger-bg)',
                   border: '1px solid #FCA5A5',
                   borderRadius: '8px',
-                  color: '#991B1B',
+                  color: 'var(--danger)',
                   fontSize: '0.85rem',
                   marginBottom: '1rem',
                 }}
@@ -718,7 +719,7 @@ export default function SupportTicketsPage() {
                 <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--dary-navy)' }}>
                   {locale === 'ar' ? 'عنوان الموضوع' : 'Subject'}
                 </label>
-                <span style={{ fontSize: '0.75rem', color: ticketSubject.trim().length < 3 ? '#DC2626' : 'var(--dary-muted)' }}>
+                <span style={{ fontSize: '0.75rem', color: ticketSubject.trim().length < 3 ? 'var(--danger)' : 'var(--dary-muted)' }}>
                   {ticketSubject.trim().length} / 3 {locale === 'ar' ? 'أحرف كحد أدنى' : 'chars min'}
                 </span>
               </div>
@@ -743,7 +744,7 @@ export default function SupportTicketsPage() {
                 <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--dary-navy)' }}>
                   {locale === 'ar' ? 'تفاصيل المشكلة' : 'Description'}
                 </label>
-                <span style={{ fontSize: '0.75rem', color: ticketDescription.trim().length < 5 ? '#DC2626' : '#16A34A', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.75rem', color: ticketDescription.trim().length < 5 ? 'var(--danger)' : 'var(--success)', fontWeight: 600 }}>
                   {ticketDescription.trim().length} / 5 {locale === 'ar' ? 'أحرف كحد أدنى' : 'chars min'}
                 </span>
               </div>
@@ -860,7 +861,7 @@ export default function SupportTicketsPage() {
 
             {/* Original ticket description */}
             {activeTicket.description && (
-              <div style={{ backgroundColor: '#F8FAFC', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.875rem', color: 'var(--dary-text)' }}>
+              <div style={{ backgroundColor: 'var(--surface-alt)', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.875rem', color: 'var(--dary-text)' }}>
                 <strong style={{ display: 'block', marginBottom: '0.25rem', color: 'var(--dary-navy)', fontSize: '0.8rem' }}>
                   {locale === 'ar' ? 'وصف المشكلة الأصلي:' : 'Original Issue Description:'}
                 </strong>
@@ -875,7 +876,7 @@ export default function SupportTicketsPage() {
                   {locale === 'ar' ? 'جاري تحميل المحادثة...' : 'Loading messages...'}
                 </div>
               ) : messagesError ? (
-                <div style={{ padding: '1rem', backgroundColor: '#FEF2F2', color: '#991B1B', borderRadius: '8px', fontSize: '0.85rem' }}>
+                <div style={{ padding: '1rem', backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', borderRadius: '8px', fontSize: '0.85rem' }}>
                   {messagesError}
                 </div>
               ) : messages.length === 0 ? (
@@ -889,13 +890,13 @@ export default function SupportTicketsPage() {
                     style={{
                       padding: '0.75rem 1rem',
                       borderRadius: '10px',
-                      backgroundColor: '#F1F5F9',
+                      backgroundColor: 'var(--surface-alt)',
                       fontSize: '0.875rem',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem', fontSize: '0.75rem', color: 'var(--dary-muted)' }}>
                       <strong>{m.senderName || m.senderRole || (locale === 'ar' ? 'الدعم' : 'Support')}</strong>
-                      <span>{m.createdAt ? new Date(m.createdAt).toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US') : ''}</span>
+                      <span>{m.createdAt ? new Date(m.createdAt).toLocaleString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : ''}</span>
                     </div>
                     <p style={{ margin: 0, color: 'var(--dary-text)', lineHeight: 1.5 }}>
                       {m.message || m.content}

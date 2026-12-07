@@ -47,13 +47,14 @@
   );
 }
 
+/* On desktop the text column sits on the left in both directions, so the fade starts from the left */
 [dir="rtl"] .hero-overlay {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(255, 255, 255, 0.38) 32%,
-    rgba(255, 255, 255, 0.1) 52%,
-    transparent 68%
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.6) 32%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 70%
   );
 }
 
@@ -145,7 +146,6 @@
   font-weight: 500;
   line-height: 1.6;
   color: var(--color-navy);
-  opacity: 0.85;
   max-width: 480px;
   margin: 0;
 }
@@ -226,6 +226,7 @@
   .hero-subtitle {
     font-size: 1rem;
   }
+
 }
 
 /* Mobile Responsiveness (<= 768px) */
@@ -245,18 +246,18 @@
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.52) 50%,
-      rgba(255, 255, 255, 0.25) 100%
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.62) 50%,
+      rgba(255, 255, 255, 0.3) 100%
     );
   }
 
   [dir="rtl"] .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.52) 50%,
-      rgba(255, 255, 255, 0.25) 100%
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.62) 50%,
+      rgba(255, 255, 255, 0.3) 100%
     );
   }
 
@@ -316,5 +317,71 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-indicator {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Hero colour scheme: a navy wash over the photo (stronger behind the text)
+   with white type, instead of the white fade and the panel behind the copy.
+   Kept at the end so it wins over the older rules above.
+   ========================================================================== */
+.hero-section .hero-overlay,
+[dir] .hero-section .hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 42, 74, 0.86) 0%,
+    rgba(11, 42, 74, 0.72) 40%,
+    rgba(11, 42, 74, 0.28) 68%,
+    rgba(11, 42, 74, 0.08) 100%
+  );
+}
+
+.hero-section .hero-kicker {
+  color: var(--sand-500);
+}
+
+.hero-section .hero-headline,
+[dir] .hero-section .hero-headline {
+  color: #FFFFFF;
+  text-shadow: none;
+}
+
+.hero-section .hero-subtitle,
+[dir] .hero-section .hero-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+  text-shadow: none;
+}
+
+.hero-section .hero-trust-item,
+.hero-section .hero-trust-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-section .hero-trust-icon,
+.hero-section .hero-trust-item:hover .hero-trust-icon {
+  color: var(--sand-500);
+}
+
+.hero-section .hero-trust-divider {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 1024px) {
+  .hero-section .hero-overlay,
+  [dir] .hero-section .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 42, 74, 0.62) 0%,
+      rgba(11, 42, 74, 0.74) 55%,
+      rgba(11, 42, 74, 0.82) 100%
+    );
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section .hero-trust-item {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 }

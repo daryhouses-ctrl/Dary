@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -179,8 +180,8 @@ export default function AdminCalendarPage() {
       {/* 1. Header Banner */}
       <div className="dary-page-header" style={{ marginBottom: '1.5rem' }}>
         <div>
-          <h1 className="dary-page-title" style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span>🗓️</span>
+          <h1 className="dary-page-title" style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <span><DIcon name="calendar" /></span>
             <span>{locale === 'ar' ? 'تقويم التسكين ومتابعة الإشغال' : 'Occupancy & Housing Calendar'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -194,9 +195,9 @@ export default function AdminCalendarPage() {
       {/* 2. Top Summary KPI Cards */}
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {/* Total Bookings */}
-        <div className="dary-metric-card" style={{ border: '1px solid #E2E8F0', borderRadius: '12px' }}>
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#EEF3FF', color: '#2F6BFF' }}>
-            📅
+        <div className="dary-metric-card" style={{ border: '1px solid var(--navy-100)', borderRadius: '12px' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--navy-50)', color: 'var(--navy-900)' }}>
+            <DIcon name="calendar" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -207,12 +208,12 @@ export default function AdminCalendarPage() {
         </div>
 
         {/* Active Bookings */}
-        <div className="dary-metric-card" style={{ border: '1px solid #DCFCE7', borderRadius: '12px', backgroundColor: '#F0FDF4' }}>
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#DCFCE7', color: '#15803D' }}>
-            🟢
+        <div className="dary-metric-card" style={{ border: '1px solid var(--success-bg)', borderRadius: '12px', backgroundColor: 'var(--success-bg)' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--success-bg)', color: 'var(--success)' }}>
+            
           </div>
           <div>
-            <h3 className="dary-metric-number" style={{ color: '#15803D' }}>
+            <h3 className="dary-metric-number" style={{ color: 'var(--success)' }}>
               <AnimatedCounter
                 value={summary?.activeBookings ?? events.filter((e: any) => e.status === 'CONTACTED' || e.status === 'CLOSED' || e.status === 'CONFIRMED').length}
                 loading={loading && !summary}
@@ -223,12 +224,12 @@ export default function AdminCalendarPage() {
         </div>
 
         {/* Upcoming Check-ins */}
-        <div className="dary-metric-card" style={{ border: '1px solid #FEF3C7', borderRadius: '12px', backgroundColor: '#FFFBEB' }}>
-          <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEF3C7', color: '#B45309' }}>
-            ⏳
+        <div className="dary-metric-card" style={{ border: '1px solid var(--warning-bg)', borderRadius: '12px', backgroundColor: 'var(--warning-bg)' }}>
+          <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--warning-bg)', color: 'var(--warning)' }}>
+            <DIcon name="clock" />
           </div>
           <div>
-            <h3 className="dary-metric-number" style={{ color: '#B45309' }}>
+            <h3 className="dary-metric-number" style={{ color: 'var(--warning)' }}>
               <AnimatedCounter
                 value={summary?.upcomingBookings ?? events.filter((e: any) => e.status === 'PENDING').length}
                 loading={loading && !summary}
@@ -241,7 +242,7 @@ export default function AdminCalendarPage() {
         {/* Occupancy Rate */}
         <div className="dary-metric-card" style={{ border: '1px solid #FAF5FF', borderRadius: '12px' }}>
           <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FAF5FF', color: '#9333EA' }}>
-            🏢
+            <DIcon name="building" />
           </div>
           <div>
             <h3 className="dary-metric-number">
@@ -262,8 +263,8 @@ export default function AdminCalendarPage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           {/* Smart Search Box */}
           <div style={{ flex: '1 1 280px' }}>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.35rem' }}>
-              {locale === 'ar' ? '🔍 بحث ذكي (العقار، العميل، الهاتف، العنوان):' : '🔍 Smart Search (Property, Tenant, Phone, City):'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
+              {locale === 'ar' ? 'بحث ذكي (العقار، العميل، الهاتف، العنوان):' : 'Smart Search (Property, Tenant, Phone, City):'}
             </label>
             <div style={{ position: 'relative' }}>
               <input
@@ -275,7 +276,7 @@ export default function AdminCalendarPage() {
                   width: '100%',
                   padding: '0.6rem 0.9rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.88rem',
                   outline: 'none',
                   backgroundColor: '#FFFFFF',
@@ -291,7 +292,7 @@ export default function AdminCalendarPage() {
                     transform: 'translateY(-50%)',
                     left: locale === 'ar' ? '0.75rem' : 'auto',
                     right: locale === 'ar' ? 'auto' : '0.75rem',
-                    color: '#94A3B8',
+                    color: 'var(--line-strong)',
                     cursor: 'pointer',
                     fontSize: '0.9rem',
                     border: 'none',
@@ -308,7 +309,7 @@ export default function AdminCalendarPage() {
           {/* Date Pickers */}
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
                 {locale === 'ar' ? 'من تاريخ:' : 'From:'}
               </label>
               <input
@@ -321,7 +322,7 @@ export default function AdminCalendarPage() {
                 style={{
                   padding: '0.55rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.85rem',
                   outline: 'none',
                 }}
@@ -329,7 +330,7 @@ export default function AdminCalendarPage() {
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.35rem' }}>
+              <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
                 {locale === 'ar' ? 'إلى تاريخ:' : 'To:'}
               </label>
               <input
@@ -342,7 +343,7 @@ export default function AdminCalendarPage() {
                 style={{
                   padding: '0.55rem 0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.85rem',
                   outline: 'none',
                 }}
@@ -378,12 +379,12 @@ export default function AdminCalendarPage() {
             gap: '0.75rem',
             marginTop: '1rem',
             paddingTop: '0.85rem',
-            borderTop: '1px dashed #E2E8F0',
+            borderTop: '1px dashed var(--navy-100)',
           }}
         >
           {/* Quick Date Range Presets */}
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
               {locale === 'ar' ? 'نطاقات سريعة:' : 'Quick Presets:'}
             </span>
             {[
@@ -400,9 +401,9 @@ export default function AdminCalendarPage() {
                 style={{
                   padding: '0.25rem 0.65rem',
                   borderRadius: '6px',
-                  border: '1px solid #E2E8F0',
-                  backgroundColor: '#F8FAFC',
-                  color: '#475569',
+                  border: '1px solid var(--navy-100)',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
                   fontSize: '0.75rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -416,7 +417,7 @@ export default function AdminCalendarPage() {
 
           {/* Sorting Controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontSize: '0.78rem', color: '#64748B', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', fontWeight: 700 }}>
               {locale === 'ar' ? 'الترتيب حسب:' : 'Sort by:'}
             </span>
             <select
@@ -428,9 +429,9 @@ export default function AdminCalendarPage() {
               style={{
                 padding: '0.35rem 0.75rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 backgroundColor: '#FFFFFF',
-                color: '#0B2A4A',
+                color: 'var(--navy-900)',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 outline: 'none',
@@ -453,9 +454,9 @@ export default function AdminCalendarPage() {
               style={{
                 padding: '0.35rem 0.65rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
-                backgroundColor: '#F8FAFC',
-                color: '#0B2A4A',
+                border: '1px solid var(--navy-100)',
+                backgroundColor: 'var(--surface-alt)',
+                color: 'var(--navy-900)',
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -471,13 +472,13 @@ export default function AdminCalendarPage() {
         </div>
 
         {/* Row 3: Status Filter Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #F1F5F9' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--surface-alt)' }}>
           {[
             { id: '', labelAr: 'الكل', labelEn: 'All' },
-            { id: 'PENDING', labelAr: '⏳ قيد الانتظار (PENDING)', labelEn: '⏳ Pending' },
-            { id: 'CONTACTED', labelAr: '📞 تم التواصل (CONTACTED)', labelEn: '📞 Contacted' },
+            { id: 'PENDING', labelAr: 'قيد الانتظار (PENDING)', labelEn: 'Pending' },
+            { id: 'CONTACTED', labelAr: 'تم التواصل (CONTACTED)', labelEn: 'Contacted' },
             { id: 'CONFIRMED', labelAr: '✓ مؤكد - مبلغ معلق (CONFIRMED)', labelEn: '✓ Confirmed (Pending)' },
-            { id: 'CLOSED', labelAr: '🏁 مكتمل نهائياً (CLOSED)', labelEn: '🏁 Closed (Completed)' },
+            { id: 'CLOSED', labelAr: 'مكتمل نهائياً (CLOSED)', labelEn: 'Closed (Completed)' },
             { id: 'CANCELLED', labelAr: '✕ ملغي (CANCELLED)', labelEn: '✕ Cancelled' },
           ].map((tab) => (
             <button
@@ -491,9 +492,9 @@ export default function AdminCalendarPage() {
                 padding: '0.35rem 0.85rem',
                 borderRadius: '20px',
                 border: '1px solid',
-                borderColor: statusFilter === tab.id ? '#0B2A4A' : '#E2E8F0',
-                backgroundColor: statusFilter === tab.id ? '#0B2A4A' : '#FFFFFF',
-                color: statusFilter === tab.id ? '#FFFFFF' : '#475569',
+                borderColor: statusFilter === tab.id ? 'var(--navy-900)' : 'var(--navy-100)',
+                backgroundColor: statusFilter === tab.id ? 'var(--navy-900)' : '#FFFFFF',
+                color: statusFilter === tab.id ? '#FFFFFF' : 'var(--ink-muted)',
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -514,11 +515,11 @@ export default function AdminCalendarPage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '1.25rem 1.5rem',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--navy-100)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
               {locale === 'ar' ? 'سجل مواعيد وتسكين الطلاب' : 'Occupancy Schedule'}
             </h2>
             {loading && (
@@ -527,15 +528,15 @@ export default function AdminCalendarPage() {
                   display: 'inline-block',
                   width: '14px',
                   height: '14px',
-                  border: '2px solid #CBD5E1',
-                  borderTopColor: '#2F6BFF',
+                  border: '2px solid var(--navy-100)',
+                  borderTopColor: 'var(--navy-900)',
                   borderRadius: '50%',
                   animation: 'spin 0.8s linear infinite',
                 }}
               />
             )}
           </div>
-          <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
             {locale === 'ar'
               ? `إجمالي السجلات: ${totalCount} حجز`
               : `Total records: ${totalCount} bookings`}
@@ -543,13 +544,13 @@ export default function AdminCalendarPage() {
         </div>
 
         {loading && events.length === 0 ? (
-          <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '38px',
                 height: '38px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 1rem',
@@ -565,9 +566,9 @@ export default function AdminCalendarPage() {
             </button>
           </div>
         ) : events.length === 0 ? (
-          <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: '#64748B' }}>
-            <span style={{ fontSize: '2.8rem', display: 'block', marginBottom: '0.75rem' }}>🗓️</span>
-            <h3 style={{ color: '#0B2A4A', fontWeight: 700, marginBottom: '0.25rem' }}>
+          <div style={{ padding: '3.5rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2.8rem', display: 'block', marginBottom: '0.75rem' }}><DIcon name="calendar" /></span>
+            <h3 style={{ color: 'var(--navy-900)', fontWeight: 700, marginBottom: '0.25rem' }}>
               {locale === 'ar' ? 'لا توجد مواعيد مطابقة' : 'No matching schedule events'}
             </h3>
             <p style={{ fontSize: '0.85rem' }}>
@@ -601,7 +602,7 @@ export default function AdminCalendarPage() {
                   key={evt.id || idx}
                   style={{
                     borderRadius: '12px',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--navy-100)',
                     backgroundColor: '#FFFFFF',
                     padding: '1.25rem 1.5rem',
                     display: 'flex',
@@ -620,8 +621,8 @@ export default function AdminCalendarPage() {
                         width: '46px',
                         height: '46px',
                         borderRadius: '10px',
-                        backgroundColor: '#EEF3FF',
-                        color: '#2F6BFF',
+                        backgroundColor: 'var(--navy-50)',
+                        color: 'var(--navy-900)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -629,24 +630,24 @@ export default function AdminCalendarPage() {
                         flexShrink: 0,
                       }}
                     >
-                      🏢
+                      <DIcon name="building" />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '0.25rem' }}>
-                        <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
+                        <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
                           {propTitle}
                         </h3>
                         {city && (
-                          <span style={{ fontSize: '0.75rem', backgroundColor: '#F1F5F9', color: '#475569', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 600 }}>
-                            📍 {city}
+                          <span style={{ fontSize: '0.75rem', backgroundColor: 'var(--surface-alt)', color: 'var(--ink-muted)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 600 }}>
+                            {city}
                           </span>
                         )}
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.82rem', color: '#64748B' }}>
-                        <span style={{ fontWeight: 600, color: '#0B2A4A' }}>🛏️ {locale === 'ar' ? `غرفة ${roomType}` : `Room ${roomType}`}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                        <span style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{locale === 'ar' ? `غرفة ${roomType}` : `Room ${roomType}`}</span>
                         <span>•</span>
-                        <span style={{ backgroundColor: '#FEF9C3', color: '#854D0E', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem' }}>
+                        <span style={{ backgroundColor: 'var(--warning-bg)', color: '#854D0E', padding: '0.1rem 0.45rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem' }}>
                           {beds} {locale === 'ar' ? 'سرير' : 'beds'}
                         </span>
                       </div>
@@ -655,7 +656,7 @@ export default function AdminCalendarPage() {
 
                   {/* Middle Block: Tenant Profile */}
                   <div style={{ minWidth: 0, flex: '1 1 180px' }}>
-                    <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 600, marginBottom: '0.2rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--line-strong)', fontWeight: 600, marginBottom: '0.2rem' }}>
                       {locale === 'ar' ? 'بيانات المستأجر' : 'Tenant Info'}
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -664,7 +665,7 @@ export default function AdminCalendarPage() {
                           width: '28px',
                           height: '28px',
                           borderRadius: '50%',
-                          backgroundColor: '#0B2A4A',
+                          backgroundColor: 'var(--navy-900)',
                           color: '#FFFFFF',
                           display: 'flex',
                           alignItems: 'center',
@@ -676,15 +677,15 @@ export default function AdminCalendarPage() {
                         {(tenantName[0] || 'T').toUpperCase()}
                       </div>
                       <div>
-                        <div style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.88rem' }}>{tenantName}</div>
+                        <div style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.88rem' }}>{tenantName}</div>
                         {tenantPhone && (
                           <a
                             href={`https://wa.me/${tenantPhone.replace(/[^0-9]/g, '')}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ fontSize: '0.75rem', color: '#16A34A', textDecoration: 'none', fontWeight: 600 }}
+                            style={{ fontSize: '0.75rem', color: 'var(--success)', textDecoration: 'none', fontWeight: 600 }}
                           >
-                            💬 {tenantPhone}
+                            {tenantPhone}
                           </a>
                         )}
                       </div>
@@ -694,15 +695,15 @@ export default function AdminCalendarPage() {
                   {/* Right Block: Dates & Status */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
                     {/* Period Badge */}
-                    <div style={{ backgroundColor: '#F8FAFC', padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 700, color: '#0B2A4A' }}>
-                        <span>{evt.startDate ? new Date(evt.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}</span>
-                        <span style={{ color: '#2F6BFF' }}>➔</span>
-                        <span>{evt.endDate ? new Date(evt.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}</span>
+                    <div style={{ backgroundColor: 'var(--surface-alt)', padding: '0.6rem 1rem', borderRadius: '8px', border: '1px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy-900)' }}>
+                        <span>{evt.startDate ? new Date(evt.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}</span>
+                        <span style={{ color: 'var(--navy-900)' }}></span>
+                        <span>{evt.endDate ? new Date(evt.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}</span>
                       </div>
                       {duration && (
-                        <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.2rem', fontWeight: 600 }}>
-                          ⏱️ {locale === 'ar' ? 'المدة:' : 'Duration:'} {duration}
+                        <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: '0.2rem', fontWeight: 600 }}>
+                          {locale === 'ar' ? 'المدة:' : 'Duration:'} {duration}
                         </div>
                       )}
                     </div>
@@ -716,20 +717,20 @@ export default function AdminCalendarPage() {
                           borderRadius: '20px',
                           fontSize: '0.78rem',
                           fontWeight: 800,
-                          backgroundColor: isClosed ? '#DCFCE7' : isConfirmed ? '#E0E7FF' : isContacted ? '#E0F2FE' : isCancelled ? '#FEE2E2' : '#FEF9C3',
-                          color: isClosed ? '#15803D' : isConfirmed ? '#3730A3' : isContacted ? '#0369A1' : isCancelled ? '#DC2626' : '#B45309',
-                          border: `1px solid ${isClosed ? '#86EFAC' : isConfirmed ? '#C7D2FE' : isContacted ? '#BAE6FD' : isCancelled ? '#FECACA' : '#FDE68A'}`,
+                          backgroundColor: isClosed ? 'var(--success-bg)' : isConfirmed ? 'var(--navy-50)' : isContacted ? '#E0F2FE' : isCancelled ? 'var(--danger-bg)' : 'var(--warning-bg)',
+                          color: isClosed ? 'var(--success)' : isConfirmed ? 'var(--navy-700)' : isContacted ? '#0369A1' : isCancelled ? 'var(--danger)' : 'var(--warning)',
+                          border: `1px solid ${isClosed ? '#86EFAC' : isConfirmed ? 'var(--navy-100)' : isContacted ? '#BAE6FD' : isCancelled ? '#FECACA' : '#FDE68A'}`,
                         }}
                       >
                         {isClosed
-                          ? locale === 'ar' ? '🏁 مكتمل نهائياً' : '🏁 Closed'
+                          ? locale === 'ar' ? 'مكتمل نهائياً' : 'Closed'
                           : isConfirmed
                           ? locale === 'ar' ? '✓ مؤكد (مبلغ معلق)' : '✓ Confirmed'
                           : isContacted
-                          ? locale === 'ar' ? '📞 تم التواصل' : 'Contacted'
+                          ? locale === 'ar' ? 'تم التواصل' : 'Contacted'
                           : isCancelled
                           ? locale === 'ar' ? '✕ ملغي' : 'Cancelled'
-                          : locale === 'ar' ? '⏳ قيد الانتظار' : 'Pending'}
+                          : locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
                       </span>
                     </div>
 
@@ -740,7 +741,7 @@ export default function AdminCalendarPage() {
                         style={{
                           padding: '0.45rem 0.85rem',
                           borderRadius: '8px',
-                          backgroundColor: '#0B2A4A',
+                          backgroundColor: 'var(--navy-900)',
                           color: '#FFFFFF',
                           textDecoration: 'none',
                           fontSize: '0.8rem',

@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -212,12 +213,12 @@ export default function OwnerBookingsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#DCFCE7',
-            color: '#15803D',
+            backgroundColor: 'var(--success-bg)',
+            color: 'var(--success)',
             border: '1px solid #86EFAC',
           }}
         >
-          {locale === 'ar' ? '🏁 تم الانتهاء (تم تحصيل المبلغ)' : '🏁 Closed (Revenue Collected)'}
+          {locale === 'ar' ? 'تم الانتهاء (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)'}
         </span>
       );
     }
@@ -230,9 +231,9 @@ export default function OwnerBookingsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#E0E7FF',
-            color: '#3730A3',
-            border: '1px solid #C7D2FE',
+            backgroundColor: 'var(--navy-50)',
+            color: 'var(--navy-700)',
+            border: '1px solid var(--navy-100)',
           }}
         >
           {locale === 'ar' ? '✓ مؤكد ومعتمد (المبلغ معلق)' : '✓ Confirmed (Pending Revenue)'}
@@ -253,7 +254,7 @@ export default function OwnerBookingsPage() {
             border: '1px solid #BAE6FD',
           }}
         >
-          {locale === 'ar' ? '📞 تم التواصل' : 'Contacted'}
+          {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
         </span>
       );
     }
@@ -266,12 +267,12 @@ export default function OwnerBookingsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#FEF9C3',
-            color: '#A16207',
+            backgroundColor: 'var(--warning-bg)',
+            color: 'var(--warning)',
             border: '1px solid #FEF08A',
           }}
         >
-          {locale === 'ar' ? '⏳ قيد الانتظار' : 'Pending'}
+          {locale === 'ar' ? 'قيد الانتظار' : 'Pending'}
         </span>
       );
     }
@@ -284,8 +285,8 @@ export default function OwnerBookingsPage() {
             borderRadius: '9999px',
             fontSize: '0.78rem',
             fontWeight: 700,
-            backgroundColor: '#FEE2E2',
-            color: '#B91C1C',
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
             border: '1px solid #FECACA',
           }}
         >
@@ -301,8 +302,8 @@ export default function OwnerBookingsPage() {
           borderRadius: '9999px',
           fontSize: '0.78rem',
           fontWeight: 700,
-          backgroundColor: '#F1F5F9',
-          color: '#475569',
+          backgroundColor: 'var(--surface-alt)',
+          color: 'var(--ink-muted)',
         }}
       >
         {status || '—'}
@@ -317,7 +318,7 @@ export default function OwnerBookingsPage() {
         style={{
           display: 'flex',
           gap: '0.5rem',
-          backgroundColor: '#F1F5F9',
+          backgroundColor: 'var(--surface-alt)',
           padding: '0.4rem',
           borderRadius: '12px',
           marginBottom: '1.5rem',
@@ -329,7 +330,7 @@ export default function OwnerBookingsPage() {
           style={{
             padding: '0.55rem 1.15rem',
             borderRadius: '9px',
-            backgroundColor: '#0B2A4A',
+            backgroundColor: 'var(--navy-900)',
             color: '#FFFFFF',
             fontWeight: 800,
             fontSize: '0.875rem',
@@ -340,7 +341,7 @@ export default function OwnerBookingsPage() {
             boxShadow: '0 2px 6px rgba(11, 42, 74, 0.2)',
           }}
         >
-          <span>📥</span>
+          <span><DIcon name="inbox" /></span>
           <span>{locale === 'ar' ? 'طلبات الحجز الواردة على عقاراتي' : 'Incoming Requests on My Properties'}</span>
         </Link>
 
@@ -350,7 +351,7 @@ export default function OwnerBookingsPage() {
             padding: '0.55rem 1.15rem',
             borderRadius: '9px',
             backgroundColor: 'transparent',
-            color: '#64748B',
+            color: 'var(--ink-muted)',
             fontWeight: 700,
             fontSize: '0.875rem',
             textDecoration: 'none',
@@ -359,7 +360,7 @@ export default function OwnerBookingsPage() {
             gap: '0.4rem',
           }}
         >
-          <span>🧳</span>
+          <span><DIcon name="briefcase" /></span>
           <span>{locale === 'ar' ? 'حجوزاتي الشخصية كنزيل' : 'My Personal Bookings'}</span>
         </Link>
 
@@ -369,7 +370,7 @@ export default function OwnerBookingsPage() {
             padding: '0.55rem 1.15rem',
             borderRadius: '9px',
             backgroundColor: 'transparent',
-            color: '#2F6BFF',
+            color: 'var(--navy-900)',
             fontWeight: 700,
             fontSize: '0.875rem',
             textDecoration: 'none',
@@ -378,7 +379,7 @@ export default function OwnerBookingsPage() {
             gap: '0.4rem',
           }}
         >
-          <span>🧭</span>
+          <span><DIcon name="compass" /></span>
           <span>{locale === 'ar' ? 'تصفح وحجز سكن' : 'Explore Properties'}</span>
         </Link>
       </div>
@@ -396,10 +397,10 @@ export default function OwnerBookingsPage() {
           }}
         >
           <div>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-              {locale === 'ar' ? '📋 طلبات الحجز الواردة على عقاراتي' : '📋 Incoming Booking Requests'}
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+              {locale === 'ar' ? 'طلبات الحجز الواردة على عقاراتي' : 'Incoming Booking Requests'}
             </h2>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: '#64748B' }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: 'var(--ink-muted)' }}>
               {locale === 'ar'
                 ? 'متابعة كافة طلبات الحجز الواردة على سكنك الطلابي؛ تتولى إدارة منصة داري التواصل مع الطلاب واعتماد الحجوزات نيابةً عنك.'
                 : 'Track booking requests on your properties. Dary Administration verifies, communicates with students, and confirms bookings on your behalf.'}
@@ -412,9 +413,9 @@ export default function OwnerBookingsPage() {
             style={{
               padding: '0.5rem 1rem',
               borderRadius: '8px',
-              border: '1px solid #CBD5E1',
+              border: '1px solid var(--navy-100)',
               backgroundColor: '#FFFFFF',
-              color: '#0B2A4A',
+              color: 'var(--navy-900)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -423,7 +424,7 @@ export default function OwnerBookingsPage() {
               gap: '0.4rem',
             }}
           >
-            🔄 {locale === 'ar' ? 'تحديث الطلبات' : 'Refresh'}
+            {locale === 'ar' ? 'تحديث الطلبات' : 'Refresh'}
           </button>
         </div>
 
@@ -432,9 +433,9 @@ export default function OwnerBookingsPage() {
           style={{
             padding: '1rem 1.25rem',
             borderRadius: '12px',
-            backgroundColor: '#EFF6FF',
-            border: '1px solid #BFDBFE',
-            color: '#1E40AF',
+            backgroundColor: 'var(--navy-50)',
+            border: '1px solid var(--navy-100)',
+            color: 'var(--navy-700)',
             fontSize: '0.875rem',
             marginBottom: '1.5rem',
             display: 'flex',
@@ -443,9 +444,9 @@ export default function OwnerBookingsPage() {
             lineHeight: 1.6,
           }}
         >
-          <span style={{ fontSize: '1.5rem' }}>🛡️</span>
+          <span style={{ fontSize: '1.5rem' }}><DIcon name="shield" /></span>
           <div>
-            <strong style={{ display: 'block', marginBottom: '0.2rem', color: '#1D4ED8' }}>
+            <strong style={{ display: 'block', marginBottom: '0.2rem', color: 'var(--navy-700)' }}>
               {locale === 'ar' ? 'نظام الحجوزات المركزي لحماية الملاك والطلاب:' : 'Centralized Booking Protection:'}
             </strong>
             {locale === 'ar'
@@ -458,7 +459,7 @@ export default function OwnerBookingsPage() {
 
         {/* 1. Status Overview Metric Badges */}
         {loadingStatus ? (
-          <div style={{ padding: '1rem 0', textAlign: 'center', color: '#64748B', fontSize: '0.85rem' }}>
+          <div style={{ padding: '1rem 0', textAlign: 'center', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
             {locale === 'ar' ? 'جاري تحميل ملخص الحجوزات...' : 'Loading status overview...'}
           </div>
         ) : statusError ? (
@@ -482,15 +483,15 @@ export default function OwnerBookingsPage() {
               style={{
                 padding: '1rem',
                 borderRadius: '12px',
-                backgroundColor: '#EFF6FF',
-                border: '1px solid #DBEAFE',
+                backgroundColor: 'var(--navy-50)',
+                border: '1px solid var(--navy-50)',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#1D4ED8', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-700)', marginBottom: '0.2rem' }}>
                 {statusCounts.ALL}
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1E40AF' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--navy-700)' }}>
                 {locale === 'ar' ? 'إجمالي الطلبات' : 'Total Bookings'}
               </span>
             </div>
@@ -499,16 +500,16 @@ export default function OwnerBookingsPage() {
               style={{
                 padding: '1rem',
                 borderRadius: '12px',
-                backgroundColor: '#FEF9C3',
+                backgroundColor: 'var(--warning-bg)',
                 border: '1px solid #FEF08A',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#A16207', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--warning)', marginBottom: '0.2rem' }}>
                 {statusCounts.PENDING}
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#854D0E' }}>
-                {locale === 'ar' ? '⏳ قيد المراجعة' : 'Pending'}
+                {locale === 'ar' ? 'قيد المراجعة' : 'Pending'}
               </span>
             </div>
 
@@ -525,7 +526,7 @@ export default function OwnerBookingsPage() {
                 {statusCounts.CONTACTED}
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#075985' }}>
-                {locale === 'ar' ? '📞 تم التواصل' : 'Contacted'}
+                {locale === 'ar' ? 'تم التواصل' : 'Contacted'}
               </span>
             </div>
 
@@ -533,12 +534,12 @@ export default function OwnerBookingsPage() {
               style={{
                 padding: '1rem',
                 borderRadius: '12px',
-                backgroundColor: '#E0E7FF',
-                border: '1px solid #C7D2FE',
+                backgroundColor: 'var(--navy-50)',
+                border: '1px solid var(--navy-100)',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#3730A3', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-700)', marginBottom: '0.2rem' }}>
                 {statusCounts.CONFIRMED}
               </div>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#312E81' }}>
@@ -550,16 +551,16 @@ export default function OwnerBookingsPage() {
               style={{
                 padding: '1rem',
                 borderRadius: '12px',
-                backgroundColor: '#DCFCE7',
+                backgroundColor: 'var(--success-bg)',
                 border: '1px solid #BBF7D0',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#15803D', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--success)', marginBottom: '0.2rem' }}>
                 {statusCounts.CLOSED}
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#166534' }}>
-                {locale === 'ar' ? '🏁 مكتمل نهائياً' : 'Closed (Completed)'}
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--success)' }}>
+                {locale === 'ar' ? 'مكتمل نهائياً' : 'Closed (Completed)'}
               </span>
             </div>
 
@@ -567,15 +568,15 @@ export default function OwnerBookingsPage() {
               style={{
                 padding: '1rem',
                 borderRadius: '12px',
-                backgroundColor: '#FEE2E2',
+                backgroundColor: 'var(--danger-bg)',
                 border: '1px solid #FECACA',
                 textAlign: 'center',
               }}
             >
-              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: '#B91C1C', marginBottom: '0.2rem' }}>
+              <div style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--danger)', marginBottom: '0.2rem' }}>
                 {statusCounts.CANCELLED}
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#991B1B' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--danger)' }}>
                 {locale === 'ar' ? '✕ ملغي' : 'Cancelled'}
               </span>
             </div>
@@ -585,9 +586,9 @@ export default function OwnerBookingsPage() {
         {/* 2. Controls Bar: Property Filter & Search & Status Tabs */}
         <div
           style={{
-            backgroundColor: '#F8FAFC',
+            backgroundColor: 'var(--surface-alt)',
             borderRadius: '14px',
-            border: '1px solid #E2E8F0',
+            border: '1px solid var(--navy-100)',
             padding: '1.25rem',
             marginBottom: '1.5rem',
             display: 'flex',
@@ -599,8 +600,8 @@ export default function OwnerBookingsPage() {
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             {/* Property Selector */}
             <div style={{ flex: '1 1 280px' }}>
-              <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.35rem' }}>
-                🏢 {locale === 'ar' ? 'تصفية حسب العقار:' : 'Filter by Property:'}
+              <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
+                {locale === 'ar' ? 'تصفية حسب العقار:' : 'Filter by Property:'}
               </label>
               <select
                 value={selectedPropId}
@@ -614,16 +615,16 @@ export default function OwnerBookingsPage() {
                   width: '100%',
                   padding: '0.65rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
                   fontSize: '0.875rem',
                   fontWeight: 600,
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   outline: 'none',
                 }}
               >
                 <option value="ALL">
-                  {locale === 'ar' ? '🏢 جميع العقارات (كافة الحجوزات)' : '🏢 All Properties (All Bookings)'}
+                  {locale === 'ar' ? 'جميع العقارات (كافة الحجوزات)' : 'All Properties (All Bookings)'}
                 </option>
                 {properties.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -635,8 +636,8 @@ export default function OwnerBookingsPage() {
 
             {/* Search Box */}
             <div style={{ flex: '1 1 240px' }}>
-              <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.35rem' }}>
-                🔍 {locale === 'ar' ? 'بحث في الطلبات:' : 'Search Bookings:'}
+              <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.35rem' }}>
+                {locale === 'ar' ? 'بحث في الطلبات:' : 'Search Bookings:'}
               </label>
               <input
                 type="text"
@@ -650,10 +651,10 @@ export default function OwnerBookingsPage() {
                   width: '100%',
                   padding: '0.65rem 0.85rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   backgroundColor: '#FFFFFF',
                   fontSize: '0.875rem',
-                  color: '#0B2A4A',
+                  color: 'var(--navy-900)',
                   outline: 'none',
                 }}
               />
@@ -661,13 +662,13 @@ export default function OwnerBookingsPage() {
           </div>
 
           {/* Row 2: Status Filter Tabs */}
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderTop: '1px solid #E2E8F0', paddingTop: '0.85rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderTop: '1px solid var(--navy-100)', paddingTop: '0.85rem' }}>
             {[
               { id: 'ALL', labelAr: 'الكل', labelEn: 'All', count: statusCounts.ALL },
-              { id: 'PENDING', labelAr: '⏳ قيد الانتظار', labelEn: '⏳ Pending', count: statusCounts.PENDING },
-              { id: 'CONTACTED', labelAr: '📞 تم التواصل', labelEn: '📞 Contacted', count: statusCounts.CONTACTED },
+              { id: 'PENDING', labelAr: 'قيد الانتظار', labelEn: 'Pending', count: statusCounts.PENDING },
+              { id: 'CONTACTED', labelAr: 'تم التواصل', labelEn: 'Contacted', count: statusCounts.CONTACTED },
               { id: 'CONFIRMED', labelAr: '✓ مؤكد - مبلغ معلق', labelEn: '✓ Confirmed (Pending)', count: statusCounts.CONFIRMED },
-              { id: 'CLOSED', labelAr: '🏁 مكتمل نهائياً', labelEn: '🏁 Closed (Completed)', count: statusCounts.CLOSED },
+              { id: 'CLOSED', labelAr: 'مكتمل نهائياً', labelEn: 'Closed (Completed)', count: statusCounts.CLOSED },
               { id: 'CANCELLED', labelAr: '✕ ملغي', labelEn: '✕ Cancelled', count: statusCounts.CANCELLED },
             ].map((tab) => {
               const isActive = selectedStatusTab === tab.id;
@@ -683,9 +684,9 @@ export default function OwnerBookingsPage() {
                     padding: '0.45rem 0.85rem',
                     borderRadius: '8px',
                     border: '1px solid',
-                    borderColor: isActive ? '#0B2A4A' : '#CBD5E1',
-                    backgroundColor: isActive ? '#0B2A4A' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : '#475569',
+                    borderColor: isActive ? 'var(--navy-900)' : 'var(--navy-100)',
+                    backgroundColor: isActive ? 'var(--navy-900)' : '#FFFFFF',
+                    color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     fontSize: '0.825rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -701,8 +702,8 @@ export default function OwnerBookingsPage() {
                       padding: '0.1rem 0.45rem',
                       borderRadius: '9999px',
                       fontSize: '0.72rem',
-                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : '#F1F5F9',
-                      color: isActive ? '#FFFFFF' : '#475569',
+                      backgroundColor: isActive ? 'rgba(255,255,255,0.2)' : 'var(--surface-alt)',
+                      color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                     }}
                   >
                     {tab.count}
@@ -715,13 +716,13 @@ export default function OwnerBookingsPage() {
 
         {/* 3. Bookings List Cards */}
         {loadingBookings ? (
-          <div style={{ padding: '3.5rem 0', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '3.5rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 margin: '0 auto 1rem',
                 animation: 'spin 0.8s linear infinite',
@@ -748,16 +749,16 @@ export default function OwnerBookingsPage() {
             style={{
               padding: '3.5rem 1.5rem',
               textAlign: 'center',
-              backgroundColor: '#F8FAFC',
+              backgroundColor: 'var(--surface-alt)',
               borderRadius: '14px',
-              border: '1px dashed #CBD5E1',
+              border: '1px dashed var(--navy-100)',
             }}
           >
-            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>📑</div>
-            <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0B2A4A', margin: '0 0 0.4rem' }}>
+            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}><DIcon name="file" /></div>
+            <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--navy-900)', margin: '0 0 0.4rem' }}>
               {locale === 'ar' ? 'لا توجد طلبات حجز مطابقة حالياً' : 'No matching booking requests'}
             </h4>
-            <p style={{ fontSize: '0.875rem', color: '#64748B', maxWidth: '460px', margin: '0 auto' }}>
+            <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', maxWidth: '460px', margin: '0 auto' }}>
               {locale === 'ar'
                 ? 'ستظهر هنا طلبات الحجز فور قيام الطلاب بتقديم طلب حجز على أي من عقاراتك المسجلة.'
                 : 'Booking requests will appear here when students book any of your properties.'}
@@ -783,10 +784,10 @@ export default function OwnerBookingsPage() {
                     border: currentStatus === 'CLOSED'
                       ? '1.5px solid #86EFAC'
                       : currentStatus === 'CONFIRMED'
-                      ? '1.5px solid #C7D2FE'
+                      ? '1.5px solid var(--navy-100)'
                       : currentStatus === 'PENDING'
                       ? '1.5px solid #FCD34D'
-                      : '1px solid #E2E8F0',
+                      : '1px solid var(--navy-100)',
                     borderRadius: '14px',
                     padding: '1.35rem',
                     backgroundColor: currentStatus === 'CLOSED'
@@ -812,7 +813,7 @@ export default function OwnerBookingsPage() {
                       style={{
                         padding: '0.85rem 1.15rem',
                         borderRadius: '12px',
-                        backgroundColor: '#F0FDF4',
+                        backgroundColor: 'var(--success-bg)',
                         border: '1.5px solid #86EFAC',
                         marginBottom: '1rem',
                         display: 'flex',
@@ -823,12 +824,12 @@ export default function OwnerBookingsPage() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 300px' }}>
-                        <span style={{ fontSize: '1.6rem' }}>🏁</span>
+                        <span style={{ fontSize: '1.6rem' }}><DIcon name="flag" /></span>
                         <div>
-                          <div style={{ fontWeight: 800, color: '#166534', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
+                          <div style={{ fontWeight: 800, color: 'var(--success)', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
                             {locale === 'ar' ? 'تم إتمام الحجز نهائياً وتفعيل العقد وتحصيل المبلغ!' : 'Booking Completed & Revenue Collected!'}
                           </div>
-                          <div style={{ fontSize: '0.835rem', color: '#15803D', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.835rem', color: 'var(--success)', lineHeight: 1.5 }}>
                             {locale === 'ar'
                               ? 'تم إتمام التعاقد النهائي وتسكين الطالب وإضافة المبلغ إلى إيراداتك المحصلة النهائية.'
                               : 'The booking contract is finalized and the amount has been added to your total collected revenue.'}
@@ -839,8 +840,8 @@ export default function OwnerBookingsPage() {
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
-                          backgroundColor: '#DCFCE7',
-                          color: '#15803D',
+                          backgroundColor: 'var(--success-bg)',
+                          color: 'var(--success)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
                           border: '1px solid #BBF7D0',
@@ -860,7 +861,7 @@ export default function OwnerBookingsPage() {
                         padding: '0.85rem 1.15rem',
                         borderRadius: '12px',
                         backgroundColor: '#EEF2FF',
-                        border: '1.5px solid #C7D2FE',
+                        border: '1.5px solid var(--navy-100)',
                         marginBottom: '1rem',
                         display: 'flex',
                         alignItems: 'center',
@@ -872,7 +873,7 @@ export default function OwnerBookingsPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 300px' }}>
                         <span style={{ fontSize: '1.6rem' }}>✓</span>
                         <div>
-                          <div style={{ fontWeight: 800, color: '#3730A3', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
+                          <div style={{ fontWeight: 800, color: 'var(--navy-700)', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
                             {locale === 'ar' ? 'تم تأكيد واعتماد الحجز (المبلغ معلق لحين التعاقد النهائي)' : 'Booking Confirmed (Pending Revenue)'}
                           </div>
                           <div style={{ fontSize: '0.835rem', color: '#4338CA', lineHeight: 1.5 }}>
@@ -886,8 +887,8 @@ export default function OwnerBookingsPage() {
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
-                          backgroundColor: '#FEF3C7',
-                          color: '#B45309',
+                          backgroundColor: 'var(--warning-bg)',
+                          color: 'var(--warning)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
                           border: '1px solid #FDE68A',
@@ -896,7 +897,7 @@ export default function OwnerBookingsPage() {
                           gap: '0.35rem',
                         }}
                       >
-                        ⏳ {locale === 'ar' ? 'المبلغ معلق' : 'Pending Revenue'}
+                        {locale === 'ar' ? 'المبلغ معلق' : 'Pending Revenue'}
                       </span>
                     </div>
                   )}
@@ -906,8 +907,8 @@ export default function OwnerBookingsPage() {
                       style={{
                         padding: '0.85rem 1.15rem',
                         borderRadius: '12px',
-                        backgroundColor: '#EFF6FF',
-                        border: '1.5px solid #93C5FD',
+                        backgroundColor: 'var(--navy-50)',
+                        border: '1.5px solid var(--navy-100)',
                         marginBottom: '1rem',
                         display: 'flex',
                         alignItems: 'center',
@@ -917,12 +918,12 @@ export default function OwnerBookingsPage() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 300px' }}>
-                        <span style={{ fontSize: '1.5rem' }}>📞</span>
+                        <span style={{ fontSize: '1.5rem' }}><DIcon name="phone" /></span>
                         <div>
-                          <div style={{ fontWeight: 800, color: '#1E40AF', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
+                          <div style={{ fontWeight: 800, color: 'var(--navy-700)', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
                             {locale === 'ar' ? 'عقارك تلقى طلباً — جاري التنسيق بواسطة فريق داري' : 'Booking in progress by Dary Team'}
                           </div>
-                          <div style={{ fontSize: '0.835rem', color: '#1D4ED8', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.835rem', color: 'var(--navy-700)', lineHeight: 1.5 }}>
                             {locale === 'ar'
                               ? 'يتواصل فريق داري حالياً مع المستأجر لترتيب كافة المواعيد والتفاصيل، وسيتواصل معك تيم داري فور الانتهاء.'
                               : 'Dary team is coordinating with the student and will contact you once finalized.'}
@@ -933,14 +934,14 @@ export default function OwnerBookingsPage() {
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
-                          backgroundColor: '#DBEAFE',
-                          color: '#1E40AF',
+                          backgroundColor: 'var(--navy-50)',
+                          color: 'var(--navy-700)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
-                          border: '1px solid #BFDBFE',
+                          border: '1px solid var(--navy-100)',
                         }}
                       >
-                        🔄 {locale === 'ar' ? 'جاري التنسيق مع الطالب' : 'Coordinating with student'}
+                        {locale === 'ar' ? 'جاري التنسيق مع الطالب' : 'Coordinating with student'}
                       </span>
                     </div>
                   )}
@@ -950,7 +951,7 @@ export default function OwnerBookingsPage() {
                       style={{
                         padding: '0.85rem 1.15rem',
                         borderRadius: '12px',
-                        backgroundColor: '#FFFBEB',
+                        backgroundColor: 'var(--warning-bg)',
                         border: '1.5px solid #FDE68A',
                         marginBottom: '1rem',
                         display: 'flex',
@@ -961,12 +962,12 @@ export default function OwnerBookingsPage() {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 300px' }}>
-                        <span style={{ fontSize: '1.5rem' }}>⏳</span>
+                        <span style={{ fontSize: '1.5rem' }}><DIcon name="clock" /></span>
                         <div>
-                          <div style={{ fontWeight: 800, color: '#92400E', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
+                          <div style={{ fontWeight: 800, color: 'var(--warning)', fontSize: '0.92rem', marginBottom: '0.2rem' }}>
                             {locale === 'ar' ? 'طلب حجز جديد على عقارك — قيد مراجعة السوبر أدمن' : 'New Booking Request under Review'}
                           </div>
-                          <div style={{ fontSize: '0.835rem', color: '#B45309', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.835rem', color: 'var(--warning)', lineHeight: 1.5 }}>
                             {locale === 'ar'
                               ? 'تم تسجيل طلب حجز جديد على هذا العقار. يراجع المشرف العام الطلب وسيتواصل فريق داري معك لتأكيد الحجز.'
                               : 'A new booking request has been submitted. Admin is reviewing it and Dary team will reach out.'}
@@ -977,14 +978,14 @@ export default function OwnerBookingsPage() {
                         style={{
                           padding: '0.35rem 0.75rem',
                           borderRadius: '8px',
-                          backgroundColor: '#FEF3C7',
-                          color: '#92400E',
+                          backgroundColor: 'var(--warning-bg)',
+                          color: 'var(--warning)',
                           fontSize: '0.8rem',
                           fontWeight: 800,
                           border: '1px solid #FDE68A',
                         }}
                       >
-                        ⏳ {locale === 'ar' ? 'بانتظار مراجعة الإدارة' : 'Pending Admin Review'}
+                        {locale === 'ar' ? 'بانتظار مراجعة الإدارة' : 'Pending Admin Review'}
                       </span>
                     </div>
                   )}
@@ -994,7 +995,7 @@ export default function OwnerBookingsPage() {
                       style={{
                         padding: '0.75rem 1rem',
                         borderRadius: '10px',
-                        backgroundColor: '#FEF2F2',
+                        backgroundColor: 'var(--danger-bg)',
                         border: '1px solid #FECACA',
                         marginBottom: '1rem',
                         display: 'flex',
@@ -1003,7 +1004,7 @@ export default function OwnerBookingsPage() {
                       }}
                     >
                       <span style={{ fontSize: '1.25rem' }}>✕</span>
-                      <div style={{ fontSize: '0.835rem', color: '#991B1B', fontWeight: 600 }}>
+                      <div style={{ fontSize: '0.835rem', color: 'var(--danger)', fontWeight: 600 }}>
                         {locale === 'ar'
                           ? 'تم إلغاء هذا الطلب بواسطة إدارة داري، وتظل الغرفة متاحة لاستقبال طلبات حجز جديدة.'
                           : 'This booking was cancelled by Dary admin. The room is available for other requests.'}
@@ -1021,52 +1022,52 @@ export default function OwnerBookingsPage() {
                       gap: '1rem',
                       marginBottom: '1rem',
                       paddingBottom: '0.85rem',
-                      borderBottom: '1px solid #F1F5F9',
+                      borderBottom: '1px solid var(--surface-alt)',
                     }}
                   >
                     <div style={{ flex: '1 1 260px', minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.35rem' }}>
-                        <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#0B2A4A', fontWeight: 800 }}>
-                          👤 {tenantName}
+                        <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--navy-900)', fontWeight: 800 }}>
+                          {tenantName}
                         </h3>
                         {getStatusBadge(b.status)}
                       </div>
 
-                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1E293B', marginBottom: '0.45rem' }}>
-                        🏢 {propertyTitle} {propertyLocation ? `• ${propertyLocation}` : ''}
+                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.45rem' }}>
+                        {propertyTitle} {propertyLocation ? `• ${propertyLocation}` : ''}
                       </div>
 
                       <div
                         style={{
                           fontSize: '0.825rem',
-                          color: '#64748B',
+                          color: 'var(--ink-muted)',
                           display: 'flex',
                           gap: '0.65rem',
                           flexWrap: 'wrap',
                           alignItems: 'center',
                         }}
                       >
-                        {roomType && <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>🏠 {roomType}</span>}
-                        <span style={{ backgroundColor: '#F1F5F9', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>🛏️ {beds} {locale === 'ar' ? 'أسرة مطلوبة' : 'beds'}</span>
+                        {roomType && <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>{roomType}</span>}
+                        <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>{beds} {locale === 'ar' ? 'أسرة مطلوبة' : 'beds'}</span>
                         {b.createdAt && (
-                          <span>📅 {locale === 'ar' ? 'تاريخ التقديم:' : 'Applied:'} {new Date(b.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}</span>
+                          <span>{locale === 'ar' ? 'تاريخ التقديم:' : 'Applied:'} {new Date(b.createdAt).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US')}</span>
                         )}
                       </div>
                     </div>
 
                     {/* Stay Duration & Price */}
                     <div style={{ textAlign: locale === 'ar' ? 'left' : 'right', minWidth: 0, flex: '1 1 160px' }}>
-                      <span style={{ fontSize: '0.75rem', color: '#94A3B8', fontWeight: 600, display: 'block', marginBottom: '0.2rem' }}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--line-strong)', fontWeight: 600, display: 'block', marginBottom: '0.2rem' }}>
                         {locale === 'ar' ? 'فترة الإقامة المقترحة' : 'Stay Duration'}
                       </span>
-                      <strong style={{ fontSize: '0.85rem', color: '#0B2A4A', display: 'block', marginBottom: '0.25rem' }}>
-                        {b.startDate ? new Date(b.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
-                        <span style={{ color: '#94A3B8', margin: '0 0.35rem' }}>→</span>
-                        {b.endDate ? new Date(b.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US') : '—'}
+                      <strong style={{ fontSize: '0.85rem', color: 'var(--navy-900)', display: 'block', marginBottom: '0.25rem' }}>
+                        {b.startDate ? new Date(b.startDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
+                        <span style={{ color: 'var(--line-strong)', margin: '0 0.35rem' }}>→</span>
+                        {b.endDate ? new Date(b.endDate).toLocaleDateString(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US') : '—'}
                       </strong>
 
                       {b.totalPrice !== undefined && (
-                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#16A34A' }}>
+                        <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--success)' }}>
                           {Number(b.totalPrice).toLocaleString()} {locale === 'ar' ? 'ج.م' : 'EGP'}
                         </div>
                       )}
@@ -1085,27 +1086,27 @@ export default function OwnerBookingsPage() {
                   >
                     {/* Admin Supervision Status Pill */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#475569' }}>
-                        🛡️ {locale === 'ar' ? 'إشراف إدارة داري:' : 'Dary Admin Supervision:'}
+                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-muted)' }}>
+                        {locale === 'ar' ? 'إشراف إدارة داري:' : 'Dary Admin Supervision:'}
                       </span>
                       <span
                         style={{
                           fontSize: '0.8rem',
-                          color: '#0B2A4A',
-                          backgroundColor: '#F8FAFC',
+                          color: 'var(--navy-900)',
+                          backgroundColor: 'var(--surface-alt)',
                           padding: '0.3rem 0.75rem',
                           borderRadius: '8px',
-                          border: '1px solid #E2E8F0',
+                          border: '1px solid var(--navy-100)',
                           fontWeight: 700,
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.35rem',
                         }}
                       >
-                        {currentStatus === 'PENDING' && (locale === 'ar' ? '⏳ قيد المراجعة والتحقق من الإدارة' : 'Pending Admin Verification')}
-                        {currentStatus === 'CONTACTED' && (locale === 'ar' ? '📞 جارٍ التواصل والترتيب مع الطالب' : 'Admin Contacting Student')}
+                        {currentStatus === 'PENDING' && (locale === 'ar' ? 'قيد المراجعة والتحقق من الإدارة' : 'Pending Admin Verification')}
+                        {currentStatus === 'CONTACTED' && (locale === 'ar' ? 'جارٍ التواصل والترتيب مع الطالب' : 'Admin Contacting Student')}
                         {currentStatus === 'CONFIRMED' && (locale === 'ar' ? '✓ مؤكد ومعتمد (المبلغ معلق)' : 'Confirmed (Pending Revenue)')}
-                        {currentStatus === 'CLOSED' && (locale === 'ar' ? '🏁 تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)')}
+                        {currentStatus === 'CLOSED' && (locale === 'ar' ? 'تم الانتهاء والتعاقد (تم تحصيل المبلغ)' : 'Closed (Revenue Collected)')}
                         {currentStatus === 'CANCELLED' && (locale === 'ar' ? '✕ تم إلغاء الطلب من قِبل الإدارة' : 'Cancelled by Admin')}
                         {!['PENDING', 'CONTACTED', 'CLOSED', 'CONFIRMED', 'CANCELLED'].includes(currentStatus) && (locale === 'ar' ? 'تتم المتابعة بواسطة الإدارة' : 'Managed by Admin')}
                       </span>
@@ -1118,9 +1119,9 @@ export default function OwnerBookingsPage() {
                       style={{
                         padding: '0.4rem 0.85rem',
                         borderRadius: '8px',
-                        border: '1px solid #2F6BFF',
-                        backgroundColor: '#EFF6FF',
-                        color: '#1D4ED8',
+                        border: '1px solid var(--navy-900)',
+                        backgroundColor: 'var(--navy-50)',
+                        color: 'var(--navy-700)',
                         fontSize: '0.8rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -1129,7 +1130,7 @@ export default function OwnerBookingsPage() {
                         gap: '0.35rem',
                       }}
                     >
-                      📋 {locale === 'ar' ? 'عرض تفاصيل الحجز' : 'View Booking Details'}
+                      {locale === 'ar' ? 'عرض تفاصيل الحجز' : 'View Booking Details'}
                     </button>
                   </div>
                 </div>
@@ -1149,7 +1150,7 @@ export default function OwnerBookingsPage() {
               setPage(1);
             }}
             limitOptions={[10, 20, 50]}
-            style={{ marginTop: '1.25rem', border: '1px solid #E2E8F0', borderRadius: '12px' }}
+            style={{ marginTop: '1.25rem', border: '1px solid var(--navy-100)', borderRadius: '12px' }}
           />
         </>
       )}

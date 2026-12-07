@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -87,23 +88,23 @@ export default function NotificationsPage() {
       case 'BOOKING':
         return {
           label: loc === 'ar' ? 'حجز وإقامة' : 'Booking',
-          icon: '📅',
-          bg: '#EFF6FF',
-          color: '#1D4ED8',
-          border: '#BFDBFE',
+          icon: <DIcon name="calendar" />,
+          bg: 'var(--navy-50)',
+          color: 'var(--navy-700)',
+          border: 'var(--navy-100)',
         };
       case 'PROPERTY':
         return {
           label: loc === 'ar' ? 'سكن وعقار' : 'Property',
-          icon: '🏢',
-          bg: '#ECFDF5',
+          icon: <DIcon name="building" />,
+          bg: 'var(--success-bg)',
           color: '#047857',
           border: '#A7F3D0',
         };
       case 'SUPPORT':
         return {
           label: loc === 'ar' ? 'دعم وبلاغات' : 'Support',
-          icon: '🎫',
+          icon: <DIcon name="ticket" />,
           bg: '#F5F3FF',
           color: '#6D28D9',
           border: '#DDD6FE',
@@ -111,7 +112,7 @@ export default function NotificationsPage() {
       case 'CONTRACT':
         return {
           label: loc === 'ar' ? 'عقود واتفاقيات' : 'Contract',
-          icon: '📝',
+          icon: <DIcon name="pencil" />,
           bg: '#F0FDFA',
           color: '#0F766E',
           border: '#99F6E4',
@@ -119,10 +120,10 @@ export default function NotificationsPage() {
       default:
         return {
           label: loc === 'ar' ? 'تنبيه نظام' : 'System',
-          icon: '🔔',
-          bg: '#F8FAFC',
-          color: '#475569',
-          border: '#E2E8F0',
+          icon: <DIcon name="bell" />,
+          bg: 'var(--surface-alt)',
+          color: 'var(--ink-muted)',
+          border: 'var(--navy-100)',
         };
     }
   }
@@ -196,11 +197,11 @@ export default function NotificationsPage() {
         if (diffHours < 11) return `منذ ${diffHours} ساعات`;
         if (diffHours < 24) return `منذ ${diffHours} ساعة`;
         if (diffDays === 1) {
-          const time = date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+          const time = date.toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
           return `أمس في ${time}`;
         }
         if (diffDays < 7) return `منذ ${diffDays} أيام`;
-        return date.toLocaleDateString('ar-EG', {
+        return date.toLocaleDateString('ar-EG-u-nu-latn', {
           year: 'numeric',
           month: 'short',
           day: 'numeric',
@@ -458,8 +459,8 @@ export default function NotificationsPage() {
             marginBottom: '1.25rem',
             padding: '0.85rem 1.25rem',
             borderRadius: '12px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -504,18 +505,18 @@ export default function NotificationsPage() {
             gap: '1rem',
             marginBottom: '1.5rem',
             paddingBottom: '1.25rem',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--navy-100)',
           }}
         >
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--dary-navy)', margin: 0 }}>
-                {locale === 'ar' ? '🔔 الإشعارات والتنبيهات' : '🔔 Notifications & Alerts'}
+                {locale === 'ar' ? 'الإشعارات والتنبيهات' : 'Notifications & Alerts'}
               </h2>
               {unreadCount > 0 && (
                 <span
                   style={{
-                    backgroundColor: '#EF4444',
+                    backgroundColor: 'var(--danger)',
                     color: '#FFFFFF',
                     fontSize: '0.75rem',
                     fontWeight: 800,
@@ -546,9 +547,9 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.55rem 1rem',
                   borderRadius: '10px',
-                  backgroundColor: '#EFF6FF',
+                  backgroundColor: 'var(--navy-50)',
                   color: 'var(--dary-blue)',
-                  border: '1px solid #BFDBFE',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.85rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -558,7 +559,7 @@ export default function NotificationsPage() {
                   transition: 'all 0.2s ease',
                 }}
               >
-                {markAllReadMutation.isPending ? '⏳' : '✓'}
+                {markAllReadMutation.isPending ? '' : '✓'}
                 <span>{locale === 'ar' ? 'تحديد الكل كمقروء' : 'Mark All Read'}</span>
               </button>
             )}
@@ -583,7 +584,7 @@ export default function NotificationsPage() {
                   transition: 'all 0.2s ease',
                 }}
               >
-                <span>🗑️</span>
+                <span><DIcon name="trash" /></span>
                 <span>{locale === 'ar' ? 'مسح المقروءة' : 'Clear Read'}</span>
               </button>
             )}
@@ -596,8 +597,8 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.55rem 1rem',
                   borderRadius: '10px',
-                  backgroundColor: '#FEF2F2',
-                  color: '#B91C1C',
+                  backgroundColor: 'var(--danger-bg)',
+                  color: 'var(--danger)',
                   border: '1px solid #FCA5A5',
                   fontSize: '0.85rem',
                   fontWeight: 700,
@@ -608,7 +609,7 @@ export default function NotificationsPage() {
                   transition: 'all 0.2s ease',
                 }}
               >
-                <span>{deletingAll ? '⏳' : '🗑️'}</span>
+                <span>{deletingAll ? '' : ''}</span>
                 <span>{locale === 'ar' ? 'حذف الكل' : 'Delete All'}</span>
               </button>
             )}
@@ -621,9 +622,9 @@ export default function NotificationsPage() {
               style={{
                 padding: '0.55rem 0.95rem',
                 borderRadius: '10px',
-                backgroundColor: '#F8FAFC',
-                color: '#475569',
-                border: '1px solid #CBD5E1',
+                backgroundColor: 'var(--surface-alt)',
+                color: 'var(--ink-muted)',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -638,7 +639,7 @@ export default function NotificationsPage() {
                   animation: isFetching ? 'spin 0.8s linear infinite' : 'none',
                 }}
               >
-                🔄
+                <DIcon name="refresh" />
               </span>
               <span>{locale === 'ar' ? 'تحديث' : 'Refresh'}</span>
             </button>
@@ -674,9 +675,9 @@ export default function NotificationsPage() {
                     padding: '0.5rem 1rem',
                     borderRadius: '10px',
                     border: '1px solid',
-                    borderColor: isActive ? 'var(--dary-navy)' : tab.highlight ? '#FCA5A5' : '#E2E8F0',
-                    backgroundColor: isActive ? 'var(--dary-navy)' : tab.highlight ? '#FEF2F2' : '#FFFFFF',
-                    color: isActive ? '#FFFFFF' : tab.highlight ? '#B91C1C' : '#475569',
+                    borderColor: isActive ? 'var(--dary-navy)' : tab.highlight ? '#FCA5A5' : 'var(--navy-100)',
+                    backgroundColor: isActive ? 'var(--dary-navy)' : tab.highlight ? 'var(--danger-bg)' : '#FFFFFF',
+                    color: isActive ? '#FFFFFF' : tab.highlight ? 'var(--danger)' : 'var(--ink-muted)',
                     fontSize: '0.85rem',
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -696,9 +697,9 @@ export default function NotificationsPage() {
                       backgroundColor: isActive
                         ? 'rgba(255,255,255,0.25)'
                         : tab.highlight
-                        ? '#EF4444'
-                        : '#F1F5F9',
-                      color: isActive ? '#FFFFFF' : tab.highlight ? '#FFFFFF' : '#475569',
+                        ? 'var(--danger)'
+                        : 'var(--surface-alt)',
+                      color: isActive ? '#FFFFFF' : tab.highlight ? '#FFFFFF' : 'var(--ink-muted)',
                     }}
                   >
                     {tab.count}
@@ -718,15 +719,15 @@ export default function NotificationsPage() {
               padding: '0.5rem 0',
             }}
           >
-            <span style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600, marginInlineEnd: '0.25rem' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', fontWeight: 600, marginInlineEnd: '0.25rem' }}>
               {locale === 'ar' ? 'التصنيف:' : 'Category:'}
             </span>
             {[
               { id: 'ALL' as const, labelAr: 'الكل', labelEn: 'All' },
-              { id: 'BOOKING' as const, labelAr: '📅 الحجوزات', labelEn: '📅 Bookings' },
-              { id: 'PROPERTY' as const, labelAr: '🏢 العقارات', labelEn: '🏢 Properties' },
-              { id: 'SUPPORT' as const, labelAr: '🎫 الدعم والشكاوى', labelEn: '🎫 Support' },
-              { id: 'CONTRACT' as const, labelAr: '📝 العقود', labelEn: '📝 Contracts' },
+              { id: 'BOOKING' as const, labelAr: 'الحجوزات', labelEn: 'Bookings' },
+              { id: 'PROPERTY' as const, labelAr: 'العقارات', labelEn: 'Properties' },
+              { id: 'SUPPORT' as const, labelAr: 'الدعم والشكاوى', labelEn: 'Support' },
+              { id: 'CONTRACT' as const, labelAr: 'العقود', labelEn: 'Contracts' },
             ].map((cat) => {
               const isSelected = filterCategory === cat.id;
               return (
@@ -740,9 +741,9 @@ export default function NotificationsPage() {
                   style={{
                     padding: '0.3rem 0.75rem',
                     borderRadius: '20px',
-                    border: `1px solid ${isSelected ? 'var(--dary-blue)' : '#E2E8F0'}`,
-                    backgroundColor: isSelected ? '#EFF6FF' : '#F8FAFC',
-                    color: isSelected ? 'var(--dary-blue)' : '#64748B',
+                    border: `1px solid ${isSelected ? 'var(--dary-blue)' : 'var(--navy-100)'}`,
+                    backgroundColor: isSelected ? 'var(--navy-50)' : 'var(--surface-alt)',
+                    color: isSelected ? 'var(--dary-blue)' : 'var(--ink-muted)',
                     fontSize: '0.775rem',
                     fontWeight: isSelected ? 700 : 500,
                     cursor: 'pointer',
@@ -763,8 +764,8 @@ export default function NotificationsPage() {
               style={{
                 width: '40px',
                 height: '40px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 margin: '0 auto 1.25rem',
                 animation: 'spin 0.8s linear infinite',
@@ -779,7 +780,7 @@ export default function NotificationsPage() {
             <p className="dary-error-title" style={{ fontSize: '1.1rem', fontWeight: 700 }}>
               {locale === 'ar' ? 'تعذر جلب الإشعارات' : 'Failed to load notifications'}
             </p>
-            <p className="dary-error-desc" style={{ fontSize: '0.875rem', color: '#64748B', marginBottom: '1rem' }}>
+            <p className="dary-error-desc" style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', marginBottom: '1rem' }}>
               {error}
             </p>
             <button
@@ -805,13 +806,13 @@ export default function NotificationsPage() {
             style={{
               padding: '4rem 1.5rem',
               textAlign: 'center',
-              backgroundColor: '#F8FAFC',
+              backgroundColor: 'var(--surface-alt)',
               borderRadius: '16px',
-              border: '1px dashed #CBD5E1',
+              border: '1px dashed var(--navy-100)',
             }}
           >
             <div style={{ fontSize: '3rem', marginBottom: '0.75rem' }}>
-              {filterStatus === 'UNREAD' ? '🎉' : '🔔'}
+              {filterStatus === 'UNREAD' ? '' : ''}
             </div>
             <h4
               style={{
@@ -869,8 +870,8 @@ export default function NotificationsPage() {
                       gap: '1.25rem',
                       padding: '1.25rem 1.4rem',
                       borderRadius: '14px',
-                      border: isUnread ? '1px solid #BFDBFE' : '1px solid #E2E8F0',
-                      borderInlineStart: isUnread ? '4px solid #2563EB' : '1px solid #E2E8F0',
+                      border: isUnread ? '1px solid var(--navy-100)' : '1px solid var(--navy-100)',
+                      borderInlineStart: isUnread ? '4px solid var(--navy-900)' : '1px solid var(--navy-100)',
                       backgroundColor: isUnread ? '#F4F8FF' : '#FFFFFF',
                       cursor: isUnread ? 'pointer' : 'default',
                       transition: 'all 0.2s ease',
@@ -946,11 +947,11 @@ export default function NotificationsPage() {
                                 gap: '0.3rem',
                                 padding: '0.15rem 0.5rem',
                                 borderRadius: '9999px',
-                                backgroundColor: '#EFF6FF',
-                                color: '#1D4ED8',
+                                backgroundColor: 'var(--navy-50)',
+                                color: 'var(--navy-700)',
                                 fontSize: '0.7rem',
                                 fontWeight: 800,
-                                border: '1px solid #BFDBFE',
+                                border: '1px solid var(--navy-100)',
                               }}
                             >
                               <span
@@ -958,7 +959,7 @@ export default function NotificationsPage() {
                                   width: '6px',
                                   height: '6px',
                                   borderRadius: '50%',
-                                  backgroundColor: '#2563EB',
+                                  backgroundColor: 'var(--navy-900)',
                                   boxShadow: '0 0 0 2px rgba(37,99,235,0.3)',
                                 }}
                               />
@@ -973,7 +974,7 @@ export default function NotificationsPage() {
                             style={{
                               margin: '0 0 0.55rem',
                               fontSize: '0.875rem',
-                              color: isUnread ? '#1E293B' : '#475569',
+                              color: isUnread ? 'var(--navy-900)' : 'var(--ink-muted)',
                               lineHeight: 1.55,
                               fontWeight: isUnread ? 500 : 400,
                             }}
@@ -988,7 +989,7 @@ export default function NotificationsPage() {
                             <span
                               style={{
                                 fontSize: '0.775rem',
-                                color: '#94A3B8',
+                                color: 'var(--line-strong)',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.3rem',
@@ -1046,7 +1047,7 @@ export default function NotificationsPage() {
                             padding: '0.45rem 0.85rem',
                             borderRadius: '8px',
                             backgroundColor: '#FFFFFF',
-                            border: '1px solid #BFDBFE',
+                            border: '1px solid var(--navy-100)',
                             color: 'var(--dary-blue)',
                             fontSize: '0.775rem',
                             fontWeight: 700,
@@ -1059,7 +1060,7 @@ export default function NotificationsPage() {
                             transition: 'all 0.15s ease',
                           }}
                         >
-                          <span>{isMarking ? '⏳' : '✓'}</span>
+                          <span>{isMarking ? '' : '✓'}</span>
                           <span>{locale === 'ar' ? 'مقروء' : 'Mark Read'}</span>
                         </button>
                       )}
@@ -1076,9 +1077,9 @@ export default function NotificationsPage() {
                           width: '34px',
                           height: '34px',
                           borderRadius: '8px',
-                          backgroundColor: '#F8FAFC',
-                          border: '1px solid #E2E8F0',
-                          color: '#94A3B8',
+                          backgroundColor: 'var(--surface-alt)',
+                          border: '1px solid var(--navy-100)',
+                          color: 'var(--line-strong)',
                           fontSize: '0.85rem',
                           cursor: 'pointer',
                           display: 'flex',
@@ -1087,17 +1088,17 @@ export default function NotificationsPage() {
                           transition: 'all 0.15s ease',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#FEE2E2';
+                          e.currentTarget.style.backgroundColor = 'var(--danger-bg)';
                           e.currentTarget.style.borderColor = '#FECDD3';
-                          e.currentTarget.style.color = '#DC2626';
+                          e.currentTarget.style.color = 'var(--danger)';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = '#F8FAFC';
-                          e.currentTarget.style.borderColor = '#E2E8F0';
-                          e.currentTarget.style.color = '#94A3B8';
+                          e.currentTarget.style.backgroundColor = 'var(--surface-alt)';
+                          e.currentTarget.style.borderColor = 'var(--navy-100)';
+                          e.currentTarget.style.color = 'var(--line-strong)';
                         }}
                       >
-                        {isDeleting ? '⏳' : '🗑️'}
+                        {isDeleting ? '' : ''}
                       </button>
                     </div>
                   </div>
@@ -1107,7 +1108,7 @@ export default function NotificationsPage() {
 
             {/* Pagination Controls */}
             {totalCount > limit && (
-              <div style={{ marginTop: '1.75rem', borderTop: '1px solid #E2E8F0', paddingTop: '1.25rem' }}>
+              <div style={{ marginTop: '1.75rem', borderTop: '1px solid var(--navy-100)', paddingTop: '1.25rem' }}>
                 <Pagination
                   page={page}
                   totalPages={totalPages}
@@ -1156,7 +1157,7 @@ export default function NotificationsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem', textAlign: 'center' }}>
-              🗑️
+              <DIcon name="trash" />
             </div>
             <h3
               style={{
@@ -1172,7 +1173,7 @@ export default function NotificationsPage() {
             <p
               style={{
                 fontSize: '0.875rem',
-                color: '#64748B',
+                color: 'var(--ink-muted)',
                 lineHeight: 1.5,
                 margin: '0 0 1.5rem',
                 textAlign: 'center',
@@ -1189,8 +1190,8 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#F1F5F9',
-                  color: '#475569',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
                   border: 'none',
                   fontWeight: 700,
                   fontSize: '0.875rem',
@@ -1206,7 +1207,7 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 700,
@@ -1257,7 +1258,7 @@ export default function NotificationsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem', textAlign: 'center' }}>
-              🗑️
+              <DIcon name="trash" />
             </div>
             <h3
               style={{
@@ -1273,7 +1274,7 @@ export default function NotificationsPage() {
             <p
               style={{
                 fontSize: '0.875rem',
-                color: '#64748B',
+                color: 'var(--ink-muted)',
                 lineHeight: 1.5,
                 margin: '0 0 1.5rem',
                 textAlign: 'center',
@@ -1290,8 +1291,8 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#F1F5F9',
-                  color: '#475569',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
                   border: 'none',
                   fontWeight: 700,
                   fontSize: '0.875rem',
@@ -1306,7 +1307,7 @@ export default function NotificationsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '10px',
-                  backgroundColor: '#DC2626',
+                  backgroundColor: 'var(--danger)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 700,

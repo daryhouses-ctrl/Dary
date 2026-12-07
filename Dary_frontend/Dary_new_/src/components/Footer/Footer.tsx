@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
-import logo from '../../assets/branding/FINAL-LOGO1.png';
+import logo from '../../assets/branding/dary-logo-gold.png';
 import './Footer.css';
 
 export default function Footer() {

@@ -160,7 +160,7 @@ export default function ResetPasswordPage() {
             <div className="auth-alert-error auth-stagger-item" role="alert">
               <div>{t.auth_reset_invalid_token}</div>
               <div style={{ marginTop: '0.35rem', fontSize: '0.85rem' }}>
-                <Link to="/forgot-password" style={{ color: '#991B1B', fontWeight: 700, textDecoration: 'underline' }}>
+                <Link to="/forgot-password" style={{ color: 'var(--danger)', fontWeight: 700, textDecoration: 'underline' }}>
                   {locale === 'ar' ? 'طلب رابط جديد لاستعادة كلمة المرور' : 'Request a new password reset link'}
                 </Link>
               </div>
@@ -197,7 +197,7 @@ export default function ResetPasswordPage() {
                 >
                   ✓
                 </div>
-                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#065F46' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--success)' }}>
                   {t.auth_reset_success_title}
                 </div>
                 <div style={{ color: '#047857', fontSize: '0.92rem', maxWidth: '440px', lineHeight: 1.6 }}>

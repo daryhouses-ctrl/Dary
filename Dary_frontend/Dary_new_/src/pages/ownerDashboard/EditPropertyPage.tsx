@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -150,8 +151,8 @@ export default function EditPropertyPage() {
         type: 'success',
         text:
           locale === 'ar'
-            ? `✅ تم تحديد الموقع على الخريطة وملء جميع الحقول تلقائياً: ${labelText}`
-            : `✅ Pinned on GPS and auto-filled all fields: ${labelText}`,
+            ? `تم تحديد الموقع على الخريطة وملء جميع الحقول تلقائياً: ${labelText}`
+            : `Pinned on GPS and auto-filled all fields: ${labelText}`,
       });
     } finally {
       setResolvingAddress(false);
@@ -188,8 +189,8 @@ export default function EditPropertyPage() {
           type: 'success',
           text:
             locale === 'ar'
-              ? `✅ تم تحديد العنوان على الـ GPS وملء جميع الخانات تلقائياً: ${resolved.address}`
-              : `✅ Located on GPS & auto-filled all fields: ${resolved.address}`,
+              ? `تم تحديد العنوان على الـ GPS وملء جميع الخانات تلقائياً: ${resolved.address}`
+              : `Located on GPS & auto-filled all fields: ${resolved.address}`,
         });
       } else {
         setAddressResolveMsg({
@@ -400,14 +401,14 @@ export default function EditPropertyPage() {
           style={{
             width: '40px',
             height: '40px',
-            border: '3px solid #E2E8F0',
-            borderTopColor: '#0B2A4A',
+            border: '3px solid var(--navy-100)',
+            borderTopColor: 'var(--navy-900)',
             borderRadius: '50%',
             animation: 'spin 0.8s linear infinite',
             margin: '0 auto 1rem',
           }}
         />
-        <p style={{ color: '#64748B', fontWeight: 600 }}>
+        <p style={{ color: 'var(--ink-muted)', fontWeight: 600 }}>
           {locale === 'ar' ? 'جاري تحميل بيانات العقار...' : 'Loading property data...'}
         </p>
       </div>
@@ -417,10 +418,10 @@ export default function EditPropertyPage() {
   if (fetchError) {
     return (
       <div style={{ padding: '4rem 2rem', textAlign: 'center' }}>
-        <p style={{ color: '#DC2626', fontWeight: 700, marginBottom: '1rem' }}>{fetchError}</p>
+        <p style={{ color: 'var(--danger)', fontWeight: 700, marginBottom: '1rem' }}>{fetchError}</p>
         <Link
           to="/owner-dashboard/properties"
-          style={{ color: '#2F6BFF', textDecoration: 'underline' }}
+          style={{ color: 'var(--navy-900)', textDecoration: 'underline' }}
         >
           {locale === 'ar' ? 'العودة إلى عقاراتي' : 'Back to My Properties'}
         </Link>
@@ -433,14 +434,14 @@ export default function EditPropertyPage() {
     display: 'block',
     fontSize: '0.85rem',
     fontWeight: 700,
-    color: '#0B2A4A',
+    color: 'var(--navy-900)',
     marginBottom: '0.35rem',
   };
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: '0.65rem 0.85rem',
     borderRadius: '10px',
-    border: '1px solid #CBD5E1',
+    border: '1px solid var(--navy-100)',
     fontSize: '0.9rem',
     backgroundColor: '#FFFFFF',
     outline: 'none',
@@ -449,7 +450,7 @@ export default function EditPropertyPage() {
   const sectionCard: React.CSSProperties = {
     backgroundColor: '#FFFFFF',
     borderRadius: '16px',
-    border: '1px solid #E2E8F0',
+    border: '1px solid var(--navy-100)',
     padding: '1.75rem',
     marginBottom: '1.5rem',
     boxShadow: '0 2px 8px rgba(11,42,74,0.05)',
@@ -457,10 +458,10 @@ export default function EditPropertyPage() {
   const sectionTitle: React.CSSProperties = {
     fontSize: '1.1rem',
     fontWeight: 800,
-    color: '#0B2A4A',
+    color: 'var(--navy-900)',
     marginBottom: '1.25rem',
     paddingBottom: '0.75rem',
-    borderBottom: '2px solid #EEF3FF',
+    borderBottom: '2px solid var(--navy-50)',
     display: 'flex',
     alignItems: 'center',
     gap: '0.5rem',
@@ -473,14 +474,14 @@ export default function EditPropertyPage() {
         <div>
           <Link
             to="/owner-dashboard/properties"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#64748B', fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none', marginBottom: '0.5rem' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--ink-muted)', fontSize: '0.875rem', fontWeight: 600, textDecoration: 'none', marginBottom: '0.5rem' }}
           >
             ← {locale === 'ar' ? 'العودة إلى عقاراتي' : 'Back to My Properties'}
           </Link>
-          <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
-            ✏️ {locale === 'ar' ? 'تعديل بيانات العقار' : 'Edit Property'}
+          <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+            {locale === 'ar' ? 'تعديل بيانات العقار' : 'Edit Property'}
           </h1>
-          <p style={{ color: '#64748B', fontSize: '0.875rem', marginTop: '0.35rem' }}>
+          <p style={{ color: 'var(--ink-muted)', fontSize: '0.875rem', marginTop: '0.35rem' }}>
             {locale === 'ar'
               ? 'بعد حفظ التعديلات، سيعود العقار إلى حالة "قيد المراجعة" ريثما تعتمده الإدارة.'
               : 'After saving changes, the property will return to "Pending Review" status until approved by the admin team.'}
@@ -494,17 +495,17 @@ export default function EditPropertyPage() {
           style={{
             padding: '1.1rem 1.25rem',
             borderRadius: '12px',
-            backgroundColor: '#FEF2F2',
+            backgroundColor: 'var(--danger-bg)',
             border: '1px solid #FCA5A5',
-            color: '#991B1B',
+            color: 'var(--danger)',
             marginBottom: '1.5rem',
           }}
         >
           <div style={{ fontWeight: 800, fontSize: '0.95rem', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span>🚫</span>
+            <span><DIcon name="ban" /></span>
             <span>{locale === 'ar' ? 'سبب رفض الإدارة لنشر هذا العقار:' : 'Admin Rejection Feedback:'}</span>
           </div>
-          <p style={{ margin: 0, fontSize: '0.875rem', color: '#B91C1C', lineHeight: 1.6, wordBreak: 'break-word' }}>
+          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--danger)', lineHeight: 1.6, wordBreak: 'break-word' }}>
             {rejectionReason || (locale === 'ar' ? 'تم رفض إدراج هذا العقار سابقاً. يرجى تصحيح الملاحظات والبيانات ثم حفظ التعديلات لإعادة إرساله للمراجعة.' : 'This listing was rejected. Please address the feedback and save changes to re-submit for review.')}
           </p>
         </div>
@@ -516,9 +517,9 @@ export default function EditPropertyPage() {
           style={{
             padding: '1rem 1.25rem',
             borderRadius: '12px',
-            backgroundColor: '#DCFCE7',
+            backgroundColor: 'var(--success-bg)',
             border: '1px solid #86EFAC',
-            color: '#15803D',
+            color: 'var(--success)',
             fontWeight: 700,
             marginBottom: '1.5rem',
             fontSize: '0.95rem',
@@ -534,9 +535,9 @@ export default function EditPropertyPage() {
           style={{
             padding: '0.85rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: '#FEF2F2',
+            backgroundColor: 'var(--danger-bg)',
             border: '1px solid #FECACA',
-            color: '#B91C1C',
+            color: 'var(--danger)',
             fontWeight: 600,
             marginBottom: '1.5rem',
             fontSize: '0.9rem',
@@ -550,7 +551,7 @@ export default function EditPropertyPage() {
         {/* ── Section 1: Basic Info ─────────────────────────────────────────── */}
         <div style={sectionCard}>
           <h2 style={sectionTitle}>
-            <span>🏠</span>
+            <span><DIcon name="home" /></span>
             <span>{locale === 'ar' ? '1. المعلومات الأساسية' : '1. Basic Information'}</span>
           </h2>
 
@@ -623,7 +624,7 @@ export default function EditPropertyPage() {
         {/* ── Section 2: Location ───────────────────────────────────────────── */}
         <div style={sectionCard}>
           <h2 style={sectionTitle}>
-            <span>📍</span>
+            <span><DIcon name="pin" /></span>
             <span>{locale === 'ar' ? '2. الموقع الجغرافي' : '2. Location'}</span>
           </h2>
 
@@ -631,14 +632,14 @@ export default function EditPropertyPage() {
           <div
             style={{
               backgroundColor: '#F0F7FF',
-              border: '1.5px solid #BFDBFE',
+              border: '1.5px solid var(--navy-100)',
               borderRadius: '14px',
               padding: '1rem 1.15rem',
               marginBottom: '1.35rem',
             }}
           >
-            <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#0B2A4A', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
-              <span>🏠</span>
+            <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--navy-900)', marginBottom: '0.35rem', display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <span><DIcon name="home" /></span>
               <span>
                 {locale === 'ar'
                   ? 'لتحديد موقع الشقة بالعنوان: اكتب عنوان الشقة هنا وهنحدد موقعها على الـ GPS ونملأ جميع الخانات تلقائياً:'
@@ -667,14 +668,14 @@ export default function EditPropertyPage() {
                   }}
                   placeholder={
                     locale === 'ar'
-                      ? '🔍 اكتب عنوان الشقة (مثال: شارع الجلاء طنطا، أو حي الجامعة المنصورة، أو الصق رابط Google Maps)...'
-                      : '🔍 Type apartment address, street, city, or paste Google Maps link...'
+                      ? 'اكتب عنوان الشقة (مثال: شارع الجلاء طنطا، أو حي الجامعة المنصورة، أو الصق رابط Google Maps)...'
+                      : 'Type apartment address, street, city, or paste Google Maps link...'
                   }
                   style={{
                     width: '100%',
                     padding: '0.65rem 0.9rem',
                     borderRadius: '10px',
-                    border: '1.5px solid #93C5FD',
+                    border: '1.5px solid var(--navy-100)',
                     fontSize: '0.88rem',
                     backgroundColor: '#FFFFFF',
                     outline: 'none',
@@ -690,7 +691,7 @@ export default function EditPropertyPage() {
                       left: 0,
                       right: 0,
                       backgroundColor: '#FFFFFF',
-                      border: '1px solid #93C5FD',
+                      border: '1px solid var(--navy-100)',
                       borderRadius: '12px',
                       boxShadow: '0 12px 28px rgba(11, 42, 74, 0.16)',
                       zIndex: 9999,
@@ -715,21 +716,21 @@ export default function EditPropertyPage() {
                           display: 'flex',
                           flexDirection: 'column',
                           gap: '2px',
-                          borderBottom: '1px solid #F1F5F9',
+                          borderBottom: '1px solid var(--surface-alt)',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#EFF6FF';
+                          e.currentTarget.style.backgroundColor = 'var(--navy-50)';
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.backgroundColor = 'transparent';
                         }}
                       >
-                        <div style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0B2A4A' }}>
-                          📍 {item.title}
+                        <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--navy-900)' }}>
+                          {item.title}
                         </div>
-                        <div style={{ fontSize: '0.75rem', color: '#475569' }}>
+                        <div style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
                           {item.subtitle}
-                          {item.nearestUniversity ? ` • 🎓 أقرب جامعة: ${item.nearestUniversity} (${item.distanceToUniversityKm} كم)` : ''}
+                          {item.nearestUniversity ? ` • أقرب جامعة: ${item.nearestUniversity} (${item.distanceToUniversityKm} كم)` : ''}
                         </div>
                       </button>
                     ))}
@@ -744,7 +745,7 @@ export default function EditPropertyPage() {
                 style={{
                   padding: '0.65rem 1.1rem',
                   borderRadius: '10px',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontSize: '0.84rem',
@@ -756,7 +757,7 @@ export default function EditPropertyPage() {
                   gap: '6px',
                 }}
               >
-                <span>🎯</span>
+                <span><DIcon name="target" /></span>
                 <span>
                   {resolvingAddress
                     ? locale === 'ar'
@@ -775,8 +776,8 @@ export default function EditPropertyPage() {
                   marginTop: '0.6rem',
                   padding: '0.5rem 0.85rem',
                   borderRadius: '8px',
-                  backgroundColor: addressResolveMsg.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-                  color: addressResolveMsg.type === 'success' ? '#166534' : '#991B1B',
+                  backgroundColor: addressResolveMsg.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+                  color: addressResolveMsg.type === 'success' ? 'var(--success)' : 'var(--danger)',
                   fontSize: '0.82rem',
                   fontWeight: 700,
                 }}
@@ -829,9 +830,9 @@ export default function EditPropertyPage() {
                   style={{
                     padding: '0.35rem 0.75rem',
                     borderRadius: '8px',
-                    backgroundColor: '#EFF6FF',
-                    color: '#1D4ED8',
-                    border: '1px solid #93C5FD',
+                    backgroundColor: 'var(--navy-50)',
+                    color: 'var(--navy-700)',
+                    border: '1px solid var(--navy-100)',
                     fontSize: '0.78rem',
                     fontWeight: 800,
                     cursor: resolvingAddress ? 'not-allowed' : 'pointer',
@@ -840,7 +841,7 @@ export default function EditPropertyPage() {
                     gap: '4px',
                   }}
                 >
-                  <span>🎯</span>
+                  <span><DIcon name="target" /></span>
                   <span>
                     {locale === 'ar'
                       ? 'حدد هذا العنوان على الـ GPS واملأ باقي الخانات تلقائياً'
@@ -951,7 +952,7 @@ export default function EditPropertyPage() {
         {/* ── Section 3: Pricing & Features ────────────────────────────────── */}
         <div style={sectionCard}>
           <h2 style={sectionTitle}>
-            <span>💰</span>
+            <span><DIcon name="money" /></span>
             <span>{locale === 'ar' ? '3. التسعير والمزايا' : '3. Pricing & Features'}</span>
           </h2>
 
@@ -1004,22 +1005,22 @@ export default function EditPropertyPage() {
           </div>
 
           {/* Included Services */}
-          <p style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
+          <p style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.875rem', marginBottom: '0.75rem' }}>
             {locale === 'ar' ? 'الخدمات المشمولة في الإيجار:' : 'Services included in rent:'}
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
             {[
-              { key: 'isFurnished', label: locale === 'ar' ? '🛋️ مفروش' : '🛋️ Furnished', value: isFurnished, setter: setIsFurnished },
-              { key: 'elec', label: locale === 'ar' ? '⚡ الكهرباء' : '⚡ Electricity', value: electricityIncluded, setter: setElectricityIncluded },
-              { key: 'water', label: locale === 'ar' ? '💧 المياه' : '💧 Water', value: waterIncluded, setter: setWaterIncluded },
-              { key: 'inet', label: locale === 'ar' ? '📶 الإنترنت' : '📶 Internet', value: internetIncluded, setter: setInternetIncluded },
+              { key: 'isFurnished', label: locale === 'ar' ? 'مفروش' : 'Furnished', value: isFurnished, setter: setIsFurnished },
+              { key: 'elec', label: locale === 'ar' ? 'الكهرباء' : 'Electricity', value: electricityIncluded, setter: setElectricityIncluded },
+              { key: 'water', label: locale === 'ar' ? 'المياه' : 'Water', value: waterIncluded, setter: setWaterIncluded },
+              { key: 'inet', label: locale === 'ar' ? 'الإنترنت' : 'Internet', value: internetIncluded, setter: setInternetIncluded },
             ].map((item) => (
-              <label key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', color: '#334155' }}>
+              <label key={item.key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', color: 'var(--navy-900)' }}>
                 <input
                   type="checkbox"
                   checked={item.value}
                   onChange={(e) => item.setter(e.target.checked)}
-                  style={{ width: '16px', height: '16px', accentColor: '#0B2A4A' }}
+                  style={{ width: '16px', height: '16px', accentColor: 'var(--navy-900)' }}
                 />
                 {item.label}
               </label>
@@ -1030,7 +1031,7 @@ export default function EditPropertyPage() {
         {/* ── Section 4: Amenities ──────────────────────────────────────────── */}
         <div style={sectionCard}>
           <h2 style={sectionTitle}>
-            <span>✨</span>
+            <span><DIcon name="star" /></span>
             <span>{locale === 'ar' ? '4. المرافق والمميزات' : '4. Amenities & Features'}</span>
           </h2>
 
@@ -1045,9 +1046,9 @@ export default function EditPropertyPage() {
                   style={{
                     padding: '0.45rem 0.9rem',
                     borderRadius: '999px',
-                    border: `1px solid ${selected ? '#0B2A4A' : '#CBD5E1'}`,
-                    backgroundColor: selected ? '#0B2A4A' : '#F8FAFC',
-                    color: selected ? '#FFFFFF' : '#475569',
+                    border: `1px solid ${selected ? 'var(--navy-900)' : 'var(--navy-100)'}`,
+                    backgroundColor: selected ? 'var(--navy-900)' : 'var(--surface-alt)',
+                    color: selected ? '#FFFFFF' : 'var(--ink-muted)',
                     fontWeight: 600,
                     fontSize: '0.82rem',
                     cursor: 'pointer',
@@ -1064,7 +1065,7 @@ export default function EditPropertyPage() {
         {/* ── Section 5: House Rules ────────────────────────────────────────── */}
         <div style={sectionCard}>
           <h2 style={sectionTitle}>
-            <span>📋</span>
+            <span><DIcon name="clipboard" /></span>
             <span>{locale === 'ar' ? '5. قواعد وشروط السكن' : '5. House Rules'}</span>
           </h2>
           <textarea
@@ -1095,9 +1096,9 @@ export default function EditPropertyPage() {
             style={{
               padding: '0.75rem 1.5rem',
               borderRadius: '10px',
-              border: '1px solid #CBD5E1',
+              border: '1px solid var(--navy-100)',
               backgroundColor: '#FFFFFF',
-              color: '#475569',
+              color: 'var(--ink-muted)',
               fontWeight: 700,
               fontSize: '0.95rem',
               textDecoration: 'none',
@@ -1115,7 +1116,7 @@ export default function EditPropertyPage() {
               padding: '0.75rem 2rem',
               borderRadius: '10px',
               border: 'none',
-              backgroundColor: submitting ? '#93C5FD' : '#0B2A4A',
+              backgroundColor: submitting ? 'var(--navy-100)' : 'var(--navy-900)',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: '0.95rem',
@@ -1133,7 +1134,7 @@ export default function EditPropertyPage() {
               </>
             ) : (
               <>
-                <span>💾</span>
+                <span></span>
                 <span>{locale === 'ar' ? 'حفظ التعديلات' : 'Save Changes'}</span>
               </>
             )}

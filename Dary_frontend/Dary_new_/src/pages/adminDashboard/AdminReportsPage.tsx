@@ -1,3 +1,4 @@
+import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
 import { AdminService } from '../../services/adminService';
@@ -192,8 +193,8 @@ export default function AdminReportsPage() {
       {/* Header */}
       <div className="dary-page-header">
         <div>
-          <h1 className="dary-page-title" style={{ color: '#0B2A4A', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>⚠️</span>
+          <h1 className="dary-page-title" style={{ color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span><DIcon name="alert" /></span>
             <span>{locale === 'ar' ? 'البلاغات والشكاوى التنازعية' : 'Reports & Dispute Resolution'}</span>
           </h1>
           <p className="dary-page-subtitle">
@@ -214,8 +215,8 @@ export default function AdminReportsPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: actionMessage.type === 'success' ? '#DCFCE7' : '#FEE2E2',
-            color: actionMessage.type === 'success' ? '#15803D' : '#B91C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#86EFAC' : '#FCA5A5'}`,
           }}
         >
@@ -234,8 +235,8 @@ export default function AdminReportsPage() {
       <div className="dary-metrics-grid" style={{ marginBottom: '1.5rem' }}>
         {statusMetrics.map((item, idx) => (
           <div key={idx} className="dary-metric-card">
-            <div className="dary-metric-icon-wrap" style={{ backgroundColor: '#FEE2E2', color: '#DC2626' }}>
-              🛡️
+            <div className="dary-metric-icon-wrap" style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}>
+              <DIcon name="shield" />
             </div>
             <div>
               <h3 className="dary-metric-number">
@@ -250,10 +251,10 @@ export default function AdminReportsPage() {
       {/* Status & Priority Filters Bar */}
       <div className="dary-card" style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         {/* Status Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderBottom: '1px solid #F1F5F9', paddingBottom: '0.75rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderBottom: '1px solid var(--surface-alt)', paddingBottom: '0.75rem' }}>
           {[
             { id: 'ALL', labelAr: 'كافة البلاغات', labelEn: 'All Reports' },
-            { id: 'PENDING', labelAr: '⏳ قيد الانتظار والمراجعة', labelEn: 'Pending' },
+            { id: 'PENDING', labelAr: 'قيد الانتظار والمراجعة', labelEn: 'Pending' },
             { id: 'RESOLVED', labelAr: '✓ تمت التسوية والحل', labelEn: 'Resolved' },
           ].map((tab) => {
             const isActive = statusFilter === tab.id;
@@ -269,9 +270,9 @@ export default function AdminReportsPage() {
                   padding: '0.45rem 1rem',
                   borderRadius: '8px',
                   border: '1px solid',
-                  borderColor: isActive ? '#0B2A4A' : '#CBD5E1',
-                  backgroundColor: isActive ? '#0B2A4A' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : '#475569',
+                  borderColor: isActive ? 'var(--navy-900)' : 'var(--navy-100)',
+                  backgroundColor: isActive ? 'var(--navy-900)' : '#FFFFFF',
+                  color: isActive ? '#FFFFFF' : 'var(--ink-muted)',
                   fontSize: '0.85rem',
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -287,7 +288,7 @@ export default function AdminReportsPage() {
         {/* Priority & Type Row */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.85rem' }}>
+            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.85rem' }}>
               {locale === 'ar' ? 'الأولوية:' : 'Priority:'}
             </span>
             {['', 'URGENT', 'HIGH', 'MEDIUM', 'LOW'].map((pr) => (
@@ -302,9 +303,9 @@ export default function AdminReportsPage() {
                   padding: '0.35rem 0.75rem',
                   borderRadius: '6px',
                   border: '1px solid',
-                  borderColor: priorityFilter === pr ? '#0B2A4A' : '#E2E8F0',
-                  backgroundColor: priorityFilter === pr ? '#0B2A4A' : '#FFFFFF',
-                  color: priorityFilter === pr ? '#FFFFFF' : '#475569',
+                  borderColor: priorityFilter === pr ? 'var(--navy-900)' : 'var(--navy-100)',
+                  backgroundColor: priorityFilter === pr ? 'var(--navy-900)' : '#FFFFFF',
+                  color: priorityFilter === pr ? '#FFFFFF' : 'var(--ink-muted)',
                   fontSize: '0.78rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -316,7 +317,7 @@ export default function AdminReportsPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontWeight: 700, color: '#0B2A4A', fontSize: '0.85rem' }}>
+            <span style={{ fontWeight: 700, color: 'var(--navy-900)', fontSize: '0.85rem' }}>
               {locale === 'ar' ? 'نوع البلاغ:' : 'Target Type:'}
             </span>
             <select
@@ -328,10 +329,10 @@ export default function AdminReportsPage() {
               style={{
                 padding: '0.35rem 0.75rem',
                 borderRadius: '6px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.82rem',
                 backgroundColor: '#FFFFFF',
-                color: '#0B2A4A',
+                color: 'var(--navy-900)',
                 fontWeight: 600,
                 outline: 'none',
               }}
@@ -349,13 +350,13 @@ export default function AdminReportsPage() {
       {/* Reports Table */}
       <div className="dary-card">
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: '#64748B' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
             <div
               style={{
                 width: '36px',
                 height: '36px',
-                border: '3px solid #E2E8F0',
-                borderTopColor: '#0B2A4A',
+                border: '3px solid var(--navy-100)',
+                borderTopColor: 'var(--navy-900)',
                 borderRadius: '50%',
                 animation: 'spin 0.8s linear infinite',
                 margin: '0 auto 1rem',
@@ -371,9 +372,9 @@ export default function AdminReportsPage() {
             </button>
           </div>
         ) : filteredReports.length === 0 ? (
-          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: '#64748B' }}>
-            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}>🛡️</span>
-            <p style={{ fontWeight: 600, color: '#0B2A4A' }}>
+          <div style={{ padding: '3rem 1rem', textAlign: 'center', color: 'var(--ink-muted)' }}>
+            <span style={{ fontSize: '2.5rem', display: 'block', marginBottom: '0.5rem' }}><DIcon name="shield" /></span>
+            <p style={{ fontWeight: 600, color: 'var(--navy-900)' }}>
               {locale === 'ar' ? 'لا توجد بلاغات تطابق الفلاتر المحددة.' : 'No reports found.'}
             </p>
           </div>
@@ -382,14 +383,14 @@ export default function AdminReportsPage() {
             <div style={{ overflowX: 'auto' }}>
               <table className="dary-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #E2E8F0', textAlign: locale === 'ar' ? 'right' : 'left' }}>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>#</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'النوع' : 'Target'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'تفاصيل البلاغ' : 'Details'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الأولوية' : 'Priority'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'المبلغ' : 'Reporter'}</th>
-                    <th style={{ padding: '0.85rem 1rem', color: '#0B2A4A' }}>{locale === 'ar' ? 'الإجراء' : 'Actions'}</th>
+                  <tr style={{ borderBottom: '2px solid var(--navy-100)', textAlign: locale === 'ar' ? 'right' : 'left' }}>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>#</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'النوع' : 'Target'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'تفاصيل البلاغ' : 'Details'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الأولوية' : 'Priority'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الحالة' : 'Status'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'المبلغ' : 'Reporter'}</th>
+                    <th style={{ padding: '0.85rem 1rem', color: 'var(--navy-900)' }}>{locale === 'ar' ? 'الإجراء' : 'Actions'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -413,8 +414,8 @@ export default function AdminReportsPage() {
                     const rawPriority = (r.priority || 'medium').toUpperCase();
 
                     return (
-                      <tr key={r.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                        <td style={{ padding: '0.85rem 1rem', color: '#64748B', fontSize: '0.85rem' }}>
+                      <tr key={r.id} style={{ borderBottom: '1px solid var(--surface-alt)' }}>
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                           {r.id ? r.id.substring(0, 8) : '—'}
                         </td>
 
@@ -425,8 +426,8 @@ export default function AdminReportsPage() {
                               borderRadius: '4px',
                               fontSize: '0.75rem',
                               fontWeight: 700,
-                              backgroundColor: '#EEF3FF',
-                              color: '#2F6BFF',
+                              backgroundColor: 'var(--navy-50)',
+                              color: 'var(--navy-900)',
                             }}
                           >
                             {r.reportedType ? r.reportedType.toUpperCase() : (r.targetType || 'PROPERTY')}
@@ -434,11 +435,11 @@ export default function AdminReportsPage() {
                         </td>
 
                         <td style={{ padding: '0.85rem 1rem' }}>
-                          <div style={{ fontWeight: 600, color: '#0B2A4A' }}>
+                          <div style={{ fontWeight: 600, color: 'var(--navy-900)' }}>
                             {title}
                           </div>
                           {r.description && (
-                            <div style={{ fontSize: '0.8rem', color: '#64748B', maxWidth: '360px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <div style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', maxWidth: '360px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                               {r.description}
                             </div>
                           )}
@@ -456,17 +457,17 @@ export default function AdminReportsPage() {
                               fontWeight: 700,
                               backgroundColor:
                                 rawPriority === 'URGENT' || rawPriority === 'HIGH'
-                                  ? '#FEE2E2'
+                                  ? 'var(--danger-bg)'
                                   : rawPriority === 'MEDIUM'
-                                  ? '#FEF9C3'
-                                  : '#F1F5F9',
+                                  ? 'var(--warning-bg)'
+                                  : 'var(--surface-alt)',
                               color:
                                 rawPriority === 'URGENT' || rawPriority === 'HIGH'
-                                  ? '#DC2626'
+                                  ? 'var(--danger)'
                                   : rawPriority === 'MEDIUM'
-                                  ? '#CA8A04'
-                                  : '#475569',
-                              border: '1px solid #CBD5E1',
+                                  ? 'var(--warning)'
+                                  : 'var(--ink-muted)',
+                              border: '1px solid var(--navy-100)',
                               cursor: isResolved ? 'not-allowed' : 'pointer',
                             }}
                           >
@@ -484,15 +485,15 @@ export default function AdminReportsPage() {
                               borderRadius: '6px',
                               fontSize: '0.78rem',
                               fontWeight: 700,
-                              backgroundColor: r.status === 'RESOLVED' ? '#DCFCE7' : '#FEF9C3',
-                              color: r.status === 'RESOLVED' ? '#15803D' : '#A16207',
+                              backgroundColor: r.status === 'RESOLVED' ? 'var(--success-bg)' : 'var(--warning-bg)',
+                              color: r.status === 'RESOLVED' ? 'var(--success)' : 'var(--warning)',
                             }}
                           >
                             {r.status || 'PENDING'}
                           </span>
                         </td>
 
-                        <td style={{ padding: '0.85rem 1rem', color: '#475569', fontSize: '0.85rem' }}>
+                        <td style={{ padding: '0.85rem 1rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>
                           {reporter}
                         </td>
 
@@ -504,9 +505,9 @@ export default function AdminReportsPage() {
                               style={{
                                 padding: '0.35rem 0.65rem',
                                 borderRadius: '6px',
-                                backgroundColor: '#F1F5F9',
-                                color: '#0B2A4A',
-                                border: '1px solid #CBD5E1',
+                                backgroundColor: 'var(--surface-alt)',
+                                color: 'var(--navy-900)',
+                                border: '1px solid var(--navy-100)',
                                 fontSize: '0.8rem',
                                 fontWeight: 600,
                                 cursor: 'pointer',
@@ -525,7 +526,7 @@ export default function AdminReportsPage() {
                                 style={{
                                   padding: '0.35rem 0.85rem',
                                   borderRadius: '6px',
-                                  backgroundColor: '#16A34A',
+                                  backgroundColor: 'var(--success)',
                                   color: '#FFFFFF',
                                   border: 'none',
                                   fontSize: '0.8rem',
@@ -536,7 +537,7 @@ export default function AdminReportsPage() {
                                 {locale === 'ar' ? 'حل البلاغ' : 'Resolve'}
                               </button>
                             ) : (
-                              <span style={{ fontSize: '0.8rem', color: '#16A34A', fontWeight: 600, paddingInlineStart: '0.25rem' }}>
+                              <span style={{ fontSize: '0.8rem', color: 'var(--success)', fontWeight: 600, paddingInlineStart: '0.25rem' }}>
                                 ✓ {locale === 'ar' ? 'تم الحل' : 'Resolved'}
                               </span>
                             )}
@@ -593,17 +594,17 @@ export default function AdminReportsPage() {
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
             }}
           >
-            <h3 style={{ color: '#0B2A4A', fontSize: '1.25rem', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h3 style={{ color: 'var(--navy-900)', fontSize: '1.25rem', marginBottom: '0.75rem', fontWeight: 700 }}>
               {locale === 'ar' ? 'تسوية وإغلاق البلاغ' : 'Resolve Report'}
             </h3>
-            <p style={{ color: '#64748B', fontSize: '0.88rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '0.88rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
               {locale === 'ar'
                 ? `أنت على وشك إغلاق البلاغ المتعلق بـ "${resolvingReport.title || resolvingReport.reason || resolvingReport.id}". يمكنك تدوين ملاحظات التسوية أدناه:`
                 : `You are resolving the report "${resolvingReport.title || resolvingReport.reason || resolvingReport.id}". Enter resolution notes below:`}
             </p>
 
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ display: 'block', fontWeight: 600, color: '#0B2A4A', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
+              <label style={{ display: 'block', fontWeight: 600, color: 'var(--navy-900)', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                 {locale === 'ar' ? 'ملاحظات وتفاصيل التسوية' : 'Resolution Notes'}
               </label>
               <textarea
@@ -615,7 +616,7 @@ export default function AdminReportsPage() {
                   width: '100%',
                   padding: '0.75rem',
                   borderRadius: '8px',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--navy-100)',
                   fontSize: '0.9rem',
                   outline: 'none',
                   fontFamily: 'inherit',
@@ -631,8 +632,8 @@ export default function AdminReportsPage() {
                 style={{
                   padding: '0.65rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#F1F5F9',
-                  color: '#475569',
+                  backgroundColor: 'var(--surface-alt)',
+                  color: 'var(--ink-muted)',
                   border: 'none',
                   fontWeight: 600,
                   fontSize: '0.9rem',
@@ -648,7 +649,7 @@ export default function AdminReportsPage() {
                 style={{
                   padding: '0.65rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#16A34A',
+                  backgroundColor: 'var(--success)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
@@ -692,62 +693,62 @@ export default function AdminReportsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-              <h3 style={{ color: '#0B2A4A', fontSize: '1.25rem', margin: 0, fontWeight: 800 }}>
-                ⚠️ {locale === 'ar' ? 'تفاصيل البلاغ الكاملة' : 'Report Details'}
+              <h3 style={{ color: 'var(--navy-900)', fontSize: '1.25rem', margin: 0, fontWeight: 800 }}>
+                {locale === 'ar' ? 'تفاصيل البلاغ الكاملة' : 'Report Details'}
               </h3>
               <button
                 type="button"
                 onClick={() => setDetailsReport(null)}
-                style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#94A3B8' }}
+                style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: 'var(--line-strong)' }}
               >
                 ✕
               </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.9rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-                <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'نوع البلاغ:' : 'Report Type:'}</span>
-                <strong style={{ color: '#0B2A4A', textTransform: 'uppercase' }}>{detailsReport.reportedType}</strong>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: 'var(--surface-alt)', borderRadius: '8px' }}>
+                <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'نوع البلاغ:' : 'Report Type:'}</span>
+                <strong style={{ color: 'var(--navy-900)', textTransform: 'uppercase' }}>{detailsReport.reportedType}</strong>
               </div>
 
               {detailsReport.reportedProperty && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-                  <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'العقار المعني:' : 'Reported Property:'}</span>
-                  <strong style={{ color: '#0B2A4A' }}>{detailsReport.reportedProperty.title}</strong>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: 'var(--surface-alt)', borderRadius: '8px' }}>
+                  <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'العقار المعني:' : 'Reported Property:'}</span>
+                  <strong style={{ color: 'var(--navy-900)' }}>{detailsReport.reportedProperty.title}</strong>
                 </div>
               )}
 
               {detailsReport.reportedUser && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-                  <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'المستخدم المعني:' : 'Reported User:'}</span>
-                  <strong style={{ color: '#0B2A4A' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: 'var(--surface-alt)', borderRadius: '8px' }}>
+                  <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'المستخدم المعني:' : 'Reported User:'}</span>
+                  <strong style={{ color: 'var(--navy-900)' }}>
                     {`${detailsReport.reportedUser.firstName || ''} ${detailsReport.reportedUser.lastName || ''}`.trim() || detailsReport.reportedUser.email}
                   </strong>
                 </div>
               )}
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: '#F8FAFC', borderRadius: '8px' }}>
-                <span style={{ color: '#64748B' }}>{locale === 'ar' ? 'مقدم البلاغ:' : 'Reporter:'}</span>
-                <strong style={{ color: '#0B2A4A' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem', backgroundColor: 'var(--surface-alt)', borderRadius: '8px' }}>
+                <span style={{ color: 'var(--ink-muted)' }}>{locale === 'ar' ? 'مقدم البلاغ:' : 'Reporter:'}</span>
+                <strong style={{ color: 'var(--navy-900)' }}>
                   {detailsReport.reporter?.firstName ? `${detailsReport.reporter.firstName} ${detailsReport.reporter.lastName || ''}`.trim() : detailsReport.reporter?.email || '—'}
                 </strong>
               </div>
 
               <div>
-                <span style={{ display: 'block', color: '#64748B', fontWeight: 600, marginBottom: '0.35rem' }}>
+                <span style={{ display: 'block', color: 'var(--ink-muted)', fontWeight: 600, marginBottom: '0.35rem' }}>
                   {locale === 'ar' ? 'نص الشكوى والتفاصيل:' : 'Complaint Description:'}
                 </span>
-                <div style={{ padding: '0.85rem', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: '8px', color: '#78350F', lineHeight: 1.5 }}>
+                <div style={{ padding: '0.85rem', backgroundColor: 'var(--warning-bg)', border: '1px solid #FDE68A', borderRadius: '8px', color: '#78350F', lineHeight: 1.5 }}>
                   {detailsReport.description || (locale === 'ar' ? 'لا يوجد وصف مرفق' : 'No description provided')}
                 </div>
               </div>
 
               {detailsReport.resolutionNotes && (
                 <div>
-                  <span style={{ display: 'block', color: '#166534', fontWeight: 600, marginBottom: '0.35rem' }}>
+                  <span style={{ display: 'block', color: 'var(--success)', fontWeight: 600, marginBottom: '0.35rem' }}>
                     ✓ {locale === 'ar' ? 'ملاحظات تسوية الإدارة:' : 'Admin Resolution Notes:'}
                   </span>
-                  <div style={{ padding: '0.85rem', backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '8px', color: '#166534', lineHeight: 1.5 }}>
+                  <div style={{ padding: '0.85rem', backgroundColor: 'var(--success-bg)', border: '1px solid #BBF7D0', borderRadius: '8px', color: 'var(--success)', lineHeight: 1.5 }}>
                     {detailsReport.resolutionNotes}
                   </div>
                 </div>
@@ -761,7 +762,7 @@ export default function AdminReportsPage() {
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: '8px',
-                  backgroundColor: '#0B2A4A',
+                  backgroundColor: 'var(--navy-900)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,

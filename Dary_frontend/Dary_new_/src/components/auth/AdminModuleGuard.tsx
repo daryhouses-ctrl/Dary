@@ -42,8 +42,8 @@ export default function AdminModuleGuard({ module, children }: AdminModuleGuardP
             width: '72px',
             height: '72px',
             borderRadius: '50%',
-            backgroundColor: '#FEE2E2',
-            color: '#DC2626',
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -53,10 +53,10 @@ export default function AdminModuleGuard({ module, children }: AdminModuleGuardP
         >
           🔒
         </div>
-        <h2 style={{ color: '#0B2A4A', fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem' }}>
+        <h2 style={{ color: 'var(--navy-900)', fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem' }}>
           {locale === 'ar' ? 'عفواً، لا تملك صلاحية الوصول لهذا القسم' : 'Access Restricted'}
         </h2>
-        <p style={{ color: '#64748B', maxWidth: '480px', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+        <p style={{ color: 'var(--ink-muted)', maxWidth: '480px', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
           {locale === 'ar'
             ? 'تم تقييد حساب الإدارة الخاص بك لمهام محددة بواسطة المدير العام. يمكنك الوصول فقط إلى الأقسام المصرح لك بها.'
             : 'Your administrator account has scoped permissions set by the Super Admin. You can only view authorized sections.'}
@@ -65,7 +65,7 @@ export default function AdminModuleGuard({ module, children }: AdminModuleGuardP
           to={fallbackPath}
           style={{
             padding: '0.75rem 1.75rem',
-            backgroundColor: '#0B2A4A',
+            backgroundColor: 'var(--navy-900)',
             color: '#FFFFFF',
             borderRadius: '8px',
             fontWeight: 700,

@@ -84,8 +84,8 @@ export default function FavoritesPage() {
             marginBottom: '1rem',
             padding: '0.75rem 1.25rem',
             borderRadius: '10px',
-            backgroundColor: actionMessage.type === 'success' ? '#DEF7EC' : '#FDE8E8',
-            color: actionMessage.type === 'success' ? '#03543F' : '#9B1C1C',
+            backgroundColor: actionMessage.type === 'success' ? 'var(--success-bg)' : 'var(--danger-bg)',
+            color: actionMessage.type === 'success' ? 'var(--success)' : 'var(--danger)',
             border: `1px solid ${actionMessage.type === 'success' ? '#31C48D' : '#F98080'}`,
             display: 'flex',
             alignItems: 'center',
@@ -129,7 +129,7 @@ export default function FavoritesPage() {
 
         {loading ? (
           <div style={{ padding: '3rem 0', textAlign: 'center', color: 'var(--dary-muted)' }}>
-            <div style={{ width: '36px', height: '36px', border: '3px solid #E2E8F0', borderTopColor: '#0B2A4A', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
+            <div style={{ width: '36px', height: '36px', border: '3px solid var(--navy-100)', borderTopColor: 'var(--navy-900)', borderRadius: '50%', margin: '0 auto 1rem', animation: 'spin 0.8s linear infinite' }} />
             <p style={{ margin: 0, fontSize: '0.9rem' }}>
               {locale === 'ar' ? 'جاري تحميل المفضلة...' : 'Loading favorites...'}
             </p>
@@ -144,7 +144,7 @@ export default function FavoritesPage() {
           </div>
         ) : favorites.length === 0 ? (
           <div className="dary-empty-state">
-            <div className="dary-empty-icon">❤️</div>
+            <div className="dary-empty-icon"></div>
             <h4 className="dary-empty-title">{locale === 'ar' ? 'قائمة المفضلة فارغة' : 'No Favorites Saved'}</h4>
             <p className="dary-empty-desc">
               {locale === 'ar'
@@ -186,7 +186,7 @@ export default function FavoritesPage() {
                     flexDirection: 'column',
                   }}
                 >
-                  <div style={{ position: 'relative', height: '170px', backgroundColor: '#F1F5F9' }}>
+                  <div style={{ position: 'relative', height: '170px', backgroundColor: 'var(--surface-alt)' }}>
                     <img
                       src={image}
                       alt={title}
@@ -215,7 +215,7 @@ export default function FavoritesPage() {
                         justifyContent: 'center',
                         cursor: 'pointer',
                         boxShadow: '0 2px 6px rgba(0, 0, 0, 0.15)',
-                        color: '#EF4444',
+                        color: 'var(--danger)',
                       }}
                     >
                       ✕

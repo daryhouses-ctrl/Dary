@@ -529,8 +529,9 @@ export async function getPropertiesService(query, t) {
 
     const dbTime = performance.now() - dbStart;
 
+    // Public listing: never expose exact addresses, coordinates or review internals
     const response = {
-      data: result.data,
+      data: Array.isArray(result.data) ? result.data.map(toPublicProperty) : result.data,
       meta: result.meta,
     };
 
@@ -710,6 +711,40 @@ export function getApproximateCoordinates(propertyId, latitude, longitude) {
 }
 
 // Get Single Property
+/**
+ * Shape a property for anonymous / non-owner viewers: approximate coordinates,
+ * district-level address only, and no internal review data or owner contact details.
+ */
+function toPublicProperty(property) {
+  if (!property) return property;
+  const approxCoords = getApproximateCoordinates(
+    property.id,
+    property.latitude,
+    property.longitude,
+  );
+  const safeAddress =
+    [property.district, property.city].filter(Boolean).join(", ") ||
+    property.city ||
+    property.governorate ||
+    null;
+
+  // eslint-disable-next-line no-unused-vars
+  const { rejectionReason, reviewedById, reviewedAt, deletedAt, ...rest } = property;
+  const publicProperty = {
+    ...rest,
+    address: safeAddress,
+    latitude: approxCoords.latitude,
+    longitude: approxCoords.longitude,
+    isApproximateLocation: true,
+  };
+  if (property.owner && typeof property.owner === "object") {
+    // eslint-disable-next-line no-unused-vars
+    const { whatsappPhone, phone, email, ...publicOwner } = property.owner;
+    publicProperty.owner = publicOwner;
+  }
+  return publicProperty;
+}
+
 export async function getPropertyByIdService(id, viewer = null, t) {
   const cacheKey = `properties:id:${id}`;
   let property = getMemoryCache(cacheKey);
@@ -779,26 +814,8 @@ export async function getPropertyByIdService(id, viewer = null, t) {
     };
   }
 
-  // Non-privileged viewers: obfuscate coordinates and detailed street address
-  const approxCoords = getApproximateCoordinates(
-    property.id,
-    property.latitude,
-    property.longitude
-  );
-
-  const safeAddress =
-    [property.district, property.city].filter(Boolean).join(", ") ||
-    property.city ||
-    property.governorate ||
-    null;
-
-  return {
-    ...property,
-    address: safeAddress,
-    latitude: approxCoords.latitude,
-    longitude: approxCoords.longitude,
-    isApproximateLocation: true,
-  };
+  // Non-privileged viewers: obfuscate coordinates, street address and private fields
+  return toPublicProperty(property);
 }
 
 // Get My Properties (Owner)

@@ -1,3 +1,5 @@
+import DIcon from '../../components/common/DIcon';
+import { formatCount } from '../../utils/i18n';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -138,7 +140,7 @@ export default function OwnerExplorePropertiesPage() {
       <div className="dary-welcome-card" style={{ marginBottom: '1.5rem' }}>
         <div>
           <h1 className="dary-welcome-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span>🧭</span>
+            <span><DIcon name="compass" /></span>
             <span>{locale === 'ar' ? 'تصفح وحجز العقارات المتاحة' : 'Browse & Book Available Properties'}</span>
           </h1>
           <p className="dary-welcome-subtitle">
@@ -156,7 +158,7 @@ export default function OwnerExplorePropertiesPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              backgroundColor: '#0B2A4A',
+              backgroundColor: 'var(--navy-900)',
               color: '#FFFFFF',
               textDecoration: 'none',
               padding: '0.65rem 1.25rem',
@@ -164,7 +166,7 @@ export default function OwnerExplorePropertiesPage() {
               fontWeight: 700,
             }}
           >
-            <span>📋</span>
+            <span><DIcon name="clipboard" /></span>
             <span>{locale === 'ar' ? 'عرض حجوزاتي الشخصية' : 'My Personal Bookings'}</span>
           </Link>
         </div>
@@ -175,9 +177,9 @@ export default function OwnerExplorePropertiesPage() {
         style={{
           padding: '0.85rem 1.25rem',
           borderRadius: '12px',
-          backgroundColor: '#EFF6FF',
-          border: '1px solid #BFDBFE',
-          color: '#1E40AF',
+          backgroundColor: 'var(--navy-50)',
+          border: '1px solid var(--navy-100)',
+          color: 'var(--navy-700)',
           fontSize: '0.875rem',
           fontWeight: 600,
           marginBottom: '1.5rem',
@@ -186,7 +188,7 @@ export default function OwnerExplorePropertiesPage() {
           gap: '0.6rem',
         }}
       >
-        <span style={{ fontSize: '1.2rem' }}>💡</span>
+        <span style={{ fontSize: '1.2rem' }}><DIcon name="bulb" /></span>
         <span>
           {locale === 'ar'
             ? 'ملاحظة: يمكنك تقديم طلب حجز على أي عقار لا تملكه. فور تأكيد الحجز ستتمكن من توقيع العقد الإلكتروني ومتابعة الإقامة عبر تبويب "حجوزاتي الشخصية".'
@@ -199,8 +201,8 @@ export default function OwnerExplorePropertiesPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.85rem', alignItems: 'center' }}>
           {/* Keyword Search */}
           <div style={{ position: 'relative' }}>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.3rem' }}>
-              🔍 {locale === 'ar' ? 'بحث باسم السكن أو الجامعة:' : 'Search name or university:'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.3rem' }}>
+              {locale === 'ar' ? 'بحث باسم السكن أو الجامعة:' : 'Search name or university:'}
             </label>
             <input
               type="text"
@@ -211,7 +213,7 @@ export default function OwnerExplorePropertiesPage() {
                 width: '100%',
                 padding: '0.65rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 outline: 'none',
               }}
@@ -220,8 +222,8 @@ export default function OwnerExplorePropertiesPage() {
 
           {/* City / Location */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.3rem' }}>
-              📍 {locale === 'ar' ? 'المدينة / المحافظة:' : 'Location:'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.3rem' }}>
+              {locale === 'ar' ? 'المدينة / المحافظة:' : 'Location:'}
             </label>
             <select
               value={city}
@@ -230,7 +232,7 @@ export default function OwnerExplorePropertiesPage() {
                 width: '100%',
                 padding: '0.65rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 outline: 'none',
                 backgroundColor: '#FFFFFF',
@@ -246,8 +248,8 @@ export default function OwnerExplorePropertiesPage() {
 
           {/* Housing Type */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.3rem' }}>
-              🏠 {locale === 'ar' ? 'نوع السكن:' : 'Housing Type:'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.3rem' }}>
+              {locale === 'ar' ? 'نوع السكن:' : 'Housing Type:'}
             </label>
             <select
               value={propertyType}
@@ -256,7 +258,7 @@ export default function OwnerExplorePropertiesPage() {
                 width: '100%',
                 padding: '0.65rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 outline: 'none',
                 backgroundColor: '#FFFFFF',
@@ -272,8 +274,8 @@ export default function OwnerExplorePropertiesPage() {
 
           {/* Price Range */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.3rem' }}>
-              💵 {locale === 'ar' ? 'نطاق السعر:' : 'Price Range:'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.3rem' }}>
+              {locale === 'ar' ? 'نطاق السعر:' : 'Price Range:'}
             </label>
             <select
               value={priceRange}
@@ -282,7 +284,7 @@ export default function OwnerExplorePropertiesPage() {
                 width: '100%',
                 padding: '0.65rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 outline: 'none',
                 backgroundColor: '#FFFFFF',
@@ -298,8 +300,8 @@ export default function OwnerExplorePropertiesPage() {
 
           {/* Sort By */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0B2A4A', marginBottom: '0.3rem' }}>
-              🔃 {locale === 'ar' ? 'ترتيب النتائج:' : 'Sort By:'}
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--navy-900)', marginBottom: '0.3rem' }}>
+              {locale === 'ar' ? 'ترتيب النتائج:' : 'Sort By:'}
             </label>
             <select
               value={sortBy}
@@ -308,7 +310,7 @@ export default function OwnerExplorePropertiesPage() {
                 width: '100%',
                 padding: '0.65rem 0.85rem',
                 borderRadius: '8px',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--navy-100)',
                 fontSize: '0.875rem',
                 outline: 'none',
                 backgroundColor: '#FFFFFF',
@@ -322,14 +324,14 @@ export default function OwnerExplorePropertiesPage() {
         </div>
 
         {hasActiveFilters && (
-          <div style={{ marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid var(--navy-100)', display: 'flex', justifyContent: 'flex-end' }}>
             <button
               type="button"
               onClick={handleResetFilters}
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#DC2626',
+                color: 'var(--danger)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -347,10 +349,10 @@ export default function OwnerExplorePropertiesPage() {
 
       {/* 3. Results Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B2A4A', margin: 0 }}>
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
           {locale === 'ar' ? 'العقارات السكنية المتاحة' : 'Available Housing Units'}{' '}
           {!loading && !error && (
-            <span style={{ fontSize: '0.9rem', color: '#2F6BFF', fontWeight: 800 }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--navy-900)', fontWeight: 800 }}>
               (<AnimatedCounter value={sortedProperties.length} /> {locale === 'ar' ? 'عقار' : 'properties'})
             </span>
           )}
@@ -362,9 +364,9 @@ export default function OwnerExplorePropertiesPage() {
           style={{
             padding: '0.45rem 0.95rem',
             borderRadius: '8px',
-            border: '1px solid #CBD5E1',
+            border: '1px solid var(--navy-100)',
             backgroundColor: '#FFFFFF',
-            color: '#0B2A4A',
+            color: 'var(--navy-900)',
             fontSize: '0.825rem',
             fontWeight: 700,
             cursor: 'pointer',
@@ -373,20 +375,20 @@ export default function OwnerExplorePropertiesPage() {
             gap: '0.35rem',
           }}
         >
-          <span>🔄</span>
+          <span><DIcon name="refresh" /></span>
           <span>{locale === 'ar' ? 'تحديث القائمة' : 'Refresh'}</span>
         </button>
       </div>
 
       {/* 4. Properties Grid / Loading / Error / Empty States */}
       {loading ? (
-        <div style={{ padding: '3.5rem 0', textAlign: 'center', color: '#64748B' }}>
+        <div style={{ padding: '3.5rem 0', textAlign: 'center', color: 'var(--ink-muted)' }}>
           <div
             style={{
               width: '36px',
               height: '36px',
-              border: '3px solid #E2E8F0',
-              borderTopColor: '#0B2A4A',
+              border: '3px solid var(--navy-100)',
+              borderTopColor: 'var(--navy-900)',
               borderRadius: '50%',
               margin: '0 auto 1rem',
               animation: 'spin 0.8s linear infinite',
@@ -409,16 +411,16 @@ export default function OwnerExplorePropertiesPage() {
           style={{
             padding: '3.5rem 1.5rem',
             textAlign: 'center',
-            backgroundColor: '#F8FAFC',
+            backgroundColor: 'var(--surface-alt)',
             borderRadius: '16px',
-            border: '1px dashed #CBD5E1',
+            border: '1px dashed var(--navy-100)',
           }}
         >
-          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>🏠</div>
-          <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0B2A4A', margin: '0 0 0.5rem' }}>
+          <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}><DIcon name="home" /></div>
+          <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--navy-900)', margin: '0 0 0.5rem' }}>
             {locale === 'ar' ? 'لم يتم العثور على عقارات مطابقة' : 'No Matching Properties Found'}
           </h4>
-          <p style={{ fontSize: '0.875rem', color: '#64748B', maxWidth: '460px', margin: '0 auto 1.25rem' }}>
+          <p style={{ fontSize: '0.875rem', color: 'var(--ink-muted)', maxWidth: '460px', margin: '0 auto 1.25rem' }}>
             {locale === 'ar'
               ? 'جرّب البحث بكلمات مختلفة أو تغيير معايير المدينة ونطاق السعر.'
               : 'Try adjusting your search criteria or resetting filters.'}
@@ -466,7 +468,7 @@ export default function OwnerExplorePropertiesPage() {
               <div
                 key={property.id}
                 style={{
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--navy-100)',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   backgroundColor: '#FFFFFF',
@@ -477,7 +479,7 @@ export default function OwnerExplorePropertiesPage() {
                 }}
               >
                 {/* Media */}
-                <div style={{ position: 'relative', height: '180px', backgroundColor: '#F1F5F9' }}>
+                <div style={{ position: 'relative', height: '180px', backgroundColor: 'var(--surface-alt)' }}>
                   <img
                     src={image}
                     alt={displayTitle}
@@ -537,40 +539,40 @@ export default function OwnerExplorePropertiesPage() {
 
                 {/* Content */}
                 <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                  <h4 style={{ margin: '0 0 0.35rem', fontSize: '1.05rem', fontWeight: 800, color: '#0B2A4A', lineHeight: 1.4 }}>
+                  <h4 style={{ margin: '0 0 0.35rem', fontSize: '1.05rem', fontWeight: 800, color: 'var(--navy-900)', lineHeight: 1.4 }}>
                     {displayTitle}
                   </h4>
 
-                  <p style={{ margin: '0 0 0.75rem', fontSize: '0.825rem', color: '#64748B', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                    <span>📍</span>
+                  <p style={{ margin: '0 0 0.75rem', fontSize: '0.825rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                    <span><DIcon name="pin" /></span>
                     <span>{displayLocation}</span>
                   </p>
 
-                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1rem', fontSize: '0.78rem', color: '#475569' }}>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1rem', fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
                     {property.bedrooms && (
-                      <span style={{ backgroundColor: '#F8FAFC', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                        🛏️ {property.bedrooms} {locale === 'ar' ? 'غرف' : 'Bedrooms'}
+                      <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid var(--navy-100)' }}>
+                        {formatCount(property.bedrooms, 'room', locale)}
                       </span>
                     )}
                     {property.bathrooms && (
-                      <span style={{ backgroundColor: '#F8FAFC', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
-                        🚿 {property.bathrooms} {locale === 'ar' ? 'حمام' : 'Baths'}
+                      <span style={{ backgroundColor: 'var(--surface-alt)', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid var(--navy-100)' }}>
+                        {property.bathrooms} {locale === 'ar' ? 'حمام' : 'Baths'}
                       </span>
                     )}
                     {property.nearestUniversity && (
-                      <span style={{ backgroundColor: '#EFF6FF', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid #DBEAFE', color: '#1E40AF' }}>
-                        🎓 {property.nearestUniversity}
+                      <span style={{ backgroundColor: 'var(--navy-50)', padding: '0.2rem 0.55rem', borderRadius: '6px', border: '1px solid var(--navy-50)', color: 'var(--navy-700)' }}>
+                        {property.nearestUniversity}
                       </span>
                     )}
                   </div>
 
                   {/* Footer & Action */}
-                  <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.85rem', borderTop: '1px solid #F1F5F9' }}>
+                  <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.85rem', borderTop: '1px solid var(--surface-alt)' }}>
                     <div>
-                      <span style={{ fontWeight: 900, color: '#2F6BFF', fontSize: '1.2rem' }}>
+                      <span style={{ fontWeight: 900, color: 'var(--navy-900)', fontSize: '1.2rem' }}>
                         {Number(property.price || 0).toLocaleString()}
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: '#64748B', marginInlineStart: '0.25rem' }}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginInlineStart: '0.25rem' }}>
                         {property.currency} / {locale === 'ar' ? 'شهرياً' : 'mo'}
                       </span>
                     </div>
@@ -581,7 +583,7 @@ export default function OwnerExplorePropertiesPage() {
                       style={{
                         padding: '0.55rem 1rem',
                         borderRadius: '8px',
-                        backgroundColor: '#0B2A4A',
+                        backgroundColor: 'var(--navy-900)',
                         color: '#FFFFFF',
                         fontWeight: 700,
                         fontSize: '0.85rem',

@@ -51,9 +51,9 @@ export default function Pagination({
             justifyContent: 'space-between',
             alignItems: 'center',
             padding: '1rem 1.25rem',
-            borderTop: '1px solid #E2E8F0',
+            borderTop: '1px solid var(--navy-100)',
             fontSize: '0.85rem',
-            color: '#64748B',
+            color: 'var(--ink-muted)',
             ...style,
           }}
         >
@@ -127,7 +127,7 @@ export default function Pagination({
         justifyContent: 'space-between',
         gap: '1rem',
         padding: '1rem 1.25rem',
-        borderTop: '1px solid #E2E8F0',
+        borderTop: '1px solid var(--navy-100)',
         backgroundColor: '#FFFFFF',
         borderRadius: '0 0 12px 12px',
         ...style,
@@ -141,7 +141,7 @@ export default function Pagination({
           gap: '1rem',
           flexWrap: 'wrap',
           fontSize: '0.85rem',
-          color: '#64748B',
+          color: 'var(--ink-muted)',
         }}
       >
         {totalCount !== undefined && totalCount > 0 ? (
@@ -160,7 +160,7 @@ export default function Pagination({
 
         {onLimitChange && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--line-strong)' }}>
               {locale === 'ar' ? 'لكل صفحة:' : 'Per page:'}
             </span>
             <select
@@ -170,9 +170,9 @@ export default function Pagination({
               style={{
                 padding: '0.25rem 0.6rem',
                 borderRadius: '6px',
-                border: '1px solid #CBD5E1',
-                backgroundColor: '#F8FAFC',
-                color: '#0B2A4A',
+                border: '1px solid var(--navy-100)',
+                backgroundColor: 'var(--surface-alt)',
+                color: 'var(--navy-900)',
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: loading ? 'not-allowed' : 'pointer',
@@ -211,9 +211,9 @@ export default function Pagination({
             padding: '0.4rem 0.85rem',
             borderRadius: '8px',
             border: '1px solid',
-            borderColor: !canGoPrev || loading ? '#E2E8F0' : '#CBD5E1',
-            backgroundColor: !canGoPrev || loading ? '#F8FAFC' : '#FFFFFF',
-            color: !canGoPrev || loading ? '#94A3B8' : '#0B2A4A',
+            borderColor: !canGoPrev || loading ? 'var(--navy-100)' : 'var(--navy-100)',
+            backgroundColor: !canGoPrev || loading ? 'var(--surface-alt)' : '#FFFFFF',
+            color: !canGoPrev || loading ? 'var(--line-strong)' : 'var(--navy-900)',
             fontSize: '0.82rem',
             fontWeight: 700,
             cursor: !canGoPrev || loading ? 'not-allowed' : 'pointer',
@@ -233,7 +233,7 @@ export default function Pagination({
                   key={`ellipsis-${idx}`}
                   style={{
                     padding: '0.3rem 0.5rem',
-                    color: '#94A3B8',
+                    color: 'var(--line-strong)',
                     fontSize: '0.85rem',
                     fontWeight: 700,
                   }}
@@ -261,9 +261,9 @@ export default function Pagination({
                   justifyContent: 'center',
                   borderRadius: '8px',
                   border: '1px solid',
-                  borderColor: isActive ? '#0B2A4A' : '#E2E8F0',
-                  backgroundColor: isActive ? '#0B2A4A' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : '#334155',
+                  borderColor: isActive ? 'var(--navy-900)' : 'var(--navy-100)',
+                  backgroundColor: isActive ? 'var(--navy-900)' : '#FFFFFF',
+                  color: isActive ? '#FFFFFF' : 'var(--navy-900)',
                   fontSize: '0.85rem',
                   fontWeight: isActive ? 800 : 600,
                   cursor: loading ? 'not-allowed' : 'pointer',
@@ -289,9 +289,9 @@ export default function Pagination({
             padding: '0.4rem 0.85rem',
             borderRadius: '8px',
             border: '1px solid',
-            borderColor: !canGoNext || loading ? '#E2E8F0' : '#CBD5E1',
-            backgroundColor: !canGoNext || loading ? '#F8FAFC' : '#FFFFFF',
-            color: !canGoNext || loading ? '#94A3B8' : '#0B2A4A',
+            borderColor: !canGoNext || loading ? 'var(--navy-100)' : 'var(--navy-100)',
+            backgroundColor: !canGoNext || loading ? 'var(--surface-alt)' : '#FFFFFF',
+            color: !canGoNext || loading ? 'var(--line-strong)' : 'var(--navy-900)',
             fontSize: '0.82rem',
             fontWeight: 700,
             cursor: !canGoNext || loading ? 'not-allowed' : 'pointer',
