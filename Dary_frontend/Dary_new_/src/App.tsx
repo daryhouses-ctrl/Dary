@@ -19,6 +19,7 @@ import PropertiesPage from './pages/PropertiesPage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ScrollToTop from './components/common/ScrollToTop';
 
 // Heavy pages are loaded on demand so the public site does not ship every dashboard upfront
 const DashboardOverviewPage = lazy(() => import('./pages/dashboard/DashboardOverviewPage'));
@@ -90,6 +91,7 @@ export default function App() {
       <LocaleContext.Provider value={{ locale, setLocale, t, direction }}>
         <AuthProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
           <Routes>
             {/* Standalone full-viewport Authentication routes */}
