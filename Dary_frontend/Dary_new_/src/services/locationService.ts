@@ -1250,12 +1250,25 @@ export function matchKnownEgyptLocation(item?: {
   const specificEntries = EGYPT_LOCATION_COORDS.filter((e) => !e.isGenericFallback);
   const genericEntries = EGYPT_LOCATION_COORDS.filter((e) => e.isGenericFallback);
 
+  // When the owner stated a city/governorate, a district-name keyword that belongs to another
+  // city must not win. e.g. "حي الجامعة" is a Mansoura district, but also exists in Assiut.
+  const statedPlace = normalizeArabicForSearch(`${item.city || ''} ${item.governorate || ''}`).trim();
+  const conflictsWithStatedPlace = (entry: KnownEgyptLocation): boolean => {
+    if (!statedPlace) return false;
+    const entryPlaces = [entry.cityAr, entry.governorateAr]
+      .map((v) => normalizeArabicForSearch(v || '').replace(/^محافظه\s+/, '').trim())
+      .filter((v) => v.length >= 3);
+    if (!entryPlaces.length) return false;
+    return !entryPlaces.some((place) => statedPlace.includes(place) || place.includes(statedPlace));
+  };
+
   // Pass 1: Check specific cities/streets/universities in Title + Address, then District + City, then University + Governorate
   // This ensures that if the title says "سكن طلابي ف طنطا" while governorate/university had leftover "الجيزه / القاهره",
   // the specific match "طنطا" wins over generic "القاهرة / الجيزة"!
   for (const tierText of [normTitleAndAddr, normDistrictAndCity, normUnivAndGov]) {
     if (!tierText) continue;
     for (const entry of specificEntries) {
+      if (conflictsWithStatedPlace(entry)) continue;
       if (entry.keywords.some((kw) => tierText.includes(normalizeArabicForSearch(kw)))) {
         return entry;
       }
@@ -1266,6 +1279,7 @@ export function matchKnownEgyptLocation(item?: {
   for (const tierText of [normDistrictAndCity, normTitleAndAddr, normUnivAndGov]) {
     if (!tierText) continue;
     for (const entry of genericEntries) {
+      if (conflictsWithStatedPlace(entry)) continue;
       if (entry.keywords.some((kw) => tierText.includes(normalizeArabicForSearch(kw)))) {
         return entry;
       }

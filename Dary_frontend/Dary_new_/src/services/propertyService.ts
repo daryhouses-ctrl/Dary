@@ -698,7 +698,14 @@ export function matchesPropertyFilters(prop: Property, filters: PropertyFilterPa
     );
     // Strip generic word "جامعه" to compare core university name accurately
     const coreFilter = normUnivFilter.replace(/^جامعه\s+/, '').trim();
-    if (!propUnivBlob.includes(normUnivFilter) && (!coreFilter || !propUnivBlob.includes(coreFilter))) {
+    const propUniv = normalizeArabicForSearch(prop.nearestUniversity || '');
+    if (propUniv) {
+      // The listing names its university: compare against that alone, otherwise
+      // "جامعة القاهرة" would also match any listing whose city is القاهرة (e.g. near Ain Shams).
+      if (!propUniv.includes(normUnivFilter) && !normUnivFilter.includes(propUniv) && (!coreFilter || !propUniv.includes(coreFilter))) {
+        return false;
+      }
+    } else if (!propUnivBlob.includes(normUnivFilter) && (!coreFilter || !propUnivBlob.includes(coreFilter))) {
       return false;
     }
   }
