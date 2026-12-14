@@ -247,13 +247,19 @@
 
 .dary-mobile-menu-btn {
   display: none;
-  background: none;
-  border: none;
-  font-size: 1.3rem;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--navy-100);
+  border-radius: 10px;
   color: var(--navy-900);
   cursor: pointer;
-  padding: var(--space-1);
 }
+.dary-mobile-menu-btn:hover { background: var(--navy-50); }
 
 .dary-header-greeting {
   min-width: 0;
@@ -773,7 +779,7 @@
   }
 
   .dary-mobile-menu-btn {
-    display: block;
+    display: inline-flex;
   }
 
   .dary-backdrop.mobile-open {

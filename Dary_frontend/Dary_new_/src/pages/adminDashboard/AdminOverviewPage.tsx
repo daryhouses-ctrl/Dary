@@ -22,6 +22,7 @@ export default function AdminOverviewPage() {
   const basePath = location.pathname.startsWith('/admin-preview') ? '/admin-preview' : '/admin';
 
   const firstName =
+    user?.firstName ||
     user?.name?.split(' ')[0] ||
     user?.email?.split('@')[0] ||
     (locale === 'ar' ? 'المدير' : 'Admin');

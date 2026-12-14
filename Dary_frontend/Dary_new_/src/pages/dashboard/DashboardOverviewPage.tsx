@@ -46,6 +46,7 @@ export default function DashboardOverviewPage() {
   const [unreadNotifications, setUnreadNotifications] = useState<number>(outletCtx.unreadCount ?? 0);
 
   const firstName =
+    user?.firstName ||
     user?.name?.split(' ')[0] ||
     user?.email?.split('@')[0] ||
     (locale === 'ar' ? 'طالبنا العزيز' : 'Student');
