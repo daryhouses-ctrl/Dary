@@ -1,4 +1,5 @@
 import DIcon from '../../components/common/DIcon';
+import RoommateFit from './RoommateFit';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
@@ -551,6 +552,9 @@ export default function BookingDetailsModal({
                   )}
                 </div>
               </div>
+
+              {/* 3b. Roommate fit (admin only) */}
+              {role === 'admin' && <RoommateFit bookingId={bookingId} />}
 
               {/* 4. Admin Supervision & Contract Info */}
               <div

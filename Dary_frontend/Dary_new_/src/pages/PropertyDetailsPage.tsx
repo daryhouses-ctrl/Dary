@@ -11,6 +11,8 @@ import type { ReviewItem } from '../services/reviewService';
 import { useAuth } from '../context/AuthContext';
 import { BookingService } from '../services/bookingService';
 import { track } from '../services/tracker';
+import { CompatibilityService, compatibilityBand } from '../services/compatibilityService';
+import type { PropertyCompatibility } from '../services/compatibilityService';
 import type { Property } from '../types/property';
 import InteractiveMap from '../components/common/InteractiveMap';
 import './PropertyDetailsPage.css';
@@ -534,6 +536,43 @@ export default function PropertyDetailsPage() {
   // Gallery state
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  // Roommate compatibility per room (signed-in students only; numbers only, never who lives there)
+  const [compat, setCompat] = useState<PropertyCompatibility | null>(null);
+  const isStudentViewer = isAuthenticated && !isOwner && !isAdmin;
+  useEffect(() => {
+    if (!id || !isStudentViewer) {
+      setCompat(null);
+      return;
+    }
+    let alive = true;
+    CompatibilityService.forProperty(id)
+      .then((c) => alive && setCompat(c))
+      .catch(() => alive && setCompat(null));
+    return () => {
+      alive = false;
+    };
+  }, [id, isStudentViewer]);
+
+  const renderRoomCompat = (roomId: string) => {
+    const r = compat?.available ? compat.rooms.find((x) => String(x.roomId) === String(roomId)) : null;
+    if (!r) return null;
+    const band = compatibilityBand(r.score, r.dealbreaker);
+    if (!band) return null;
+    const label = r.dealbreaker
+      ? locale === 'ar'
+        ? 'عادات مختلفة جوهريًا عن زملاء الغرفة'
+        : 'Habits clash with your roommates'
+      : locale === 'ar'
+      ? `توافق ${r.score}% مع زملاء الغرفة`
+      : `${r.score}% fit with roommates`;
+    return (
+      <div className={`pd-compat pd-compat--${band}`} title={locale === 'ar' ? 'محسوبة من إجابات أسلوب الحياة' : 'Based on lifestyle answers'}>
+        <span className="pd-compat-dot" aria-hidden="true" />
+        {label}
+      </div>
+    );
+  };
+
   // Opening the full gallery is a strong interest signal
   const trackedGalleryRef = useRef<string | null>(null);
   useEffect(() => {
@@ -1961,6 +2000,15 @@ export default function PropertyDetailsPage() {
                   </h3>
                 </div>
 
+                {compat && !compat.available && compat.reason === 'no_answers' && (
+                  <p className="pd-compat-hint">
+                    {locale === 'ar' ? 'أجب عن أسئلة أسلوب الحياة لنخبرك بمدى توافقك مع زملاء كل غرفة. ' : 'Answer the lifestyle questions to see how well you would fit with each room. '}
+                    <Link to={`/preferences?next=${encodeURIComponent(`/properties/${id}`)}`}>
+                      {locale === 'ar' ? 'ابدأ — دقيقتان' : 'Start — 2 minutes'}
+                    </Link>
+                  </p>
+                )}
+
                 <div className="property-pricing-breakdown-grid">
                   {property.rooms_.map((room: any, idx: number) => {
                     const roomName =
@@ -2081,6 +2129,8 @@ export default function PropertyDetailsPage() {
                           <div style={{ color: 'var(--dary-navy)', fontWeight: 900, fontSize: '1.15rem', marginBottom: '0.55rem' }}>
                             {Number(room.pricePerBed || 0).toLocaleString('en-US')} {locale === 'ar' ? 'ج.م' : 'EGP'} <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-text-muted)' }}>/ {locale === 'ar' ? 'للسرير شهريًا' : 'bed / month'}</span>
                           </div>
+
+                          {renderRoomCompat(String(room.id))}
 
                           {(occ.badgeType === 'occupied' || occ.badgeType === 'partial') && (occ.endFormatted || occ.occupiedUntil) && (
                             <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', fontWeight: 600, marginBottom: '0.85rem' }}>
