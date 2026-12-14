@@ -10,6 +10,7 @@ import type {
   SavedSearchItem,
 } from '../../services/tenantService';
 import AnimatedCounter from '../../components/common/AnimatedCounter';
+import PreferencesPrompt from '../../components/PreferencesPrompt/PreferencesPrompt';
 import {
   useTenantRentals,
   useTenantFavorites,
@@ -132,6 +133,11 @@ export default function DashboardOverviewPage() {
             <span>{locale === 'ar' ? 'إيجاراتي' : 'My Rentals'}</span>
           </Link>
         </div>
+      </div>
+
+      {/* Housing & lifestyle questionnaire */}
+      <div style={{ marginBottom: 'var(--space-6)' }}>
+        <PreferencesPrompt variant="dashboard" />
       </div>
 
       {/* 2. Live Metrics Grid */}

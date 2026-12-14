@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
+import { track } from '../../services/tracker';
+import PreferencesPrompt from '../PreferencesPrompt/PreferencesPrompt';
 import './BrowseByUniversity.css';
 
 // Values must match the university filter options on the properties page.
@@ -39,7 +41,11 @@ export default function BrowseByUniversity() {
         <ul className="uni-grid">
           {UNIVERSITIES.map((u) => (
             <li key={u.value}>
-              <Link to={`/properties?university=${encodeURIComponent(u.value)}`} className="uni-tile">
+              <Link
+                to={`/properties?university=${encodeURIComponent(u.value)}`}
+                className="uni-tile"
+                onClick={() => track('search', { source: 'home_university', metadata: { university: u.value } })}
+              >
                 <span className="uni-tile-text">
                   <span className="uni-tile-name">{ar ? u.ar : u.en}</span>
                   <span className="uni-tile-city">{ar ? u.cityAr : u.cityEn}</span>
@@ -51,6 +57,8 @@ export default function BrowseByUniversity() {
             </li>
           ))}
         </ul>
+
+        <PreferencesPrompt variant="home" />
       </div>
     </section>
   );

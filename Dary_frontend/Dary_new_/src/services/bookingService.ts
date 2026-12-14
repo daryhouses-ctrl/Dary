@@ -1,4 +1,5 @@
 import { ApiClient } from './apiClient';
+import { track } from './tracker';
 
 export interface BookingPayload {
   propertyId: string;
@@ -131,6 +132,11 @@ export class BookingService {
    */
   static async createBooking(payload: BookingPayload): Promise<any> {
     const res = await this.requestWithFallback<any>('post', '', payload);
+    track('booking_request', {
+      propertyId: payload.propertyId,
+      source: 'details',
+      metadata: { roomId: payload.roomId, beds: payload.bedsRequested ?? 1, months: payload.monthsCount ?? null },
+    });
     return res?.data || res;
   }
 

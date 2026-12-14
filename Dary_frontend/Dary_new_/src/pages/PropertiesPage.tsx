@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLocale } from '../utils/LocaleContext';
+import { track } from '../services/tracker';
 import { useAuth } from '../context/AuthContext';
 import { propertyService, matchesPropertyFilters, type PropertyFilterParams, type PropertyFilterFacets } from '../services/propertyService';
 import { fetchGlobalActiveBookings } from '../services/occupancyService';
@@ -693,6 +694,22 @@ export default function PropertiesPage() {
     return list;
   }, [properties, sortBy, userCoords, geocodeTick]);
 
+  // Suggestions analytics: record what the student searched for, once the filters settle.
+  const searchKey = searchParams.toString();
+  useEffect(() => {
+    if (loading) return;
+    const timer = setTimeout(() => {
+      const filters = Object.fromEntries(new URLSearchParams(searchKey));
+      track(Object.keys(filters).length ? 'filter_apply' : 'search', {
+        source: 'search',
+        metadata: { filters, results: sortedProperties.length },
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchKey, loading]);
+
+
   // Check if any filter is active
   const activeFilterCount = [
     Boolean(searchTerm.trim()),
@@ -1365,8 +1382,8 @@ export default function PropertiesPage() {
         {/* State 4: Real Properties Grid */}
         {!loading && !error && sortedProperties.length > 0 && (
           <div className="properties-grid">
-            {sortedProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+            {sortedProperties.map((property, index) => (
+              <PropertyCard key={property.id} property={property} source="search" position={index} />
             ))}
           </div>
         )}

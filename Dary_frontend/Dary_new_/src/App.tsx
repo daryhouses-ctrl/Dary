@@ -20,6 +20,7 @@ import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ScrollToTop from './components/common/ScrollToTop';
+const PreferencesPage = lazy(() => import('./pages/PreferencesPage'));
 
 // Heavy pages are loaded on demand so the public site does not ship every dashboard upfront
 const DashboardOverviewPage = lazy(() => import('./pages/dashboard/DashboardOverviewPage'));
@@ -229,6 +230,14 @@ export default function App() {
               <Route path="/properties" element={<PropertiesPage />} />
               <Route path="/properties/:id" element={<PropertyDetailsPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route
+                path="/preferences"
+                element={
+                  <TenantRoute>
+                    <PreferencesPage />
+                  </TenantRoute>
+                }
+              />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

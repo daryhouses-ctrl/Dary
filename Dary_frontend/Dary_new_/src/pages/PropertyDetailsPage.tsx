@@ -10,6 +10,7 @@ import { ReviewService } from '../services/reviewService';
 import type { ReviewItem } from '../services/reviewService';
 import { useAuth } from '../context/AuthContext';
 import { BookingService } from '../services/bookingService';
+import { track } from '../services/tracker';
 import type { Property } from '../types/property';
 import InteractiveMap from '../components/common/InteractiveMap';
 import './PropertyDetailsPage.css';
@@ -515,6 +516,17 @@ export default function PropertyDetailsPage() {
   const propertyRef = useRef<Property | null>(property);
   propertyRef.current = property;
 
+  // Suggestions analytics: one "view" per property per visit, with where the student came from.
+  const viewSource = ((location.state as any)?.source as string | undefined) || 'direct';
+  const trackedViewRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!id || !property || trackedViewRef.current === id) return;
+    if (isOwner || isAdmin) return; // only students' and guests' behaviour feeds suggestions
+    trackedViewRef.current = id;
+    track('property_view', { propertyId: id, source: viewSource });
+  }, [id, property, isOwner, isAdmin, viewSource]);
+
+
   const isThisOwnerProperty = Boolean(
     user?.id && property && (user.id === property.ownerId || user.id === property.owner?.id)
   );
@@ -522,6 +534,13 @@ export default function PropertyDetailsPage() {
   // Gallery state
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  // Opening the full gallery is a strong interest signal
+  const trackedGalleryRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isLightboxOpen || !id || trackedGalleryRef.current === id || isOwner || isAdmin) return;
+    trackedGalleryRef.current = id;
+    track('gallery_open', { propertyId: id, source: 'details' });
+  }, [isLightboxOpen, id, isOwner, isAdmin]);
   const [imageFitMode] = useState<'contain' | 'cover'>('cover');
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const thumbnailsRef = useRef<HTMLDivElement>(null);

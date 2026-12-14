@@ -170,7 +170,7 @@ export default function FeaturedProperties() {
         <div className="featured-carousel" ref={carouselRef}>
           {(Array.isArray(properties) ? properties : []).map((property) => (
             <div key={property.id} className="featured-carousel-item">
-              <PropertyCard property={property} />
+              <PropertyCard property={property} source="home_featured" />
             </div>
           ))}
         </div>

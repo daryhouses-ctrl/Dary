@@ -1,4 +1,5 @@
 import { ApiClient } from './apiClient';
+import { track } from './tracker';
 import type { NotificationItem } from './notificationService';
 import type { SupportTicketItem, TicketMessageItem } from './supportTicketService';
 
@@ -189,10 +190,12 @@ export class TenantService {
   }
 
   static async addFavorite(propertyId: string): Promise<any> {
+    track('favorite_add', { propertyId });
     return ApiClient.post(`/favorites/${propertyId}`);
   }
 
   static async removeFavorite(propertyId: string): Promise<any> {
+    track('favorite_remove', { propertyId });
     return ApiClient.delete(`/favorites/${propertyId}`);
   }
 

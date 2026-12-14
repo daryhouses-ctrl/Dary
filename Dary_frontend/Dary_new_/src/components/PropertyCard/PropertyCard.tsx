@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { track } from '../../services/tracker';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../../utils/LocaleContext';
 import type { Property } from '../../types/property';
@@ -9,9 +10,13 @@ import './PropertyCard.css';
 interface PropertyCardProps {
   property: Property;
   customBookings?: any[];
+  /** Where the card is shown, for suggestion analytics (search, home_featured…) */
+  source?: string;
+  /** Position in the list, 0-based */
+  position?: number;
 }
 
-export default function PropertyCard({ property, customBookings }: PropertyCardProps) {
+export default function PropertyCard({ property, customBookings, source = 'list', position }: PropertyCardProps) {
   const { t, locale } = useLocale();
 
   const occ = useMemo(() => {
@@ -31,8 +36,15 @@ export default function PropertyCard({ property, customBookings }: PropertyCardP
     <article className="property-card">
       <Link
         to={`/properties/${property.id}`}
-        state={{ property }}
+        state={{ property, source }}
         className="property-card-link-wrapper"
+        onClick={() =>
+          track('property_click', {
+            propertyId: property.id,
+            source,
+            metadata: position != null ? { position } : null,
+          })
+        }
       >
         {/* Media */}
         <div className="property-card-media">

@@ -134,6 +134,8 @@ import favoriteRoutes from "./routes/favoriteRoutes.js";
 import savedSearchRoutes from "./routes/savedSearchRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
+import preferenceRoutes from "./routes/preferenceRoutes.js";
+import eventRoutes from "./routes/eventRoutes.js";
 
 app.use(i18nextMiddleware);
 
@@ -192,6 +194,8 @@ app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/api/v1/favorites", favoriteRoutes);
 app.use("/api/v1/saved-searches", savedSearchRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
+app.use("/api/v1/preferences", preferenceRoutes);
+app.use("/api/v1/events", eventRoutes);
 
 // _____________________________________________________
 

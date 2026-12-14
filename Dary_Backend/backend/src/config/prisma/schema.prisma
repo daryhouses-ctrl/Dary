@@ -50,6 +50,8 @@ model User {
   ticketMessages     TicketMessage[]
   userRoles          UserRole[]
   wallet             Wallet?
+  studentPreference  StudentPreference?
+  events             UserEvent[]
 
   @@index([deletedAt])
   @@index([status])
@@ -683,4 +685,59 @@ enum NotificationEvent {
 enum TransactionType {
   CREDIT
   DEBIT
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Smart suggestions — phase 1: what the student tells us, and what they do.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Answers to the housing & lifestyle questionnaire (one row per student).
+model StudentPreference {
+  id                String    @id @default(uuid())
+  userId            String    @unique @map("user_id")
+  university        String?
+  studyYear         Int?      @map("study_year")
+  budgetMin         Int?      @map("budget_min")
+  budgetMax         Int?      @map("budget_max")
+  /// SINGLE | SHARED | ANY
+  roomPreference    String?   @map("room_preference")
+  /// null = no limit
+  maxDistanceKm     Float?    @map("max_distance_km")
+  mustHaveAmenities String[]  @default([]) @map("must_have_amenities")
+  /// TERM | YEAR | SUMMER
+  stayDuration      String?   @map("stay_duration")
+  /// { sleep, study, quiet, cleanliness, smoking, guests, cooking }
+  lifestyle         Json?
+  /// Student agreed that answers may be used to suggest housing and roommates
+  allowMatching     Boolean   @default(true) @map("allow_matching")
+  questionnaireVersion Int    @default(1) @map("questionnaire_version")
+  completedAt       DateTime? @map("completed_at")
+  skippedAt         DateTime? @map("skipped_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([university])
+  @@map("student_preferences")
+}
+
+/// Behaviour events from the site (views, clicks, favourites, searches, booking requests).
+model UserEvent {
+  id          String   @id @default(uuid())
+  userId      String?  @map("user_id")
+  /// Random id kept in the browser, so guest activity can be linked after login
+  anonymousId String?  @map("anonymous_id")
+  type        String
+  propertyId  String?  @map("property_id")
+  /// Where it happened: search, home_featured, home_university, details, recommendations...
+  source      String?
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([anonymousId, createdAt])
+  @@index([propertyId, type])
+  @@index([type, createdAt])
+  @@map("user_events")
 }
