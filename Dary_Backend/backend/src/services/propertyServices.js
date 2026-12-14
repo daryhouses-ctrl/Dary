@@ -715,7 +715,7 @@ export function getApproximateCoordinates(propertyId, latitude, longitude) {
  * Shape a property for anonymous / non-owner viewers: approximate coordinates,
  * district-level address only, and no internal review data or owner contact details.
  */
-function toPublicProperty(property) {
+export function toPublicProperty(property) {
   if (!property) return property;
   const approxCoords = getApproximateCoordinates(
     property.id,

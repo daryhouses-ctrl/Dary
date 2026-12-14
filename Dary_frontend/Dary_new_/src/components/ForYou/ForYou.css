@@ -1,0 +1,132 @@
+/* "مقترح لك" — personalised listings */
+.fy-section--home {
+  padding-block: 3.5rem 1rem;
+  background: var(--surface);
+}
+
+.fy-section--dashboard {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--navy-100);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.fy-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.fy-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  letter-spacing: -0.01em;
+}
+
+.fy-section--dashboard .fy-title { font-size: 1.25rem; }
+
+.fy-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.fy-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.fy-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--sand-500);
+}
+
+.fy-link:hover { color: var(--sand-700); }
+
+.fy-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0 1.5rem;
+}
+
+.fy-item {
+  /* Card + reasons share the parent's rows, so every card in a row has the same height
+     and the reasons line up underneath. */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.6rem;
+  min-width: 0;
+  margin-bottom: 1rem;
+}
+
+.fy-item > .property-card { height: 100%; }
+.fy-item .property-card-footer { margin-top: auto; }
+
+.fy-why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  align-self: start;
+  gap: 0.4rem 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+.fy-match {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  background: var(--sand-100);
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+}
+
+.fy-reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.fy-reasons li {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.fy-reasons li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand-500);
+}
+
+@media (max-width: 768px) {
+  .fy-section--home { padding-block: 2.5rem 0.5rem; }
+  .fy-head { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .fy-links { flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  .fy-grid { grid-template-columns: 1fr; }
+  .fy-section--dashboard { padding: 1rem; }
+}

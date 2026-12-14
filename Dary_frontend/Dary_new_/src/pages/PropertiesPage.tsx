@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLocale } from '../utils/LocaleContext';
 import { track } from '../services/tracker';
+import { RecommendationService } from '../services/recommendationService';
 import { useAuth } from '../context/AuthContext';
 import { propertyService, matchesPropertyFilters, type PropertyFilterParams, type PropertyFilterFacets } from '../services/propertyService';
 import { fetchGlobalActiveBookings } from '../services/occupancyService';
@@ -150,7 +151,7 @@ const ChevronDownIcon = () => (
 
 export default function PropertiesPage() {
   const { t, locale } = useLocale();
-  const { isAdmin } = useAuth();
+  const { isAdmin, isAuthenticated, isTenant, isLoading: authLoading } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Primary Filter States
@@ -655,8 +656,31 @@ export default function PropertiesPage() {
     }
   };
 
+  // "Recommended" = ranked for this student when signed in (scores from /recommendations)
+  const [recScores, setRecScores] = useState<Map<string, number> | null>(null);
+  const canPersonalise = !authLoading && isAuthenticated && isTenant;
+  useEffect(() => {
+    if (!canPersonalise || sortBy !== 'recommended' || recScores) return;
+    let alive = true;
+    RecommendationService.getForMe(100)
+      .then((r) => {
+        if (!alive || !r.personalised) return;
+        setRecScores(new Map(r.items.map((i) => [String(i.property.id), i.score])));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [canPersonalise, sortBy, recScores]);
+
   const sortedProperties = useMemo(() => {
     const list = [...properties];
+    if (sortBy === 'recommended' && recScores && recScores.size) {
+      // Listings the student can't book (e.g. other gender, fully booked) have no score and go last
+      return list.sort(
+        (a, b) => (recScores.get(String(b.id)) ?? -1) - (recScores.get(String(a.id)) ?? -1)
+      );
+    }
     if (sortBy === 'price_asc') {
       return list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
     }
@@ -692,7 +716,7 @@ export default function PropertiesPage() {
       });
     }
     return list;
-  }, [properties, sortBy, userCoords, geocodeTick]);
+  }, [properties, sortBy, userCoords, geocodeTick, recScores]);
 
   // Suggestions analytics: record what the student searched for, once the filters settle.
   const searchKey = searchParams.toString();
