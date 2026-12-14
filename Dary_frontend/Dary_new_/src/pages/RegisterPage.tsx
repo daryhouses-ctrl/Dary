@@ -71,8 +71,8 @@ export default function RegisterPage() {
     if (role === 'tenant' && !gender) {
       errors.gender =
         locale === 'ar'
-          ? 'اختر طالب أو طالبة، لنعرض لك السكن المناسب.'
-          : 'Choose male or female student, so we show you the right housing.';
+          ? 'اختر الجنس (ذكر أو أنثى)، لنعرض لك السكن المناسب.'
+          : 'Choose your gender, so we show you the right housing.';
     }
 
     const cleanEmail = email.trim().toLowerCase();
@@ -339,11 +339,11 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Students: male / female — housing in Egypt is split by gender */}
+            {/* Tenants (students & expats): male / female — housing in Egypt is split by gender */}
             {role === 'tenant' && (
               <div className="auth-field-group">
                 <span className="auth-label" id="reg-gender-label">
-                  {locale === 'ar' ? 'أنت' : 'You are'}
+                  {locale === 'ar' ? 'الجنس' : 'Gender'}
                 </span>
                 <div
                   className="auth-role-selector-grid"
@@ -352,8 +352,8 @@ export default function RegisterPage() {
                   style={{ gridTemplateColumns: '1fr 1fr' }}
                 >
                   {([
-                    ['MALE', locale === 'ar' ? 'طالب' : 'Male student'],
-                    ['FEMALE', locale === 'ar' ? 'طالبة' : 'Female student'],
+                    ['MALE', locale === 'ar' ? 'ذكر' : 'Male'],
+                    ['FEMALE', locale === 'ar' ? 'أنثى' : 'Female'],
                   ] as const).map(([value, label]) => (
                     <button
                       key={value}
