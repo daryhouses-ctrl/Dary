@@ -281,8 +281,8 @@ export const translations: Record<Locale, TranslationStrings> = {
     trust_safe_env: 'بيئة آمنة',
     trust_trusted_props: 'عقارات موثوقة',
 
-    featured_tagline: 'مختارات مميزة',
-    featured_title: 'عقارات مميزة للطلاب',
+    featured_tagline: 'أُضيف حديثًا',
+    featured_title: 'أُضيف حديثًا',
     featured_view: 'عرض التفاصيل',
 
     how_tagline: 'خطوات بسيطة',
@@ -492,8 +492,8 @@ export const translations: Record<Locale, TranslationStrings> = {
     trust_safe_env: 'Safe Environment',
     trust_trusted_props: 'Trusted Properties',
 
-    featured_tagline: 'Handpicked Listings',
-    featured_title: 'Featured Student Housing',
+    featured_tagline: 'Recently added',
+    featured_title: 'Recently added',
     featured_view: 'View Details',
 
     how_tagline: 'Simple Steps',

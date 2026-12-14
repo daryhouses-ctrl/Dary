@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
+import { useAuth } from '../../context/AuthContext';
 import { propertyService } from '../../services/propertyService';
 import type { Property } from '../../types/property';
 import PropertyCard from '../PropertyCard/PropertyCard';
@@ -7,6 +8,7 @@ import './FeaturedProperties.css';
 
 export default function FeaturedProperties() {
   const { t, locale } = useLocale();
+  const { isAuthenticated, isLoading: authLoading, isTenant } = useAuth();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -77,9 +79,13 @@ export default function FeaturedProperties() {
   }
 
   // Skeleton placeholders while loading
+  // Signed-in students get "مقترح لك" right above, which is better in every way —
+  // a second, generic list would just repeat it.
+  if (!authLoading && isAuthenticated && isTenant) return null;
+
   if (loading) {
     return (
-      <section className="featured-section section" aria-label="Featured Properties">
+      <section className="featured-section section" aria-label={t.featured_title}>
         <div className="container">
           <div className="featured-header-row">
             <div className="section-header">
@@ -105,7 +111,7 @@ export default function FeaturedProperties() {
   }
 
   return (
-    <section className="featured-section section" aria-label="Featured Properties">
+    <section className="featured-section section" aria-label={t.featured_title}>
       <div className="container">
         <div className="featured-header-row">
           <div className="section-header">
