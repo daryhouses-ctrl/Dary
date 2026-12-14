@@ -83,6 +83,8 @@ export const registerSchema = z
       .transform((val) => val || null),
     roles: z.string().trim().optional(),
     roleName: z.string().trim().optional(),
+    // Students only: used to show them housing they can actually live in
+    gender: z.enum(["MALE", "FEMALE"]).optional(),
   })
   .superRefine((data, ctx) => {
     const role = data.roleName || data.roles;
@@ -91,6 +93,13 @@ export const registerSchema = z
         code: z.ZodIssueCode.custom,
         path: ["roles"],
         message: "role is required",
+      });
+    }
+    if (role === "tenant" && !data.gender) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["gender"],
+        message: "gender is required for students",
       });
     }
     if (role !== "owner" && !data.email) {

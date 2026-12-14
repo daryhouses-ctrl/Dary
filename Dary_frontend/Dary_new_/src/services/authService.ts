@@ -59,6 +59,8 @@ export interface RegisterData {
   phone: string;
   whatsappPhone?: string;
   roles: 'tenant' | 'owner';
+  /** Students only */
+  gender?: 'MALE' | 'FEMALE';
 }
 
 export interface VerifyOtpData {
@@ -148,6 +150,9 @@ export class AuthService {
       phone: data.phone.trim(),
       roles: data.roles,
     };
+    if (data.roles === 'tenant' && data.gender) {
+      payload.gender = data.gender;
+    }
     if (data.email && data.email.trim()) {
       payload.email = data.email.trim().toLowerCase();
     }

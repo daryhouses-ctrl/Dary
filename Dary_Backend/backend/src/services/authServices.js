@@ -194,6 +194,7 @@ export async function registerUser(
     role: validatedRole,
     roles,
     roleName,
+    gender,
   },
   t,
 ) {
@@ -269,6 +270,13 @@ export async function registerUser(
         roleId: roleRecord.id,
       },
     });
+
+    // Students tell us their gender at sign-up so suggestions only show housing they can live in
+    if (gender) {
+      await tx.profile.create({
+        data: { userId: user.id, gender },
+      });
+    }
 
     return { user };
   });

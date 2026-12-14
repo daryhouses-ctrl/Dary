@@ -16,6 +16,7 @@ export default function RegisterPage() {
 
   // Role Selection (strictly 'tenant' or 'owner')
   const [role, setRole] = useState<'tenant' | 'owner'>('tenant');
+  const [gender, setGender] = useState<'' | 'MALE' | 'FEMALE'>('');
 
   // Form Fields
   const [firstName, setFirstName] = useState('');
@@ -66,6 +67,13 @@ export default function RegisterPage() {
         locale === 'ar'
           ? 'اسم العائلة مطلوب (2–50 حرفًا).'
           : 'Last name is required (2–50 characters).';
+    }
+
+    if (role === 'tenant' && !gender) {
+      errors.gender =
+        locale === 'ar'
+          ? 'اختر طالب أو طالبة، لنعرض لك السكن المناسب.'
+          : 'Choose male or female student, so we show you the right housing.';
     }
 
     const cleanEmail = email.trim().toLowerCase();
@@ -151,6 +159,7 @@ export default function RegisterPage() {
         phone: normalizedPhone,
         whatsappPhone: normalizedWhatsapp,
         roles: role, // 'tenant' or 'owner' only
+        gender: role === 'tenant' && gender ? gender : undefined,
       });
 
       const registeredUser = res?.data?.user || res?.user;
@@ -330,6 +339,47 @@ export default function RegisterPage() {
                 </button>
               </div>
             </div>
+
+            {/* Students: male / female — housing in Egypt is split by gender */}
+            {role === 'tenant' && (
+              <div className="auth-field-group">
+                <span className="auth-label" id="reg-gender-label">
+                  {locale === 'ar' ? 'أنت' : 'You are'}
+                </span>
+                <div
+                  className="auth-role-selector-grid"
+                  role="radiogroup"
+                  aria-labelledby="reg-gender-label"
+                  style={{ gridTemplateColumns: '1fr 1fr' }}
+                >
+                  {([
+                    ['MALE', locale === 'ar' ? 'طالب' : 'Male student'],
+                    ['FEMALE', locale === 'ar' ? 'طالبة' : 'Female student'],
+                  ] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={gender === value}
+                      onClick={() => {
+                        setGender(value);
+                        if (fieldErrors.gender) {
+                          setFieldErrors((prev) => {
+                            const next = { ...prev };
+                            delete next.gender;
+                            return next;
+                          });
+                        }
+                      }}
+                      className={`auth-role-card ${gender === value ? 'auth-role-card--active' : ''}`}
+                    >
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+                {fieldErrors.gender && <span className="auth-field-error">{fieldErrors.gender}</span>}
+              </div>
+            )}
 
             {/* First Name & Last Name (Side by side on desktop) */}
             <div className="auth-grid-2col">
