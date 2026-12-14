@@ -475,11 +475,11 @@ export default function AdminCalendarPage() {
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--surface-alt)' }}>
           {[
             { id: '', labelAr: 'الكل', labelEn: 'All' },
-            { id: 'PENDING', labelAr: 'قيد الانتظار (PENDING)', labelEn: 'Pending' },
-            { id: 'CONTACTED', labelAr: 'تم التواصل (CONTACTED)', labelEn: 'Contacted' },
-            { id: 'CONFIRMED', labelAr: '✓ مؤكد - مبلغ معلق (CONFIRMED)', labelEn: '✓ Confirmed (Pending)' },
-            { id: 'CLOSED', labelAr: 'مكتمل نهائياً (CLOSED)', labelEn: 'Closed (Completed)' },
-            { id: 'CANCELLED', labelAr: '✕ ملغي (CANCELLED)', labelEn: '✕ Cancelled' },
+            { id: 'PENDING', labelAr: 'قيد الانتظار', labelEn: 'Pending' },
+            { id: 'CONTACTED', labelAr: 'تم التواصل', labelEn: 'Contacted' },
+            { id: 'CONFIRMED', labelAr: '✓ مؤكد - مبلغ معلق', labelEn: '✓ Confirmed (Pending)' },
+            { id: 'CLOSED', labelAr: 'مكتمل نهائياً', labelEn: 'Closed (Completed)' },
+            { id: 'CANCELLED', labelAr: '✕ ملغي', labelEn: '✕ Cancelled' },
           ].map((tab) => (
             <button
               key={tab.id}

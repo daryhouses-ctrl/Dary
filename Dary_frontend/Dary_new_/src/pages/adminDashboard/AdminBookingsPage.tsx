@@ -262,11 +262,11 @@ export default function AdminBookingsPage() {
 
   const statusDisplayLabel = (st: string) => {
     const upper = (st || '').toUpperCase();
-    if (upper === 'PENDING') return locale === 'ar' ? 'قيد الانتظار (PENDING)' : 'Pending';
-    if (upper === 'CONTACTED') return locale === 'ar' ? 'تم التواصل (CONTACTED)' : 'Contacted';
-    if (upper === 'CONFIRMED') return locale === 'ar' ? '✓ مؤكد - مبلغ معلق (CONFIRMED)' : '✓ Confirmed (Pending Revenue)';
-    if (upper === 'CLOSED') return locale === 'ar' ? 'مكتمل نهائياً (CLOSED)' : 'Closed (Completed)';
-    if (upper === 'CANCELLED') return locale === 'ar' ? '✕ ملغي (CANCELLED)' : '✕ Cancelled';
+    if (upper === 'PENDING') return locale === 'ar' ? 'قيد الانتظار' : 'Pending';
+    if (upper === 'CONTACTED') return locale === 'ar' ? 'تم التواصل' : 'Contacted';
+    if (upper === 'CONFIRMED') return locale === 'ar' ? '✓ مؤكد - مبلغ معلق' : '✓ Confirmed (Pending Revenue)';
+    if (upper === 'CLOSED') return locale === 'ar' ? 'مكتمل نهائياً' : 'Closed (Completed)';
+    if (upper === 'CANCELLED') return locale === 'ar' ? '✕ ملغي' : '✕ Cancelled';
     return st;
   };
 
@@ -473,7 +473,7 @@ export default function AdminBookingsPage() {
                 fallback="—"
               />
             </h3>
-            <p className="dary-metric-label">{locale === 'ar' ? 'الإيرادات النهائية المحصلة (CLOSED)' : 'Final Revenue (Closed)'}</p>
+            <p className="dary-metric-label">{locale === 'ar' ? 'الإيرادات النهائية المحصلة' : 'Final Revenue (Closed)'}</p>
           </div>
         </div>
 

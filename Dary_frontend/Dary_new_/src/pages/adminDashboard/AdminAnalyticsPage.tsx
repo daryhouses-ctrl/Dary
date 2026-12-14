@@ -184,7 +184,7 @@ export default function AdminAnalyticsPage() {
                     fallback="—"
                   />
                 </h3>
-                <p className="dary-metric-label">{locale === 'ar' ? 'إيرادات المنصة المحصلة (CLOSED)' : 'Final Revenue (Closed)'}</p>
+                <p className="dary-metric-label">{locale === 'ar' ? 'إيرادات المنصة المحصلة' : 'Final Revenue (Closed)'}</p>
               </div>
             </div>
 

@@ -1,3 +1,4 @@
+import { statusLabel } from '../../utils/statusLabels';
 import DIcon from '../../components/common/DIcon';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -290,7 +291,7 @@ export default function AdminOverviewPage() {
                 />
               </h3>
               <p className="dary-metric-label">
-                {locale === 'ar' ? 'الإيرادات النهائية المحصلة (CLOSED)' : 'Final Revenue (Closed)'}
+                {locale === 'ar' ? 'الإيرادات النهائية المحصلة' : 'Final Revenue (Closed)'}
               </p>
             </div>
           </div>
@@ -387,7 +388,7 @@ export default function AdminOverviewPage() {
                       border: '1px solid var(--navy-100)',
                     }}
                   >
-                    <span style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{item.status}</span>
+                    <span style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{statusLabel(item.status, locale)}</span>
                     <span
                       style={{
                         padding: '0.25rem 0.65rem',
@@ -438,15 +439,15 @@ export default function AdminOverviewPage() {
                   const st = (item.status || '').toUpperCase();
                   const label =
                     st === 'CLOSED'
-                      ? (locale === 'ar' ? 'تم الانتهاء والتعاقد (CLOSED)' : 'Closed (Completed)')
+                      ? (locale === 'ar' ? 'تم الانتهاء والتعاقد' : 'Closed (Completed)')
                       : st === 'CONFIRMED'
-                      ? (locale === 'ar' ? '✓ مؤكد - مبلغ معلق (CONFIRMED)' : '✓ Confirmed (Pending Revenue)')
+                      ? (locale === 'ar' ? '✓ مؤكد - مبلغ معلق' : '✓ Confirmed (Pending Revenue)')
                       : st === 'CONTACTED'
-                      ? (locale === 'ar' ? 'تم التواصل (CONTACTED)' : 'Contacted')
+                      ? (locale === 'ar' ? 'تم التواصل' : 'Contacted')
                       : st === 'PENDING'
-                      ? (locale === 'ar' ? 'قيد الانتظار (PENDING)' : 'Pending')
+                      ? (locale === 'ar' ? 'قيد الانتظار' : 'Pending')
                       : st === 'CANCELLED'
-                      ? (locale === 'ar' ? '✕ ملغي (CANCELLED)' : '✕ Cancelled')
+                      ? (locale === 'ar' ? '✕ ملغي' : '✕ Cancelled')
                       : item.status;
 
                   return (
@@ -649,7 +650,7 @@ export default function AdminOverviewPage() {
                                 : 'var(--ink-muted)',
                           }}
                         >
-                          {rawPriority}
+                          {statusLabel(rawPriority, locale)}
                         </span>
                       </td>
                       <td style={{ padding: '0.75rem' }}>
@@ -663,7 +664,7 @@ export default function AdminOverviewPage() {
                             color: report.status === 'RESOLVED' ? 'var(--success)' : 'var(--warning)',
                           }}
                         >
-                          {report.status || 'PENDING'}
+                          {statusLabel(report.status || 'PENDING', locale)}
                         </span>
                       </td>
                       <td style={{ padding: '0.75rem', color: 'var(--ink-muted)', fontSize: '0.85rem' }}>

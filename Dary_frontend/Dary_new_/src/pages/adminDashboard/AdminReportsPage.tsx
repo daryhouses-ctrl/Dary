@@ -1,3 +1,4 @@
+import { statusLabel } from '../../utils/statusLabels';
 import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
@@ -242,7 +243,7 @@ export default function AdminReportsPage() {
               <h3 className="dary-metric-number">
                 <AnimatedCounter value={item.count} loading={loadingStatus} />
               </h3>
-              <p className="dary-metric-label">{item.status}</p>
+              <p className="dary-metric-label">{statusLabel(item.status, locale)}</p>
             </div>
           </div>
         ))}
@@ -311,7 +312,7 @@ export default function AdminReportsPage() {
                   cursor: 'pointer',
                 }}
               >
-                {pr === '' ? (locale === 'ar' ? 'الكل' : 'All') : pr}
+                {pr === '' ? (locale === 'ar' ? 'الكل' : 'All') : statusLabel(pr, locale)}
               </button>
             ))}
           </div>
@@ -471,10 +472,10 @@ export default function AdminReportsPage() {
                               cursor: isResolved ? 'not-allowed' : 'pointer',
                             }}
                           >
-                            <option value="LOW">LOW</option>
-                            <option value="MEDIUM">MEDIUM</option>
-                            <option value="HIGH">HIGH</option>
-                            <option value="URGENT">URGENT</option>
+                            <option value="LOW">{statusLabel('LOW', locale)}</option>
+                            <option value="MEDIUM">{statusLabel('MEDIUM', locale)}</option>
+                            <option value="HIGH">{statusLabel('HIGH', locale)}</option>
+                            <option value="URGENT">{statusLabel('URGENT', locale)}</option>
                           </select>
                         </td>
 
@@ -489,7 +490,7 @@ export default function AdminReportsPage() {
                               color: r.status === 'RESOLVED' ? 'var(--success)' : 'var(--warning)',
                             }}
                           >
-                            {r.status || 'PENDING'}
+                            {statusLabel(r.status || 'PENDING', locale)}
                           </span>
                         </td>
 

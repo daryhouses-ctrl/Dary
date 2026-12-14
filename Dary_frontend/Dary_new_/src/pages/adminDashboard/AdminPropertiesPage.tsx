@@ -1,3 +1,4 @@
+import { statusLabel } from '../../utils/statusLabels';
 import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
@@ -671,7 +672,7 @@ export default function AdminPropertiesPage() {
               <h3 className="dary-metric-number">
                 <AnimatedCounter value={item.count} loading={loadingStatus} />
               </h3>
-              <p className="dary-metric-label">{item.status}</p>
+              <p className="dary-metric-label">{statusLabel(item.status, locale)}</p>
             </div>
           </div>
         ))}

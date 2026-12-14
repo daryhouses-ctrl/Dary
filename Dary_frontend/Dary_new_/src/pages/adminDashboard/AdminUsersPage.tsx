@@ -1,3 +1,4 @@
+import { statusLabel } from '../../utils/statusLabels';
 import DIcon from '../../components/common/DIcon';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLocale } from '../../utils/LocaleContext';
@@ -778,7 +779,7 @@ export default function AdminUsersPage() {
               <h3 className="dary-metric-number">
                 <AnimatedCounter value={item.count} loading={loadingStatus} />
               </h3>
-              <p className="dary-metric-label">{item.status}</p>
+              <p className="dary-metric-label">{statusLabel(item.status, locale)}</p>
             </div>
           </div>
         ))}
@@ -853,9 +854,9 @@ export default function AdminUsersPage() {
               }}
             >
               <option value="">{locale === 'ar' ? 'جميع الحالات (Status)' : 'All Statuses'}</option>
-              <option value="ACTIVE">{locale === 'ar' ? 'نشط (ACTIVE)' : 'ACTIVE'}</option>
-              <option value="INACTIVE">{locale === 'ar' ? 'غير نشط (INACTIVE)' : 'INACTIVE'}</option>
-              <option value="SUSPENDED">{locale === 'ar' ? 'معلّق (SUSPENDED)' : 'SUSPENDED'}</option>
+              <option value="ACTIVE">{locale === 'ar' ? 'نشط' : 'ACTIVE'}</option>
+              <option value="INACTIVE">{locale === 'ar' ? 'غير نشط' : 'INACTIVE'}</option>
+              <option value="SUSPENDED">{locale === 'ar' ? 'معلّق' : 'SUSPENDED'}</option>
             </select>
           </div>
 
@@ -1125,7 +1126,7 @@ export default function AdminUsersPage() {
                                     } catch {}
                                     setActionMessage({
                                       type: 'success',
-                                      text: locale === 'ar' ? `تم تفعيل حساب (${u.name || u.email}) إلى نشط (ACTIVE) بنجاح.` : `Account activated successfully.`,
+                                      text: locale === 'ar' ? `تم تفعيل حساب (${u.name || u.email}) إلى نشط بنجاح.` : `Account activated successfully.`,
                                     });
                                     queryClient.invalidateQueries({ queryKey: ['admin', 'users'] });
                                     await Promise.all([fetchUsers(), fetchUsersStatus()]);
@@ -2423,21 +2424,21 @@ export default function AdminUsersPage() {
                 {
                   value: 'ACTIVE',
                   icon: <DIcon name="dot" />,
-                  title: locale === 'ar' ? 'نشط (ACTIVE)' : 'Active',
+                  title: locale === 'ar' ? 'نشط' : 'Active',
                   desc: locale === 'ar' ? 'الحساب مفعّل بالكامل ويمكن للمستخدم تسجيل الدخول واستخدام المنصة' : 'Account is fully active and user can log in',
                   color: 'var(--success)',
                 },
                 {
                   value: 'INACTIVE',
                   icon: <DIcon name="dot" />,
-                  title: locale === 'ar' ? 'غير نشط / معطل (INACTIVE)' : 'Inactive',
+                  title: locale === 'ar' ? 'غير نشط / معطل' : 'Inactive',
                   desc: locale === 'ar' ? 'تعطيل الحساب مؤقتاً وتسجيل خروج المستخدم فوراً دون حظره نهائياً' : 'Temporarily deactivate account and revoke access',
                   color: 'var(--warning)',
                 },
                 {
                   value: 'SUSPENDED',
                   icon: <DIcon name="dot" />,
-                  title: locale === 'ar' ? 'معلّق / محظور (SUSPENDED)' : 'Suspended',
+                  title: locale === 'ar' ? 'معلّق / محظور' : 'Suspended',
                   desc: locale === 'ar' ? 'تعليق الحساب وحظر المستخدم من تسجيل الدخول لمخالفة سياسات المنصة' : 'Suspend account and block user completely',
                   color: 'var(--danger)',
                 },
