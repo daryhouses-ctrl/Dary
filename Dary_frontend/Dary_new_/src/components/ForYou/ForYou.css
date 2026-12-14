@@ -130,3 +130,12 @@
   .fy-grid { grid-template-columns: 1fr; }
   .fy-section--dashboard { padding: 1rem; }
 }
+/* Empty state: nothing near the student's university yet */
+.fy-empty {
+  padding: 1.5rem 1.75rem;
+  border: 1px dashed var(--navy-100);
+  border-radius: 16px;
+  background: var(--surface-alt);
+}
+.fy-section--dashboard .fy-empty { border: 0; padding: 0; background: none; }
+.fy-empty .fy-sub { margin-bottom: 1rem; max-width: 60ch; }

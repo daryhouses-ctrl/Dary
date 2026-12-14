@@ -21,7 +21,7 @@ export interface RecommendationItem {
 
 export interface RecommendationResult {
   personalised: boolean;
-  basis: { preferences: boolean; behaviour: boolean };
+  basis: { preferences: boolean; behaviour: boolean; university: string | null };
   items: RecommendationItem[];
 }
 
@@ -48,7 +48,11 @@ export class RecommendationService {
     }));
     return {
       personalised: Boolean(data.personalised),
-      basis: { preferences: Boolean(data.basis?.preferences), behaviour: Boolean(data.basis?.behaviour) },
+      basis: {
+        preferences: Boolean(data.basis?.preferences),
+        behaviour: Boolean(data.basis?.behaviour),
+        university: data.basis?.university || null,
+      },
       items,
     };
   }

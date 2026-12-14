@@ -381,8 +381,8 @@ export default function PreferencesPage() {
                   <li>{t('نقترح عليك السكن الأنسب لجامعتك وميزانيتك واحتياجاتك.', 'To suggest housing that fits your university, budget and needs.')}</li>
                   <li>
                     {t(
-                      'نحسب نسبة توافقك مع زملاء السكن. يظهر للطرفين رقم النسبة فقط، ولا تظهر إجاباتك لأي أحد.',
-                      'To work out how well you would match with roommates. Both sides only ever see a match percentage, never your answers.',
+                      'إذا سمحت بذلك، نحسب نسبة توافقك مع زملاء السكن. يظهر للطرفين رقم النسبة فقط، ولا تظهر إجاباتك لأي أحد.',
+                      'If you allow it, to work out how well you would match with roommates. Both sides only ever see a match percentage, never your answers.',
                     )}
                   </li>
                   <li>
@@ -398,7 +398,7 @@ export default function PreferencesPage() {
                   <input type="checkbox" checked={allowMatching} onChange={(e) => setAllowMatching(e.target.checked)} />
                   <span className="pref-toggle-track" aria-hidden="true" />
                   <span className="pref-toggle-text">
-                    {t('أوافق على استخدام إجاباتي لاقتراح السكن والزملاء', 'Use my answers to suggest housing and roommates')}
+                    {t('اسمح بمقارنة إجاباتي مع زملاء السكن المحتملين', 'Compare my answers with possible roommates')}
                   </span>
                 </label>
 

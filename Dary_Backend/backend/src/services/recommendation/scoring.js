@@ -96,6 +96,9 @@ function hasAmenity(property, wanted) {
 
 /** Hard rules: listings the student can't or wouldn't book are dropped entirely. */
 export function isEligible(property, profile) {
+  // A student who told us their university only sees housing near that university —
+  // never a "good match" next to a different campus.
+  if (profile.university && !sameUniversity(property.nearestUniversity, profile.university)) return false;
   const g = profile.gender; // MALE | FEMALE | undefined
   if (g === "MALE" && property.genderAllowed === "female_only") return false;
   if (g === "FEMALE" && property.genderAllowed === "male_only") return false;
@@ -154,8 +157,8 @@ export function scoreProperty(property, profile) {
     possible += w;
   };
 
-  // 1. University
-  const wantedUniversity = pref?.university || null;
+  // 1. University (questionnaire answer, else the university on their profile)
+  const wantedUniversity = profile.university || pref?.university || null;
   const uniMatch = wantedUniversity ? sameUniversity(property.nearestUniversity, wantedUniversity) : false;
   if (wantedUniversity) add("university", uniMatch ? 1 : 0);
 
@@ -244,14 +247,17 @@ export function rankProperties(properties, profile, { limit = 12, now = Date.now
   });
 
   const personalised = scored.some((s) => s.hasSignal);
+  // Don't pad the list with poor matches ("0% match" helps nobody)
+  const MIN_SCORE = 25;
+  const shown = personalised ? scored.filter((s) => s.score >= MIN_SCORE) : scored;
 
-  scored.sort((a, b) =>
+  shown.sort((a, b) =>
     personalised ? b.score - a.score || b.pop - a.pop : b.pop - a.pop,
   );
 
   return {
     personalised,
-    items: scored.slice(0, limit).map(({ property, score, reasons, pop }) => ({
+    items: shown.slice(0, limit).map(({ property, score, reasons, pop }) => ({
       property,
       score: personalised ? score : pop,
       reasons: personalised ? reasons : ["popular"],

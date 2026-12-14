@@ -45,9 +45,39 @@ export default function ForYou({ variant = 'home', limit = 3 }: { variant?: 'hom
     });
   }, [result, variant]);
 
-  if (!eligible || failed || !result || !result.items.length) return null;
+  if (!eligible || failed || !result) return null;
 
   const { personalised, basis } = result;
+
+  // Nothing near the student's university right now: say so plainly instead of
+  // suggesting places next to a different campus.
+  if (!result.items.length) {
+    if (!basis.university) return null;
+    return (
+      <section className={`fy-section fy-section--${variant}`} aria-labelledby={`fy-title-${variant}`}>
+        <div className={variant === 'home' ? 'container' : undefined}>
+          <div className="fy-empty">
+            <h2 id={`fy-title-${variant}`} className="fy-title">
+              {ar ? 'مقترح لك' : 'For you'}
+            </h2>
+            <p className="fy-sub">
+              {ar
+                ? `لا يوجد سكن متاح الآن يناسبك قرب ${basis.university}. سنعرضه هنا أول ما يتوفر.`
+                : `Nothing that fits you is available near ${basis.university} right now. It will show up here as soon as it is.`}
+            </p>
+            <div className="fy-links">
+              <Link to="/preferences" className="fy-link">
+                {ar ? 'تعديل تفضيلاتي' : 'Edit my preferences'}
+              </Link>
+              <Link to={`/properties?university=${encodeURIComponent(basis.university)}`} className="fy-link">
+                {ar ? 'كل السكن قرب جامعتي' : 'All housing near my university'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
   const subtitle = !personalised
     ? ar
       ? 'الأكثر مشاهدة الآن. أجب عن أسئلة قصيرة لتصبح الاقتراحات على مقاسك.'

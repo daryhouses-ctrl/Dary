@@ -73,7 +73,7 @@ async function buildProfile(userId, propertiesById) {
 
   const [preference, profile, events, favorites, recent, bookings] = await Promise.all([
     prisma.studentPreference.findUnique({ where: { userId } }),
-    prisma.profile.findUnique({ where: { userId }, select: { gender: true } }),
+    prisma.profile.findUnique({ where: { userId }, select: { gender: true, university: true } }),
     prisma.userEvent.findMany({
       where: {
         userId,
@@ -103,10 +103,16 @@ async function buildProfile(userId, propertiesById) {
   for (const f of favorites) bump(f.propertyId, EVENT_WEIGHTS.favorite_add);
   for (const r of recent) bump(r.propertyId, EVENT_WEIGHTS.property_view);
 
-  const usePreference = preference?.completedAt && preference.allowMatching !== false;
+  // Answers always drive the student's *own* housing suggestions (that's why they gave them).
+  // allowMatching only controls comparing them with other students (roommate matching, phase 3).
+  const usePreference = Boolean(preference?.completedAt);
+
+  const university =
+    (usePreference && preference.university) || profile?.university || null;
 
   return {
     pref: usePreference ? preference : null,
+    university,
     gender: profile?.gender || undefined,
     interest: buildInterest(interactions, propertiesById),
     bookedPropertyIds: new Set(bookings.map((b) => b.propertyId)),
@@ -130,6 +136,7 @@ export async function getRecommendationsService(userId, { limit = 12 } = {}) {
     basis: {
       preferences: profile.hasPreference,
       behaviour: profile.interest.total >= 2,
+      university: profile.university,
     },
     items: items.map((i) => ({
       property: toPublicProperty(i.property),
